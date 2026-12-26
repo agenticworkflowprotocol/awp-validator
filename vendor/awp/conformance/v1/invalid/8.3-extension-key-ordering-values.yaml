@@ -1,0 +1,18 @@
+# An ordering operator takes exactly one value, also for an extension attribute.
+apiVersion: awp.agenticworkflowprotocol.org/v1
+kind: Policy
+metadata:
+  name: ext-ordering
+spec:
+  version: 1.0.0
+  owner:
+    team: conformance-team
+  rules:
+    - id: r1
+      when:
+        - key: x-team-tier
+          operator: gt
+          values:
+            - "1"
+            - "2"
+      effect: deny

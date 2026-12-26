@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { API_VERSION, API_VERSIONS, KNOWN_PROFILES, UsageError, migrateToV1alpha3, migrateToV1alpha4, provenance, schema, schemas, validateManifest, validateText } from '../src/index.js';
+import { API_VERSION, API_VERSIONS, KNOWN_PROFILES, UsageError, migrateToV1, migrateToV1alpha3, migrateToV1alpha4, migrateToV1alpha5, provenance, schema, schemas, validateManifest, validateText } from '../src/index.js';
 import { parse as parseFirst, stringify } from 'yaml';
 
 const VALID = `apiVersion: awp.agenticworkflowprotocol.org/v1alpha1
@@ -38,13 +38,14 @@ const ITERATING = `${V2.trimEnd()}
 `;
 
 test('each document is validated against the schema of its own apiVersion', () => {
-  assert.deepEqual(API_VERSIONS, ['v1alpha1', 'v1alpha2', 'v1alpha3', 'v1alpha4']);
+  assert.deepEqual(API_VERSIONS, ['v1alpha1', 'v1alpha2', 'v1alpha3', 'v1alpha4', 'v1alpha5', 'v1']);
   assert.equal(validateText(V2).documents[0].awp, 'v1alpha2');
   assert.equal(validateText(V2).documents[0].valid, true);
-  // A document in the layout of the current draft with an unsupported apiVersion: only the version is wrong.
-  const current = stringify(migrateToV1alpha4(parseFirst(VALID)).document);
-  const unknown = validateText(current.replace('/v1alpha4', '/v1alpha99')).documents[0];
-  assert.equal(unknown.awp, 'v1alpha4', 'an unsupported version is checked against the current draft');
+  // A document in the layout of the current version with an unsupported apiVersion: only the version is wrong.
+  const current = stringify(migrateToV1(parseFirst(VALID)).document);
+  assert.ok(current.includes('awp.agenticworkflowprotocol.org/v1\n'));
+  const unknown = validateText(current.replace('awp.agenticworkflowprotocol.org/v1\n', 'awp.agenticworkflowprotocol.org/v9\n')).documents[0];
+  assert.equal(unknown.awp, 'v1', 'an unsupported version is checked against the current version');
   assert.deepEqual(unknown.diagnostics.map((d) => [d.code, d.path]), [['schema.const', '/apiVersion']]);
 });
 
@@ -108,8 +109,8 @@ test('unknown profiles are a usage error', () => {
 test('schema, profiles and provenance are exported', () => {
   assert.equal(schema.$schema, 'https://json-schema.org/draft/2020-12/schema');
   assert.deepEqual(KNOWN_PROFILES, ['core', 'governance', 'audit', 'security', 'mcp', 'a2a', 'interaction']);
-  assert.equal(schema.$id, 'https://agenticworkflowprotocol.org/schema/awp.v1alpha4.json', 'the default schema is the current draft');
-  assert.equal(API_VERSION, 'v1alpha4');
+  assert.equal(schema.$id, 'https://agenticworkflowprotocol.org/schema/awp.v1.json', 'the default schema is the current version');
+  assert.equal(API_VERSION, 'v1');
   assert.match(provenance.source.commit, /^[0-9a-f]{40}$/);
 });
 
@@ -155,4 +156,86 @@ test('v1alpha4: when conditions and workflow steps, migration from every older v
   const inV3 = validateText(stringify({ ...withSteps, apiVersion: 'awp.agenticworkflowprotocol.org/v1alpha3' })).documents[0];
   assert.equal(inV3.valid, false);
   assert.ok(schemas.v1alpha4.$id.endsWith('awp.v1alpha4.json'));
+});
+
+test('v1alpha5: tool steps with schemas, model references, match expressions, migration from every older version', () => {
+  for (const source of [VALID, V2, stringify(migrateToV1alpha3(parseFirst(VALID)).document), stringify(migrateToV1alpha4(parseFirst(VALID)).document)]) {
+    const { document } = migrateToV1alpha5(parseFirst(source));
+    assert.equal(document.apiVersion, 'awp.agenticworkflowprotocol.org/v1alpha5');
+    const v5 = validateText(stringify(document)).documents[0];
+    assert.equal(v5.awp, 'v1alpha5');
+    assert.deepEqual(v5.diagnostics.filter((d) => d.severity === 'error'), []);
+  }
+  const errorsOf = (manifest) => validateText(stringify(manifest)).documents[0].diagnostics.filter((d) => d.severity === 'error').map((d) => [d.code, d.path]);
+
+  // A tool step reads, an agent without tools rewrites, a tool step writes.
+  const flow = migrateToV1alpha5(parseFirst(VALID)).document;
+  flow.spec.mcpServers = [{ name: 'jira', transport: 'streamable-http', url: 'https://mcp.example.com/jira' }];
+  flow.spec.schemas = { Update: { type: 'object', required: ['summary'], additionalProperties: false, properties: { summary: { type: 'string', maxLength: 255 } } } };
+  const agent = flow.spec.agents[0].id;
+  flow.spec.workflow = [
+    { id: 'read', type: 'tool', tool: { server: 'jira', name: 'getTicket' }, args: { id: 'ABC-1' }, outputs: [{ name: 'ticket' }] },
+    { id: 'optimize', agent, dependsOn: ['read'], task: 'Improve: ${{ steps.read.outputs.ticket }}', outputs: [{ name: 'update', schema: { $ref: '#/spec/schemas/Update' } }] },
+    { id: 'write', type: 'tool', dependsOn: ['optimize'], tool: { server: 'jira', name: 'writeTicket' }, args: { id: 'ABC-1', summary: '${{ steps.optimize.outputs.update.summary }}' } },
+  ];
+  assert.deepEqual(errorsOf(flow), []);
+  const outsideSchema = structuredClone(flow);
+  outsideSchema.spec.workflow[2].args.summary = '${{ steps.optimize.outputs.update.title }}';
+  assert.deepEqual(errorsOf(outsideSchema), [['expr.field-not-in-schema', '/spec/workflow/2/args/summary']]);
+  const withModelCall = structuredClone(flow);
+  withModelCall.spec.workflow[0].task = 'Read the ticket.';
+  assert.ok(errorsOf(withModelCall).some(([code, path]) => code === 'schema.not' && path === '/spec/workflow/0'), 'a tool step has no task');
+  // Tool steps are a v1alpha5 field: the same manifest is rejected in v1alpha4.
+  assert.equal(validateText(stringify({ ...flow, apiVersion: 'awp.agenticworkflowprotocol.org/v1alpha4' })).documents[0].valid, false);
+
+  // Policy syntax and durations of v1alpha4 are converted, not accepted as they are.
+  const policy = { apiVersion: 'awp.agenticworkflowprotocol.org/v1alpha4', kind: 'Policy', metadata: { name: 'p' }, spec: { version: '1.0.0', owner: { team: 't' }, rules: [{ id: 'r', when: { action: { equals: 'git.push' }, 'risk.level': { gte: 'high' } }, effect: 'deny' }] } };
+  assert.equal(validateText(stringify({ ...policy, apiVersion: 'awp.agenticworkflowprotocol.org/v1alpha5' })).documents[0].valid, false);
+  const migrated = migrateToV1alpha5(policy).document;
+  assert.deepEqual(migrated.spec.rules[0].when, [{ key: 'action', operator: 'in', values: ['git.push'] }, { key: 'risk.level', operator: 'gte', values: ['high'] }]);
+  assert.deepEqual(errorsOf(migrated), []);
+  const old = migrateToV1alpha4(parseFirst(VALID)).document;
+  old.spec.workflow[0].timeout = '1w2d';
+  old.spec.audit = { retention: { duration: '36h' } };
+  old.spec.policies = { git: { allowPush: true, allowForcePush: false }, merge: { allow: false } };
+  const { document: converted, notes } = migrateToV1alpha5(old);
+  assert.equal(converted.spec.workflow[0].timeout, '216h');
+  assert.deepEqual(converted.spec.audit, { retention: { days: 2 } });
+  assert.deepEqual(converted.spec.policies, { git: { forcePush: 'deny', merge: 'deny' } });
+  assert.equal(notes.length, 2, 'the removed shorthand and the rounded retention are reported');
+  assert.deepEqual(errorsOf(converted), []);
+
+  // Kind Model and the security pin of references.
+  const model = { apiVersion: 'awp.agenticworkflowprotocol.org/v1alpha5', kind: 'Model', metadata: { name: 'small' }, spec: { version: '1.0.0', owner: { team: 't' }, provider: 'p', name: 'n', limits: { maxOutputTokens: 100 }, defaults: { maxOutputTokens: 200 } } };
+  assert.deepEqual(errorsOf(model), [['model.limits-exceeded', '/spec/defaults/maxOutputTokens']]);
+  const byName = structuredClone(flow);
+  byName.spec.agents.push({ id: 'shared', ref: { name: 'shared-agent' } });
+  assert.deepEqual(errorsOf(byName), [['security.reference-pin', '/spec/agents/1/ref']]);
+  const core = validateText(stringify(byName), { profiles: ['core', 'governance', 'mcp'] }).documents[0];
+  assert.deepEqual(core.diagnostics.filter((d) => d.severity === 'error'), [], 'outside the security profile a reference needs only a name');
+  assert.ok(schemas.v1alpha5.$defs.ModelManifest && schemas.v1alpha5.$defs.ToolCall);
+});
+
+test('v1: the stable version has the content of v1alpha5, migration from every alpha version', () => {
+  const v5 = migrateToV1alpha5(parseFirst(VALID)).document;
+  for (const source of [parseFirst(VALID), parseFirst(V2), migrateToV1alpha3(parseFirst(VALID)).document, migrateToV1alpha4(parseFirst(VALID)).document, v5]) {
+    const { document } = migrateToV1(source);
+    assert.equal(document.apiVersion, 'awp.agenticworkflowprotocol.org/v1');
+    const result = validateText(stringify(document)).documents[0];
+    assert.equal(result.awp, 'v1');
+    assert.deepEqual(result.diagnostics.filter((d) => d.severity === 'error'), []);
+  }
+  assert.deepEqual({ ...migrateToV1(v5).document, apiVersion: v5.apiVersion }, v5, 'from v1alpha5 only apiVersion changes');
+  assert.throws(() => migrateToV1(migrateToV1(v5).document), /alpha version/);
+  // The same rules as v1alpha5: a tool step with a task is rejected, field access needs a schema.
+  const flow = migrateToV1(v5).document;
+  flow.spec.workflow = [
+    { id: 'read', type: 'tool', tool: { name: 'http' }, args: { url: 'https://example.com' }, outputs: [{ name: 'body' }] },
+    { id: 'use', agent: flow.spec.agents[0].id, dependsOn: ['read'], task: 'Use ${{ steps.read.outputs.body.title }}' },
+  ];
+  const codes = validateText(stringify(flow)).documents[0].diagnostics.filter((d) => d.severity === 'error').map((d) => d.code);
+  assert.deepEqual(codes, ['expr.field-access-without-schema']);
+  // Apart from $id, title, description and the apiVersion constants the two schemas are the same.
+  const normalised = (s) => JSON.stringify(s).replaceAll('v1alpha5', 'v1');
+  assert.equal(normalised(schemas.v1alpha5), normalised(schemas.v1));
 });

@@ -1,0 +1,26 @@
+# Conformance case 8.3-key-in-several-expressions
+# Spec section 8.3: A key may appear in several expressions, for example a range.
+# Expected: valid
+apiVersion: awp.agenticworkflowprotocol.org/v1alpha5
+kind: Policy
+metadata:
+  name: conformance-policy
+spec:
+  version: 1.0.0
+  owner:
+    team: governance-team
+  rules:
+    - id: deploy-needs-approval
+      when:
+        - key: data.classification
+          operator: gte
+          values:
+            - internal
+        - key: data.classification
+          operator: lte
+          values:
+            - personal
+      effect: requireApproval
+      approval:
+        approvers:
+          - role: release-manager

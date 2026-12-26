@@ -4,6 +4,51 @@ All notable changes are documented in this file. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.0] - 2026-12-26
+
+### Added
+
+- AWP `v1`, the stable API version (decision D26 of the specification): `schemas.v1`, the export
+  `./schema/v1.json` and `migrateToV1` (from every alpha version; from `v1alpha5` only `apiVersion`
+  changes). `v1` has the content of `v1alpha5`, and the same rules apply to both.
+- AWP `v1alpha5` (decision D25 of the specification), with the following changes compared to
+  `v1alpha4`. Nothing changes for documents of older versions.
+  - Tool steps (`type: tool`, spec 5.6.7): one tool call with declared `args`, no model and no
+    agent.
+  - Schemas (spec 5.9): `spec.schemas`, `outputs[].schema`, `onInvalid`, `argsSchema`, and field
+    access `steps.<id>.outputs.<name>.<key>` in expressions. New diagnostics
+    `handoff.schema-keyword`, `handoff.schema-ref`, `handoff.schema-recursion`,
+    `handoff.schema-limits`, `handoff.schema-pattern`, `expr.field-access-without-schema`,
+    `expr.field-not-in-schema`, `expr.field-access-invalid`.
+  - References by name (spec 3.13): `version` is optional in `agents[].ref`, `promptRef` and
+    `policies.include`; workflow steps accept `digest`. Under the `security` profile an unpinned
+    reference is `security.reference-pin`.
+  - Kind `Model` (spec 6.1) and model objects with `ref`, `profile` and `parameters`:
+    `model.ref-with-inline-fields`, `model.profile-without-ref`, `model.ref-required`,
+    `model.limits-exceeded`.
+  - Policy syntax (spec 8.1, 8.3): shorthand enums and match expressions: `policy.unknown-key`,
+    `policy.operator-not-ordered`, `policy.operator-values`, `policy.value-invalid`,
+    `policy.require-approval-without-approvers`.
+  - Durations (spec 3.6) with the units `ms`, `s`, `m`, `h` only; `audit.retention.days`.
+- `schemas.v1alpha5`, the export `./schema/v1alpha5.json` and `migrateToV1alpha5`: mechanical
+  migration of every older version, including the policy syntax, the durations and the audit
+  retention; `notes` lists what an author should review.
+  - New diagnostics `handoff.schema-invalid` and `expr.invalid-reference`.
+- Tests run the `v1alpha5` and `v1` conformance suites (308 cases each) and examples against the
+  Node.js build and the browser bundle.
+
+### Changed
+
+- **Breaking:** `v1` is the current version. `API_VERSION`, the default `schema` and the export
+  `./schema.json` are now `v1`; an unsupported `apiVersion` is checked against `v1` and rejected at
+  `/apiVersion`. Use `./schema/v1alpha4.json` or `schemas.v1alpha4` for the previous default.
+- The website starts with a `v1` manifest and shows the `v1` examples.
+- This package is `1.0.0`: its API and the diagnostics of `v1` documents follow Semantic
+  Versioning from here on.
+
+- The vendored specification is updated and includes the rule modules `handoff-schemas.mjs`,
+  `models.mjs`, `policy-syntax.mjs`, `references.mjs` and `migrate-v1alpha5.mjs`.
+
 ## [0.4.0] - 2026-11-27
 
 ### Added

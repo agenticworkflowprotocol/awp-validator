@@ -1,0 +1,67 @@
+# Conformance case 8.3-conditions
+# Spec section 8.3: Match expressions for all attributes and operators; ordering operators on ordered attributes.
+# Expected: valid
+apiVersion: awp.agenticworkflowprotocol.org/v1
+kind: Policy
+metadata:
+  name: conformance-policy
+spec:
+  version: 1.0.0
+  owner:
+    team: governance-team
+  rules:
+    - id: c1
+      effect: deny
+      when:
+        - key: action
+          operator: in
+          values:
+            - github.*
+        - key: environment.name
+          operator: in
+          values:
+            - production
+        - key: risk.level
+          operator: gte
+          values:
+            - high
+        - key: data.classification
+          operator: gt
+          values:
+            - internal
+        - key: data.classification
+          operator: lt
+          values:
+            - secret
+        - key: destination.provider
+          operator: in
+          values:
+            - x
+        - key: destination.region
+          operator: notIn
+          values:
+            - EU
+        - key: model.provider
+          operator: in
+          values:
+            - ollama
+        - key: model.name
+          operator: in
+          values:
+            - qwen3
+        - key: actor.type
+          operator: in
+          values:
+            - agent
+        - key: workflow.name
+          operator: in
+          values:
+            - w
+        - key: step.id
+          operator: in
+          values:
+            - s
+        - key: agent.id
+          operator: notIn
+          values:
+            - a

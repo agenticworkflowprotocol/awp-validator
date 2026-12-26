@@ -1,0 +1,21 @@
+# Conformance case 8.3-values-not-a-list
+# Spec section 8.3: values is a list.
+# Expected: invalid (schema.type at /spec/rules/0/when/0/values)
+apiVersion: awp.agenticworkflowprotocol.org/v1
+kind: Policy
+metadata:
+  name: conformance-policy
+spec:
+  version: 1.0.0
+  owner:
+    team: governance-team
+  rules:
+    - id: deploy-needs-approval
+      when:
+        - key: destination.region
+          operator: in
+          values: EU
+      effect: requireApproval
+      approval:
+        approvers:
+          - role: release-manager

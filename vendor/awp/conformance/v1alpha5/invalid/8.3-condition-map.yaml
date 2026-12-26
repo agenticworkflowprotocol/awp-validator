@@ -1,0 +1,20 @@
+# Conformance case 8.3-condition-map
+# Spec section 8.3: The condition map of v1alpha4 is removed; when is a list of match expressions.
+# Expected: invalid (schema.type at /spec/rules/0/when)
+apiVersion: awp.agenticworkflowprotocol.org/v1alpha5
+kind: Policy
+metadata:
+  name: conformance-policy
+spec:
+  version: 1.0.0
+  owner:
+    team: governance-team
+  rules:
+    - id: deploy-needs-approval
+      when:
+        action:
+          equals: production.deploy
+      effect: requireApproval
+      approval:
+        approvers:
+          - role: release-manager

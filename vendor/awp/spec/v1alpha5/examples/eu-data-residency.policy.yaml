@@ -1,0 +1,21 @@
+# Example: a reusable policy that keeps personal data inside the EU.
+apiVersion: awp.agenticworkflowprotocol.org/v1alpha5
+kind: Policy
+metadata:
+  name: eu-data-residency
+spec:
+  version: 1.0.0
+  owner:
+    team: data-protection
+    contact: data-protection@example.com
+  rules:
+    - id: personal-data-stays-in-eu
+      when:
+        - key: data.classification
+          operator: in
+          values: [personal, sensitive]
+        - key: destination.region
+          operator: notIn
+          values: [EU]
+      effect: deny
+      message: Personal and sensitive data must not leave the EU.

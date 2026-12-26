@@ -1,0 +1,40 @@
+# Conformance case 6.1-model-invalid-expiry
+# Spec section 6.1: approval.expires of a Model is a calendar date.
+# Expected: invalid (date.invalid at /spec/approval/expires)
+apiVersion: awp.agenticworkflowprotocol.org/v1alpha5
+kind: Model
+metadata:
+  name: example-small
+spec:
+  version: 2.0.0
+  owner:
+    team: platform-governance
+  provider: example-cloud-eu
+  name: example-small
+  versions:
+    - 2026-08
+  region: EU
+  limits:
+    contextTokens: 128000
+    maxOutputTokens: 16000
+  price:
+    currency: USD
+    inputPerMTok: 0.25
+    outputPerMTok: 1.25
+    effective: 2026-10-01
+  approval:
+    status: approved
+    expires: 2027-02-30
+  riskClassification: low
+  defaults:
+    maxOutputTokens: 2048
+  profiles:
+    extract:
+      temperature: 0
+    careful:
+      temperature: 0.1
+      reasoningEffort: high
+      topP: 0.9
+      stopSequences:
+        - END
+      seed: 7

@@ -1,12 +1,17 @@
-// Migration of AWP manifests to v1alpha4. v1alpha1 and v1alpha2 first move to the Kubernetes
-// resource model of v1alpha3 (v1alpha2 has the layout of v1alpha1 plus forEach, which carries over
-// unchanged). v1alpha4 only adds fields to v1alpha3, so from v1alpha3 only apiVersion changes.
-// Pure function on parsed documents; the CLI wrapper is `awp-check.mjs migrate`.
+// Migration of AWP manifests to v1alpha4, v1alpha5 and v1. v1alpha1 and v1alpha2 first move to the
+// Kubernetes resource model of v1alpha3 (v1alpha2 has the layout of v1alpha1 plus forEach, which
+// carries over unchanged). v1alpha4 only adds fields to v1alpha3, so from v1alpha3 only apiVersion
+// changes. v1alpha5 changes the policy syntax and the durations (migrate-v1alpha5.mjs).
+// Pure functions on parsed documents; the CLI wrapper is `awp-check.mjs migrate`. v1 has the content of v1alpha5.
+
+import { migrateV1alpha4ToV1alpha5 } from './migrate-v1alpha5.mjs';
 
 const V1ALPHA1 = 'awp.agenticworkflowprotocol.org/v1alpha1';
 const V1ALPHA2 = 'awp.agenticworkflowprotocol.org/v1alpha2';
 const V1ALPHA3 = 'awp.agenticworkflowprotocol.org/v1alpha3';
 const V1ALPHA4 = 'awp.agenticworkflowprotocol.org/v1alpha4';
+const V1ALPHA5 = 'awp.agenticworkflowprotocol.org/v1alpha5';
+const V1 = 'awp.agenticworkflowprotocol.org/v1';
 
 // Fields that leave metadata, in the order they are placed at the start of spec.
 const GOVERNANCE_FIELDS = ['version', 'description', 'owner', 'classification', 'purpose', 'risk', 'integrity', 'signature', 'provenance'];
@@ -86,3 +91,32 @@ export function migrateToV1alpha4(doc) {
   const { document, notes } = doc.apiVersion === V1ALPHA3 ? { document: structuredClone(doc), notes: [] } : migrateToV1alpha3(doc);
   return { document: { ...document, apiVersion: V1ALPHA4 }, notes };
 }
+
+/**
+ * Migrate one parsed manifest of an older version to v1alpha5. Returns { document, notes } like
+ * migrateToV1alpha3.
+ */
+export function migrateToV1alpha5(doc) {
+  if (!isObj(doc) || ![V1ALPHA1, V1ALPHA2, V1ALPHA3, V1ALPHA4].includes(doc.apiVersion)) {
+    throw new Error(`expected apiVersion ${V1ALPHA1}, ${V1ALPHA2}, ${V1ALPHA3} or ${V1ALPHA4}`);
+  }
+  const previous = doc.apiVersion === V1ALPHA4 ? { document: structuredClone(doc), notes: [] } : migrateToV1alpha4(doc);
+  const { document, notes } = migrateV1alpha4ToV1alpha5(previous.document);
+  return { document, notes: [...previous.notes, ...notes] };
+}
+
+/**
+ * Migrate one parsed manifest of an alpha version to v1 (spec v1 section 14.5): v1 has the content
+ * of v1alpha5, so from there only apiVersion changes. Returns { document, notes }.
+ */
+export function migrateToV1(doc) {
+  if (!isObj(doc) || ![V1ALPHA1, V1ALPHA2, V1ALPHA3, V1ALPHA4, V1ALPHA5].includes(doc.apiVersion)) {
+    throw new Error('expected the apiVersion of an alpha version (v1alpha1 to v1alpha5)');
+  }
+  const { document, notes } = doc.apiVersion === V1ALPHA5 ? { document: structuredClone(doc), notes: [] } : migrateToV1alpha5(doc);
+  return { document: { ...document, apiVersion: V1 }, notes };
+}
+
+/** The migration function per target version; the stable version is the default target. */
+export const MIGRATIONS = Object.freeze({ v1alpha4: migrateToV1alpha4, v1alpha5: migrateToV1alpha5, v1: migrateToV1 });
+export const DEFAULT_MIGRATION_TARGET = 'v1';

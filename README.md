@@ -3,9 +3,11 @@
 [![npm](https://img.shields.io/npm/v/@agenticworkflowprotocol/validator?label=npm)](https://www.npmjs.com/package/@agenticworkflowprotocol/validator) [![ci](https://github.com/agenticworkflowprotocol/awp-validator/actions/workflows/ci.yml/badge.svg)](https://github.com/agenticworkflowprotocol/awp-validator/actions/workflows/ci.yml) [![license](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
 Reference validator for [Agentic Workflow Protocol (AWP)](https://agenticworkflowprotocol.org)
-manifests: the YAML restrictions, the JSON Schema and the semantic rules of AWP `v1alpha4` (the
-current draft: `v1alpha3` plus step conditions `when` and workflow steps), `v1alpha3`, `v1alpha2`
-and `v1alpha1` (each document is checked against the schema of its own
+manifests: the YAML restrictions, the JSON Schema and the semantic rules of AWP `v1` (the stable
+version: tool steps without a model, schemas for step outputs and tool arguments, references by
+name, the kind `Model`, policy match expressions) and of the alpha versions `v1alpha5` (same
+content as `v1`), `v1alpha4`, `v1alpha3`, `v1alpha2` and `v1alpha1`
+(each document is checked against the schema of its own
 `apiVersion`), per
 conformance profile, with digest verification and machine-readable diagnostics.
 
@@ -83,11 +85,11 @@ Diagnostics follow [section 3 of the CLI output formats](https://github.com/agen
 `severity`, `code` (stable), `message`, `path` (JSON Pointer), `section`, `document`, `source`.
 
 Further exports: `formatText`, `formatJson` (the `awp validate` formats), `manifestDigest`, `jcs`,
-`migrateToV1alpha3`, `migrateToV1alpha4` (from every older version), `schemas` (by API version), `schema` (current draft `v1alpha4`), `provenance`, `KNOWN_PROFILES`, `API_VERSIONS`. Each
+`migrateToV1`, `migrateToV1alpha3`, `migrateToV1alpha4`, `migrateToV1alpha5` (each from every older version), `schemas` (by API version), `schema` (current version `v1`), `provenance`, `KNOWN_PROFILES`, `API_VERSIONS`. Each
 document result carries `awp`, the API version it was validated as. Types are included
 (`types/index.d.ts`). The schema files are also available as
-`@agenticworkflowprotocol/validator/schema/v1alpha1.json`, `.../schema/v1alpha2.json`, `.../schema/v1alpha3.json`, `.../schema/v1alpha4.json` and
-`.../schema.json` (current draft).
+`@agenticworkflowprotocol/validator/schema/v1alpha1.json`, `.../schema/v1alpha2.json`, `.../schema/v1alpha3.json`, `.../schema/v1alpha4.json`, `.../schema/v1alpha5.json`, `.../schema/v1.json` and
+`.../schema.json` (current version `v1`).
 
 ### Embedding in a runtime
 

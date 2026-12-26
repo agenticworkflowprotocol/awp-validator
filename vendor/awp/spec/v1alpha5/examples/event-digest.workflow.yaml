@@ -1,0 +1,34 @@
+# Example: a workflow whose agent refers to a Model by name (examples/example-small.model.yaml).
+# The reference carries no version: the platform governs the model, and the runtime records the
+# version and digest it resolved (spec 3.13).
+apiVersion: awp.agenticworkflowprotocol.org/v1alpha5
+kind: Workflow
+metadata:
+  name: event-digest
+spec:
+  version: 0.3.0
+  owner:
+    team: example-team
+  classification: internal
+  modelPolicy:
+    requirements:
+      approvalStatus: approved
+      region: EU
+      modelRef: true
+  agents:
+    - id: collector
+      model:
+        ref:
+          name: example-small
+        profile: extract
+        parameters:
+          maxOutputTokens: 8192
+      instructions: List events with date, title and link. Do not invent events.
+  workflow:
+    - id: collect
+      agent: collector
+      task: List the upcoming events on https://events.example.com.
+      outputs:
+        - name: events
+  permissions:
+    default: deny

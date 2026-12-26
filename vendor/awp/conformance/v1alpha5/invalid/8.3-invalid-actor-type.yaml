@@ -1,0 +1,22 @@
+# Conformance case 8.3-invalid-actor-type
+# Spec section 8.3: actor.type is agent, human, runtime or system.
+# Expected: invalid (policy.value-invalid at /spec/rules/0/when/0/values/0)
+apiVersion: awp.agenticworkflowprotocol.org/v1alpha5
+kind: Policy
+metadata:
+  name: conformance-policy
+spec:
+  version: 1.0.0
+  owner:
+    team: governance-team
+  rules:
+    - id: deploy-needs-approval
+      when:
+        - key: actor.type
+          operator: in
+          values:
+            - robot
+      effect: requireApproval
+      approval:
+        approvers:
+          - role: release-manager
