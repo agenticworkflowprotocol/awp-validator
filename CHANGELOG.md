@@ -4,6 +4,18 @@ All notable changes are documented in this file. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-12-26
+
+### Added
+
+- HTTP APIs in AWP `v1` (AEP-0034, decision D27 of the specification, spec 5.5.5): a workflow
+  declares REST endpoints in `spec.httpApis`, and a tool step calls an operation by name. The
+  schema of `v1` has `HttpApi` and `HttpOperation`; the semantic rules `http.*` check names,
+  hosts, paths, headers, parameters and the arguments of tool steps. `KNOWN_PROFILES` and the
+  type `Profile` gain `http`. This is a compatible addition to `v1`: version 1.0.0 rejects a
+  manifest that uses `spec.httpApis` as an unknown field.
+- The vendored conformance suite of `v1` has 368 cases (60 new).
+
 ## [1.0.0] - 2026-12-26
 
 ### Added

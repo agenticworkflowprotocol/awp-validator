@@ -1,7 +1,7 @@
 {
   "$comment": "Machine-readable index of the AWP v1 conformance suite. Each invalid case violates exactly one rule; `code` and `path` identify the expected diagnostic (see schema/README.md).",
   "suite": "awp-conformance",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "awp": "v1",
   "defaults": {
     "profiles": [
@@ -11,7 +11,8 @@
       "security",
       "mcp",
       "a2a",
-      "interaction"
+      "interaction",
+      "http"
     ],
     "verifyDigest": false
   },
@@ -2760,6 +2761,550 @@
       "file": "valid/9.4-pinned-images-security-profile.yaml",
       "section": "9.4",
       "rule": "Under the security profile images are pinned by digest.",
+      "expect": "valid"
+    },
+    {
+      "id": "5.5.5-http-api-tool-steps",
+      "file": "valid/5.5.5-http-api-tool-steps.yaml",
+      "section": "5.5.5",
+      "rule": "Tool steps call the operations of an HTTP API; the agent between them has no tools.",
+      "expect": "valid"
+    },
+    {
+      "id": "5.5.5-http-api-minimal",
+      "file": "valid/5.5.5-http-api-minimal.yaml",
+      "section": "5.5.5",
+      "rule": "An HTTP API needs a name, a base URL and one operation; auth and headers are optional.",
+      "expect": "valid"
+    },
+    {
+      "id": "5.5.5-http-api-auth-header",
+      "file": "valid/5.5.5-http-api-auth-header.yaml",
+      "section": "5.5.5",
+      "rule": "The scheme header sends the credential in the named header; basic and bearer use Authorization.",
+      "expect": "valid"
+    },
+    {
+      "id": "5.5.5-http-api-next-to-mcp",
+      "file": "valid/5.5.5-http-api-next-to-mcp.yaml",
+      "section": "5.5.5",
+      "rule": "A workflow may declare MCP servers and HTTP APIs; the names differ.",
+      "expect": "valid"
+    },
+    {
+      "id": "5.5.5-http-api-retry-idempotent",
+      "file": "valid/5.5.5-http-api-retry-idempotent.yaml",
+      "section": "5.5.5",
+      "rule": "retries on a GET or PUT operation raise no warning; the body argument may be absent from args.",
+      "expect": "valid"
+    },
+    {
+      "id": "3.3-profile-http-api",
+      "file": "invalid/3.3-profile-http-api.yaml",
+      "section": "3.3",
+      "rule": "spec.httpApis belongs to the http profile.",
+      "expect": "invalid",
+      "code": "profile.unsupported",
+      "path": "/spec/httpApis",
+      "profiles": [
+        "core",
+        "governance",
+        "audit",
+        "security",
+        "mcp",
+        "a2a",
+        "interaction"
+      ]
+    },
+    {
+      "id": "5.5.5-http-api-name-clash-mcp",
+      "file": "invalid/5.5.5-http-api-name-clash-mcp.yaml",
+      "section": "5.5.5",
+      "rule": "An HTTP API and an MCP server MUST NOT share a name.",
+      "expect": "invalid",
+      "code": "name.duplicate",
+      "path": "/spec/httpApis/0/name"
+    },
+    {
+      "id": "5.5.5-http-api-duplicate-operation",
+      "file": "invalid/5.5.5-http-api-duplicate-operation.yaml",
+      "section": "5.5.5",
+      "rule": "Operation names are unique within an HTTP API.",
+      "expect": "invalid",
+      "code": "name.duplicate",
+      "path": "/spec/httpApis/0/operations/1/name"
+    },
+    {
+      "id": "5.5.5-http-api-plain-http",
+      "file": "invalid/5.5.5-http-api-plain-http.yaml",
+      "section": "5.5.5",
+      "rule": "baseUrl MUST use https.",
+      "expect": "invalid",
+      "code": "schema.pattern",
+      "path": "/spec/httpApis/0/baseUrl"
+    },
+    {
+      "id": "5.5.5-http-api-base-url-userinfo",
+      "file": "invalid/5.5.5-http-api-base-url-userinfo.yaml",
+      "section": "5.5.5",
+      "rule": "baseUrl MUST NOT contain user information.",
+      "expect": "invalid",
+      "code": "schema.pattern",
+      "path": "/spec/httpApis/0/baseUrl"
+    },
+    {
+      "id": "5.5.5-http-api-base-url-query",
+      "file": "invalid/5.5.5-http-api-base-url-query.yaml",
+      "section": "5.5.5",
+      "rule": "baseUrl MUST NOT contain a query or a fragment.",
+      "expect": "invalid",
+      "code": "schema.pattern",
+      "path": "/spec/httpApis/0/baseUrl"
+    },
+    {
+      "id": "5.5.5-http-api-base-url-expression",
+      "file": "invalid/5.5.5-http-api-base-url-expression.yaml",
+      "section": "5.5.5",
+      "rule": "baseUrl is not expression-enabled: the target host is fixed in the manifest.",
+      "expect": "invalid",
+      "code": "schema.pattern",
+      "path": "/spec/httpApis/0/baseUrl"
+    },
+    {
+      "id": "5.5.5-http-api-no-operations",
+      "file": "invalid/5.5.5-http-api-no-operations.yaml",
+      "section": "5.5.5",
+      "rule": "An HTTP API declares at least one operation.",
+      "expect": "invalid",
+      "code": "schema.minItems",
+      "path": "/spec/httpApis/0/operations"
+    },
+    {
+      "id": "5.5.5-http-api-method-unknown",
+      "file": "invalid/5.5.5-http-api-method-unknown.yaml",
+      "section": "5.5.5",
+      "rule": "method is one of GET, POST, PUT, PATCH, DELETE.",
+      "expect": "invalid",
+      "code": "schema.enum",
+      "path": "/spec/httpApis/0/operations/0/method"
+    },
+    {
+      "id": "5.5.5-http-api-path-with-query",
+      "file": "invalid/5.5.5-http-api-path-with-query.yaml",
+      "section": "5.5.5",
+      "rule": "A path contains no query string; query parameters are declared in query.",
+      "expect": "invalid",
+      "code": "schema.pattern",
+      "path": "/spec/httpApis/0/operations/0/path"
+    },
+    {
+      "id": "5.5.5-http-api-path-traversal",
+      "file": "invalid/5.5.5-http-api-path-traversal.yaml",
+      "section": "5.5.5",
+      "rule": "A path MUST NOT contain the segments \".\" and \"..\".",
+      "expect": "invalid",
+      "code": "http.path-invalid",
+      "path": "/spec/httpApis/0/operations/0/path"
+    },
+    {
+      "id": "5.5.5-http-api-path-braces",
+      "file": "invalid/5.5.5-http-api-path-braces.yaml",
+      "section": "5.5.5",
+      "rule": "A path parameter is {name}; other braces are not allowed.",
+      "expect": "invalid",
+      "code": "schema.pattern",
+      "path": "/spec/httpApis/0/operations/0/path"
+    },
+    {
+      "id": "5.5.5-http-api-parameter-twice",
+      "file": "invalid/5.5.5-http-api-parameter-twice.yaml",
+      "section": "5.5.5",
+      "rule": "An argument is used once: in the path, in query or as body.",
+      "expect": "invalid",
+      "code": "http.parameter-duplicate",
+      "path": "/spec/httpApis/0/operations/0/query/1"
+    },
+    {
+      "id": "5.5.5-http-api-get-with-body",
+      "file": "invalid/5.5.5-http-api-get-with-body.yaml",
+      "section": "5.5.5",
+      "rule": "A GET operation has no request body.",
+      "expect": "invalid",
+      "code": "http.body-not-allowed",
+      "path": "/spec/httpApis/0/operations/0/body"
+    },
+    {
+      "id": "5.5.5-http-api-header-authorization",
+      "file": "invalid/5.5.5-http-api-header-authorization.yaml",
+      "section": "5.5.5",
+      "rule": "Fixed headers MUST NOT carry credentials: Authorization is reserved.",
+      "expect": "invalid",
+      "code": "http.header-reserved",
+      "path": "/spec/httpApis/0/headers/0/name"
+    },
+    {
+      "id": "5.5.5-http-api-header-host",
+      "file": "invalid/5.5.5-http-api-header-host.yaml",
+      "section": "5.5.5",
+      "rule": "Fixed headers MUST NOT set Host.",
+      "expect": "invalid",
+      "code": "http.header-reserved",
+      "path": "/spec/httpApis/0/headers/1/name"
+    },
+    {
+      "id": "5.5.5-http-api-header-line-break",
+      "file": "invalid/5.5.5-http-api-header-line-break.yaml",
+      "section": "5.5.5",
+      "rule": "A header value contains no line break.",
+      "expect": "invalid",
+      "code": "schema.pattern",
+      "path": "/spec/httpApis/0/headers/0/value"
+    },
+    {
+      "id": "5.5.5-http-api-auth-header-missing",
+      "file": "invalid/5.5.5-http-api-auth-header-missing.yaml",
+      "section": "5.5.5",
+      "rule": "The scheme header REQUIRES header.",
+      "expect": "invalid",
+      "code": "schema.required",
+      "path": "/spec/httpApis/0/auth"
+    },
+    {
+      "id": "5.5.5-http-api-auth-header-without-scheme",
+      "file": "invalid/5.5.5-http-api-auth-header-without-scheme.yaml",
+      "section": "5.5.5",
+      "rule": "header is only allowed with the scheme header.",
+      "expect": "invalid",
+      "code": "schema.not",
+      "path": "/spec/httpApis/0/auth"
+    },
+    {
+      "id": "5.5.5-http-api-auth-literal-token",
+      "file": "invalid/5.5.5-http-api-auth-literal-token.yaml",
+      "section": "5.5.5",
+      "rule": "A credential is a secretRef, never a literal value.",
+      "expect": "invalid",
+      "code": "schema.additionalProperties",
+      "path": "/spec/httpApis/0/auth"
+    },
+    {
+      "id": "5.5.5-http-api-secret-undeclared",
+      "file": "invalid/5.5.5-http-api-secret-undeclared.yaml",
+      "section": "7.9",
+      "rule": "auth.secretRef names a declared secret.",
+      "expect": "invalid",
+      "code": "secretRef.undeclared",
+      "path": "/spec/httpApis/0/auth/secretRef"
+    },
+    {
+      "id": "5.5.5-http-api-secret-scope",
+      "file": "invalid/5.5.5-http-api-secret-scope.yaml",
+      "section": "7.9",
+      "rule": "The scope of the secret includes the name of the HTTP API.",
+      "expect": "invalid",
+      "code": "secretRef.scope",
+      "path": "/spec/httpApis/0/auth/secretRef"
+    },
+    {
+      "id": "5.5.5-http-step-operation-unknown",
+      "file": "invalid/5.5.5-http-step-operation-unknown.yaml",
+      "section": "5.5.5",
+      "rule": "A tool step on an HTTP API names a declared operation.",
+      "expect": "invalid",
+      "code": "http.operation-unknown",
+      "path": "/spec/workflow/0/tool/name"
+    },
+    {
+      "id": "5.5.5-http-step-argument-unknown",
+      "file": "invalid/5.5.5-http-step-argument-unknown.yaml",
+      "section": "5.5.5",
+      "rule": "A tool step passes only arguments that the operation declares.",
+      "expect": "invalid",
+      "code": "http.argument-unknown",
+      "path": "/spec/workflow/0/args/expand"
+    },
+    {
+      "id": "5.5.5-http-step-argument-missing",
+      "file": "invalid/5.5.5-http-step-argument-missing.yaml",
+      "section": "5.5.5",
+      "rule": "Every path parameter needs an argument.",
+      "expect": "invalid",
+      "code": "http.argument-missing",
+      "path": "/spec/workflow/0/args"
+    },
+    {
+      "id": "5.5.5-http-api-as-tool-source",
+      "file": "invalid/5.5.5-http-api-as-tool-source.yaml",
+      "section": "5.5.5",
+      "rule": "An agent cannot list an HTTP API as a tool source.",
+      "expect": "invalid",
+      "code": "http.not-a-tool-source",
+      "path": "/spec/agents/0/tools/0/server"
+    },
+    {
+      "id": "5.5.5-http-api-unknown-field",
+      "file": "invalid/5.5.5-http-api-unknown-field.yaml",
+      "section": "5.5.5",
+      "rule": "An unknown field in an HTTP API is rejected.",
+      "expect": "invalid",
+      "code": "schema.additionalProperties",
+      "path": "/spec/httpApis/0"
+    },
+    {
+      "id": "5.5.5-http-step-profile",
+      "file": "invalid/5.5.5-http-step-profile.yaml",
+      "section": "3.3",
+      "rule": "A tool step on an HTTP API belongs to the http profile, not to the mcp profile.",
+      "expect": "invalid",
+      "code": "profile.unsupported",
+      "path": "/spec/workflow/0",
+      "profiles": [
+        "core",
+        "governance",
+        "audit",
+        "security",
+        "mcp",
+        "a2a",
+        "interaction"
+      ]
+    },
+    {
+      "id": "5.5.5-http-api-host-allowed",
+      "file": "valid/5.5.5-http-api-host-allowed.yaml",
+      "section": "5.5.5",
+      "rule": "With network egress denied, the host of baseUrl is listed in allowHosts.",
+      "expect": "valid"
+    },
+    {
+      "id": "5.5.5-http-api-host-not-allowed",
+      "file": "invalid/5.5.5-http-api-host-not-allowed.yaml",
+      "section": "5.5.5",
+      "rule": "With network egress denied, the host of baseUrl MUST be listed in allowHosts.",
+      "expect": "invalid",
+      "code": "http.host-not-allowed",
+      "path": "/spec/httpApis/0/baseUrl"
+    },
+    {
+      "id": "5.5.5-http-api-base-url-traversal",
+      "file": "invalid/5.5.5-http-api-base-url-traversal.yaml",
+      "section": "5.5.5",
+      "rule": "The path of baseUrl has no segment \".\" or \"..\" and no parameter.",
+      "expect": "invalid",
+      "code": "http.path-invalid",
+      "path": "/spec/httpApis/0/baseUrl"
+    },
+    {
+      "id": "5.5.5-http-api-base-url-backslash",
+      "file": "invalid/5.5.5-http-api-base-url-backslash.yaml",
+      "section": "5.5.5",
+      "rule": "baseUrl contains no backslash: a URL library could read another host.",
+      "expect": "invalid",
+      "code": "schema.pattern",
+      "path": "/spec/httpApis/0/baseUrl"
+    },
+    {
+      "id": "5.5.5-http-api-base-url-percent",
+      "file": "invalid/5.5.5-http-api-base-url-percent.yaml",
+      "section": "5.5.5",
+      "rule": "The path of baseUrl contains no percent-encoding.",
+      "expect": "invalid",
+      "code": "schema.pattern",
+      "path": "/spec/httpApis/0/baseUrl"
+    },
+    {
+      "id": "5.5.5-http-api-base-url-host-parameter",
+      "file": "invalid/5.5.5-http-api-base-url-host-parameter.yaml",
+      "section": "5.5.5",
+      "rule": "The host of baseUrl contains no parameter.",
+      "expect": "invalid",
+      "code": "schema.pattern",
+      "path": "/spec/httpApis/0/baseUrl"
+    },
+    {
+      "id": "5.5.5-http-api-base-url-ip-address",
+      "file": "invalid/5.5.5-http-api-base-url-ip-address.yaml",
+      "section": "5.5.5",
+      "rule": "The host of baseUrl is a host name, not an IP address or a number.",
+      "expect": "invalid",
+      "code": "schema.pattern",
+      "path": "/spec/httpApis/0/baseUrl"
+    },
+    {
+      "id": "5.5.5-http-api-base-url-numeric-host",
+      "file": "invalid/5.5.5-http-api-base-url-numeric-host.yaml",
+      "section": "5.5.5",
+      "rule": "The host of baseUrl is a host name, not an IP address or a number.",
+      "expect": "invalid",
+      "code": "schema.pattern",
+      "path": "/spec/httpApis/0/baseUrl"
+    },
+    {
+      "id": "5.5.5-http-api-base-url-upper-case",
+      "file": "invalid/5.5.5-http-api-base-url-upper-case.yaml",
+      "section": "5.5.5",
+      "rule": "The host of baseUrl is written in lower case.",
+      "expect": "invalid",
+      "code": "schema.pattern",
+      "path": "/spec/httpApis/0/baseUrl"
+    },
+    {
+      "id": "5.5.5-http-api-base-url-unicode-host",
+      "file": "invalid/5.5.5-http-api-base-url-unicode-host.yaml",
+      "section": "5.5.5",
+      "rule": "A host name outside ASCII is written in its punycode form.",
+      "expect": "invalid",
+      "code": "schema.pattern",
+      "path": "/spec/httpApis/0/baseUrl"
+    },
+    {
+      "id": "5.5.5-http-api-base-url-port-text",
+      "file": "invalid/5.5.5-http-api-base-url-port-text.yaml",
+      "section": "5.5.5",
+      "rule": "A port consists of digits.",
+      "expect": "invalid",
+      "code": "schema.pattern",
+      "path": "/spec/httpApis/0/baseUrl"
+    },
+    {
+      "id": "5.5.5-http-api-base-url-fragment",
+      "file": "invalid/5.5.5-http-api-base-url-fragment.yaml",
+      "section": "5.5.5",
+      "rule": "baseUrl MUST NOT contain a query or a fragment.",
+      "expect": "invalid",
+      "code": "schema.pattern",
+      "path": "/spec/httpApis/0/baseUrl"
+    },
+    {
+      "id": "5.5.5-http-api-base-url-empty-segment",
+      "file": "invalid/5.5.5-http-api-base-url-empty-segment.yaml",
+      "section": "5.5.5",
+      "rule": "The path of baseUrl has no empty segment.",
+      "expect": "invalid",
+      "code": "schema.pattern",
+      "path": "/spec/httpApis/0/baseUrl"
+    },
+    {
+      "id": "5.5.5-http-api-base-url-port-range",
+      "file": "invalid/5.5.5-http-api-base-url-port-range.yaml",
+      "section": "5.5.5",
+      "rule": "A port is between 1 and 65535.",
+      "expect": "invalid",
+      "code": "http.port-invalid",
+      "path": "/spec/httpApis/0/baseUrl"
+    },
+    {
+      "id": "5.5.5-http-api-path-double-slash",
+      "file": "invalid/5.5.5-http-api-path-double-slash.yaml",
+      "section": "5.5.5",
+      "rule": "A path has no empty segment: it cannot name another host.",
+      "expect": "invalid",
+      "code": "schema.pattern",
+      "path": "/spec/httpApis/0/operations/0/path"
+    },
+    {
+      "id": "5.5.5-http-api-path-percent",
+      "file": "invalid/5.5.5-http-api-path-percent.yaml",
+      "section": "5.5.5",
+      "rule": "A path contains no percent-encoding.",
+      "expect": "invalid",
+      "code": "schema.pattern",
+      "path": "/spec/httpApis/0/operations/0/path"
+    },
+    {
+      "id": "5.5.5-http-api-path-backslash",
+      "file": "invalid/5.5.5-http-api-path-backslash.yaml",
+      "section": "5.5.5",
+      "rule": "A path contains no backslash.",
+      "expect": "invalid",
+      "code": "schema.pattern",
+      "path": "/spec/httpApis/0/operations/0/path"
+    },
+    {
+      "id": "5.5.5-http-api-path-relative",
+      "file": "invalid/5.5.5-http-api-path-relative.yaml",
+      "section": "5.5.5",
+      "rule": "A path starts with \"/\".",
+      "expect": "invalid",
+      "code": "schema.pattern",
+      "path": "/spec/httpApis/0/operations/0/path"
+    },
+    {
+      "id": "5.5.5-http-api-name-reserved",
+      "file": "invalid/5.5.5-http-api-name-reserved.yaml",
+      "section": "5.5.5",
+      "rule": "An HTTP API MUST NOT have a name that gives its operations the identifier of a well-known action.",
+      "expect": "invalid",
+      "code": "http.name-reserved",
+      "path": "/spec/httpApis/0/name"
+    },
+    {
+      "id": "5.5.5-http-api-duplicate-name",
+      "file": "invalid/5.5.5-http-api-duplicate-name.yaml",
+      "section": "5.5.5",
+      "rule": "Names of HTTP APIs are unique.",
+      "expect": "invalid",
+      "code": "name.duplicate",
+      "path": "/spec/httpApis/1/name"
+    },
+    {
+      "id": "5.5.5-http-api-duplicate-header",
+      "file": "invalid/5.5.5-http-api-duplicate-header.yaml",
+      "section": "5.5.5",
+      "rule": "Header names are unique, without regard to case.",
+      "expect": "invalid",
+      "code": "name.duplicate",
+      "path": "/spec/httpApis/0/headers/1/name"
+    },
+    {
+      "id": "5.5.5-http-api-header-equals-auth-header",
+      "file": "invalid/5.5.5-http-api-header-equals-auth-header.yaml",
+      "section": "5.5.5",
+      "rule": "A fixed header MUST NOT be the header of auth.header.",
+      "expect": "invalid",
+      "code": "http.header-reserved",
+      "path": "/spec/httpApis/0/headers/1/name"
+    },
+    {
+      "id": "5.5.5-http-api-auth-header-reserved",
+      "file": "invalid/5.5.5-http-api-auth-header-reserved.yaml",
+      "section": "5.5.5",
+      "rule": "auth.header MUST NOT be a header that the runtime sets for the transport.",
+      "expect": "invalid",
+      "code": "http.header-reserved",
+      "path": "/spec/httpApis/0/auth/header"
+    },
+    {
+      "id": "5.5.5-http-api-header-method-override",
+      "file": "invalid/5.5.5-http-api-header-method-override.yaml",
+      "section": "5.5.5",
+      "rule": "A fixed header MUST NOT change the method of the request.",
+      "expect": "invalid",
+      "code": "http.header-reserved",
+      "path": "/spec/httpApis/0/headers/1/name"
+    },
+    {
+      "id": "5.5.5-http-api-auth-scheme-unknown",
+      "file": "invalid/5.5.5-http-api-auth-scheme-unknown.yaml",
+      "section": "5.5.5",
+      "rule": "auth.scheme is bearer, basic or header.",
+      "expect": "invalid",
+      "code": "schema.enum",
+      "path": "/spec/httpApis/0/auth/scheme"
+    },
+    {
+      "id": "5.5.5-http-api-body-in-query",
+      "file": "invalid/5.5.5-http-api-body-in-query.yaml",
+      "section": "5.5.5",
+      "rule": "An argument is used once: in the path, in query or as body.",
+      "expect": "invalid",
+      "code": "http.parameter-duplicate",
+      "path": "/spec/httpApis/0/operations/1/body"
+    },
+    {
+      "id": "5.5.5-http-api-port-and-path",
+      "file": "valid/5.5.5-http-api-port-and-path.yaml",
+      "section": "5.5.5",
+      "rule": "baseUrl may have a port and a path with a trailing slash; a path may mix literal text and parameters in a segment.",
       "expect": "valid"
     }
   ]

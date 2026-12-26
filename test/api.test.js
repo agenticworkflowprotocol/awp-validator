@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { readFileSync } from 'node:fs';
 import { API_VERSION, API_VERSIONS, KNOWN_PROFILES, UsageError, migrateToV1, migrateToV1alpha3, migrateToV1alpha4, migrateToV1alpha5, provenance, schema, schemas, validateManifest, validateText } from '../src/index.js';
 import { parse as parseFirst, stringify } from 'yaml';
 
@@ -108,7 +109,7 @@ test('unknown profiles are a usage error', () => {
 
 test('schema, profiles and provenance are exported', () => {
   assert.equal(schema.$schema, 'https://json-schema.org/draft/2020-12/schema');
-  assert.deepEqual(KNOWN_PROFILES, ['core', 'governance', 'audit', 'security', 'mcp', 'a2a', 'interaction']);
+  assert.deepEqual(KNOWN_PROFILES, ['core', 'governance', 'audit', 'security', 'mcp', 'a2a', 'interaction', 'http']);
   assert.equal(schema.$id, 'https://agenticworkflowprotocol.org/schema/awp.v1.json', 'the default schema is the current version');
   assert.equal(API_VERSION, 'v1');
   assert.match(provenance.source.commit, /^[0-9a-f]{40}$/);
@@ -235,7 +236,31 @@ test('v1: the stable version has the content of v1alpha5, migration from every a
   ];
   const codes = validateText(stringify(flow)).documents[0].diagnostics.filter((d) => d.severity === 'error').map((d) => d.code);
   assert.deepEqual(codes, ['expr.field-access-without-schema']);
-  // Apart from $id, title, description and the apiVersion constants the two schemas are the same.
-  const normalised = (s) => JSON.stringify(s).replaceAll('v1alpha5', 'v1');
+  // Apart from $id, title, description, the apiVersion constants and the additions to v1
+  // (spec 14.6: HTTP APIs) the two schemas are the same.
+  const normalised = (s) => {
+    const copy = structuredClone(s);
+    delete copy.$defs.HttpApi;
+    delete copy.$defs.HttpOperation;
+    delete copy.$defs.WorkflowSpec.properties.httpApis;
+    copy.$defs.ToolCall.description = '';
+    copy.$defs.ToolCall.properties.server.description = '';
+    return JSON.stringify(copy).replaceAll('v1alpha5', 'v1');
+  };
   assert.equal(normalised(schemas.v1alpha5), normalised(schemas.v1));
+});
+
+test('v1 HTTP APIs: a tool step calls a declared REST operation, the URL grammar is narrow', () => {
+  const example = readFileSync(new URL('../vendor/awp/spec/v1/examples/ticket-optimizer-http.workflow.yaml', import.meta.url), 'utf8');
+  const errors = (text, options) => validateText(text, options).documents[0].diagnostics.filter((d) => d.severity === 'error').map((d) => d.code);
+  assert.deepEqual(errors(example), []);
+  assert.deepEqual(errors(example, { profiles: ['core', 'governance', 'audit', 'security', 'mcp'] }).filter((c) => c !== 'profile.unsupported'), []);
+  assert.ok(errors(example, { profiles: ['core', 'governance', 'audit', 'security', 'mcp'] }).includes('profile.unsupported'));
+  assert.deepEqual(errors(example.replace('name: getTicket\n      args:', 'name: deleteTicket\n      args:')), ['http.operation-unknown']);
+  assert.deepEqual(errors(example.replace('fields: summary,description', 'expand: all')), ['http.argument-unknown']);
+  assert.deepEqual(errors(example.replace('https://tickets.example.com/rest/api/3', 'https://tickets.example.com/rest/%2e%2e/admin')), ['schema.pattern']);
+  assert.deepEqual(errors(example.replace('https://tickets.example.com/rest/api/3', 'https://169.254.169.254/latest')), ['schema.pattern']);
+  assert.deepEqual(errors(example.replace('path: /issue/{id}\n          query', 'path: /issue/../{id}\n          query')), ['http.path-invalid']);
+  // The alpha versions do not have the field.
+  assert.ok(errors(example.replace('/v1\n', '/v1alpha5\n')).includes('schema.additionalProperties'));
 });

@@ -11,8 +11,8 @@
   ],
   "source": {
     "repository": "https://github.com/agenticworkflowprotocol/agenticworkflowprotocol.org",
-    "commit": "039adda550c88770357dd1bf5adf21dfb20189fe",
-    "commitDate": "2026-12-26T09:58:34+01:00"
+    "commit": "00721d399207a1c578952735752ed7d6a3a00eb2",
+    "commitDate": "2026-12-26T12:07:12+01:00"
   },
   "licenses": {
     "Apache-2.0": "code, JSON schema, conformance manifests and examples (LICENSE)",
@@ -49,11 +49,11 @@
     },
     {
       "path": "schema/awp.v1.json",
-      "sha256": "a6b25f44f99f242f4ba24d11d412b3a92cf3aa2677dc494fd212a34d38e8cd0e"
+      "sha256": "1ebe2341fb30e2699d6217c4d9d7647850303e73fe580d5f88a039ec44163a98"
     },
     {
       "path": "conformance/semantic.mjs",
-      "sha256": "c91969b823b7f7a3dab24608c313a9b0fa3918e0e98d191740a11621eb293afd"
+      "sha256": "0530b87da1308142b04cf12a3d8262a23d054ec074043bc140d01882951bc4ab"
     },
     {
       "path": "conformance/human-input.mjs",
@@ -4525,7 +4525,7 @@
     },
     {
       "path": "conformance/v1/index.json",
-      "sha256": "d5732163a2423193b9172580c1a06ce5554d829f000c1b3f0d4984965512c0ff"
+      "sha256": "b6f45d71a37dd5a7761047cf5eeca6d9aa932a3132db17fef5e9a0c8f718606e"
     },
     {
       "path": "conformance/v1/invalid/10.2-invalid-integrity-mode.yaml",
@@ -4662,6 +4662,10 @@
     {
       "path": "conformance/v1/invalid/3.3-profile-high-risk.yaml",
       "sha256": "c35d43e8c74e06ccc2172f2da3a1e307c8d0b7284e316819bd9217f1b07ee011"
+    },
+    {
+      "path": "conformance/v1/invalid/3.3-profile-http-api.yaml",
+      "sha256": "bb18d8589171cd9c965fea6787c08ff29a0ff04d3f530e0ffa9027a36582b5ff"
     },
     {
       "path": "conformance/v1/invalid/3.3-profile-interaction-step.yaml",
@@ -4998,6 +5002,214 @@
     {
       "path": "conformance/v1/invalid/5.5.4-invalid-group-identifier.yaml",
       "sha256": "c8de0368985b2251a5b84d12f4cd409f21de9727c148c3cf604aa94397d78ba1"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-as-tool-source.yaml",
+      "sha256": "b94f214f64c9506759fb9c600ba3911e4e6c8d4e08749d3c962f6dcbb2340134"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-auth-header-missing.yaml",
+      "sha256": "5102c7964ea1869f00d2e9e638ef830ebffb012cae995b870f175059fd337899"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-auth-header-reserved.yaml",
+      "sha256": "deea9a44c12b899112142f18b08930df824db6eb6434bfc2389bc7a66cb27c60"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-auth-header-without-scheme.yaml",
+      "sha256": "6819fefb6721b8f3323ed0b150895dc4db65d45fbb21a57b0d9ed7dd19c976c4"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-auth-literal-token.yaml",
+      "sha256": "dd779ab811a80687b9a3cd2a9fd43cf15efbedf363e14b24ccdc0d2fd857cea3"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-auth-scheme-unknown.yaml",
+      "sha256": "0827f629cf5d602031c500016b4c1f2d4412d94897d5a70cef0f89a649dcec9c"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-base-url-backslash.yaml",
+      "sha256": "47efcf124836f18b4ede3d501418313de1f9063fad9daa3e7aeb5f8a7b3612e4"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-base-url-empty-segment.yaml",
+      "sha256": "a43dc69e0ab5b213f0a05096895399f5724af8b2554cf2ea14c06a01afd72e41"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-base-url-expression.yaml",
+      "sha256": "562346e1a3939ce0ee620385406e6465bab9add47e12c55602eed9ea74b8a94c"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-base-url-fragment.yaml",
+      "sha256": "96253f7a01ff47276c6bb614391e83a88ebf7f5dfa7a9b3d786689671ce18d66"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-base-url-host-parameter.yaml",
+      "sha256": "310d6f57b87cf86d1b1820b72288a350f1397a8fc9aeeea4dc5d29ae3e11c741"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-base-url-ip-address.yaml",
+      "sha256": "71f9f9b6a0058f629035fc117b1dfb8edf57ebee1bfac7c7460a689194a0c85a"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-base-url-numeric-host.yaml",
+      "sha256": "ed35ebaa933d203b1642db4e953be1b14908f3bd1d4400c75a032f0ac0af8ed2"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-base-url-percent.yaml",
+      "sha256": "9f1962788086f99d6aa4fef592b7cb57ee90b93192743a713d80ed5a584b9e4c"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-base-url-port-range.yaml",
+      "sha256": "c89ceec29a0d09492b4a3f4822c731467327ac9aaecb6683ef96a5b993251931"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-base-url-port-text.yaml",
+      "sha256": "b19bbb61ebd628b9a9754faa4b63cca1a4d456ae562de7a490604cafa3434605"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-base-url-query.yaml",
+      "sha256": "1a739f0ddd123518ca5b1805fc22ccd03eb8485caba2f7a8b9c34dc8868d0155"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-base-url-traversal.yaml",
+      "sha256": "07917000f5ba10706bc84f0ba3b1caba8a9ed4e7f69fe4744ada746c8081e7ec"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-base-url-unicode-host.yaml",
+      "sha256": "9c58b83bedca89ad0d4bc0603529a5786c2ffd841ebe4f974ed3c4ba97956710"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-base-url-upper-case.yaml",
+      "sha256": "163f133b6b12f3c173a96006a0f6d733e0e317845817227924f553c4298fd72e"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-base-url-userinfo.yaml",
+      "sha256": "4f25d5dc9ffb9a6ad7b245415ed426c5c99f91a8c3028b0965b97abf8ed9e8d6"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-body-in-query.yaml",
+      "sha256": "1d9cc3449c0caba8dcff0bbc3b2648781ddea0fbb7edffeb463dc639ab323dca"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-duplicate-header.yaml",
+      "sha256": "e53440324ae08369f395d1018d2a006a1b69f09ee8cfc99608959ad0f7dee7d6"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-duplicate-name.yaml",
+      "sha256": "aecf13ffba54500c4b22a960bb76338c376accbe9fb5adb23e84854c394d02de"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-duplicate-operation.yaml",
+      "sha256": "aaadbb251469fb389dcf5dd32b03621fdb224f79fb5bf8cd52f34ccdc609189f"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-get-with-body.yaml",
+      "sha256": "31eafd60ea9e79687f3c5b3dcc425a7185ada2d8bc1764a8bcdfd35ed54385b5"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-header-authorization.yaml",
+      "sha256": "4ba1115bca0fe1ef8347cc101273a9a7364064481510ee241f845c08661520a2"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-header-equals-auth-header.yaml",
+      "sha256": "ceec9773c8f5867591d674cccc2b7f32ca00c03614357a79d89a7815418d3e4b"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-header-host.yaml",
+      "sha256": "94209907451b8ba0871ca8aa78d55bc33eec50c8a33fd5265e9e7f753be391ec"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-header-line-break.yaml",
+      "sha256": "71feadca602fcf0cc4c516b7526f53fa184dd5c1f2b9debce9d6cddf7c355ece"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-header-method-override.yaml",
+      "sha256": "d09fbb2794af9174806fda2650893a2d53d04891fc1d71877cc6f64fdd46df97"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-host-not-allowed.yaml",
+      "sha256": "396bb390bc49506dea97e8729f589f29e7d3f6aa465a15451b1185117ac0df76"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-method-unknown.yaml",
+      "sha256": "3abe7cfd2f49cf4dbc58622720acad0b14ec3daeb68ac5427ce403fecee2e547"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-name-clash-mcp.yaml",
+      "sha256": "8c5a4b95b99a09216cfffddd6fc2c1b4b56abafbe0b6ed2725874969b261fd09"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-name-reserved.yaml",
+      "sha256": "53a78cc55f0a086492818d469f9a6d4f0cf4f3e28fd9bd79167a6e3dc4af2e13"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-no-operations.yaml",
+      "sha256": "14be60de8d23d7adf5dd083de16ce13fe9b0ea3def34645b7beb5f8915bfbb4f"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-parameter-twice.yaml",
+      "sha256": "aed89ca652d18a59532c33765810899064ebf504a5f5643ab8e227b9e61e6c1e"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-path-backslash.yaml",
+      "sha256": "414ebf446965cfd7588706d1d34c1b97c226c4ad862e585fb60b14d28c7d832c"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-path-braces.yaml",
+      "sha256": "34a5e7123caaab20c8011e0916cf88044d66b15f2544fc3a80bc92ce5e62d548"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-path-double-slash.yaml",
+      "sha256": "fcb75a13eed1940bc40fbecf31d511f20497e060aa8cbed88165f6060bb5647e"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-path-percent.yaml",
+      "sha256": "6340a7bfe029a7fe66be78a5df067cf61f054131bcb4e8dd3e21fdc97e8e2395"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-path-relative.yaml",
+      "sha256": "a7e7e577d5858e34c70be8649d0831edd8349251f1657a770683fe11f85ee772"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-path-traversal.yaml",
+      "sha256": "1609588c49dbf159d76924eb8349b7f854853c4e628feab7533b888457d2b3cd"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-path-with-query.yaml",
+      "sha256": "436d7b531d436ff164e9e0099dd55e3cfb4695456566f69cbf727a620f999ad3"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-plain-http.yaml",
+      "sha256": "793675211debf450e45a29718e79f49595bdfb90a3ea6036235baa7bd3251575"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-secret-scope.yaml",
+      "sha256": "8ef59fccec0b17522712778e61223b4edc971c1f8142bceadf2adc81f70a1eb4"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-secret-undeclared.yaml",
+      "sha256": "3783292961ba07817e44c8d5b2e6216f020a5230a6ad4681a7bef5c2c47c655d"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-api-unknown-field.yaml",
+      "sha256": "79398d52149d915349aa04b56ed6dabe1f7b11426b64b545d48d712d5c677af3"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-step-argument-missing.yaml",
+      "sha256": "5ef7fd14de0b4626dff97337fdf415e39ab55282b6f96c7e0a96c4481dae9878"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-step-argument-unknown.yaml",
+      "sha256": "23a35dc961f41bc7a14e4aee64463b25202aae88d79dbf5226751c37208fab29"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-step-operation-unknown.yaml",
+      "sha256": "320dff9645f2860f0f92b2f8b812c393b344363aac95882c70e4fb0f1cc601f7"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.5-http-step-profile.yaml",
+      "sha256": "cfe58697f3e3f7cbf9fc7081e22102cbf0ed3fdf14ecf782c7033a06d36e534b"
     },
     {
       "path": "conformance/v1/invalid/5.6.1-agent-step-with-command.yaml",
@@ -5604,6 +5816,34 @@
       "sha256": "93a99245b905f47b100df8f66233eaecc827dfaa441e59e59d23424ede4e5a50"
     },
     {
+      "path": "conformance/v1/valid/5.5.5-http-api-auth-header.yaml",
+      "sha256": "6e79dfcaf43a5625ea7dbd5e5490621dc602c6f13a40f48d30902eadb80a1d50"
+    },
+    {
+      "path": "conformance/v1/valid/5.5.5-http-api-host-allowed.yaml",
+      "sha256": "f36ec051fe6bdbe14b4b6224801d0733586534a30f7a6e8a1337319ec94b02eb"
+    },
+    {
+      "path": "conformance/v1/valid/5.5.5-http-api-minimal.yaml",
+      "sha256": "21d1a1b9c51afafa94a832a5b773e5e2c907c0bb43103aeffdb5d78c8c9c53bf"
+    },
+    {
+      "path": "conformance/v1/valid/5.5.5-http-api-next-to-mcp.yaml",
+      "sha256": "f23c12b16169fa0c373e3ca72d690cd21666b6e12d5e42f4310b9dfcef086645"
+    },
+    {
+      "path": "conformance/v1/valid/5.5.5-http-api-port-and-path.yaml",
+      "sha256": "f5d63870c55b482d38ac43c373f9ef11753deaafa8474c349b0e53ea39786ee1"
+    },
+    {
+      "path": "conformance/v1/valid/5.5.5-http-api-retry-idempotent.yaml",
+      "sha256": "0eae809f99a88e5b622db28efcd0309fd94d1297a12f90db03d4765f59e30bc0"
+    },
+    {
+      "path": "conformance/v1/valid/5.5.5-http-api-tool-steps.yaml",
+      "sha256": "9635b3ec183ccada5dd69acd149c070f1655f5ee2507b0aa8671ffcc2f5b2723"
+    },
+    {
       "path": "conformance/v1/valid/5.6.1-when-exists-and-in.yaml",
       "sha256": "c296e60b64d034d98cfe2ff42428d3173dcae24569b2e41a024fbb530bccf87b"
     },
@@ -6034,6 +6274,10 @@
     {
       "path": "spec/v1/examples/security-review.a2a.workflow.yaml",
       "sha256": "a42a017ee372172d74c336caf7ea19636fcd04f5f8fdb160a0d7f6737c3aa3b8"
+    },
+    {
+      "path": "spec/v1/examples/ticket-optimizer-http.workflow.yaml",
+      "sha256": "075080a2d919ea1170378eb7774e57da9b73126d1dfb54c1fefc5c584ffe10fc"
     },
     {
       "path": "spec/v1/examples/ticket-optimizer.workflow.yaml",
