@@ -2409,6 +2409,13 @@
             "$ref": "#/$defs/McpServer"
           }
         },
+        "httpApis": {
+          "description": "HTTP APIs that tool steps may call (spec 5.5.5).",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/HttpApi"
+          }
+        },
         "actionGroups": {
           "$ref": "#/$defs/ActionGroups"
         },
@@ -3993,11 +4000,11 @@
       "type": "object"
     },
     "ToolCall": {
-      "description": "The one tool a tool step calls (spec 5.6.7): a tool of a declared MCP server, or a built-in tool of the runtime when server is absent.",
+      "description": "The one tool a tool step calls (spec 5.6.7): a tool of a declared MCP server, an operation of a declared HTTP API (spec 5.5.5), or a built-in tool of the runtime when server is absent.",
       "type": "object",
       "properties": {
         "server": {
-          "description": "Name of an MCP server of spec.mcpServers.",
+          "description": "Name of an MCP server of spec.mcpServers or of an HTTP API of spec.httpApis.",
           "$ref": "#/$defs/Name"
         },
         "name": {
@@ -4011,6 +4018,165 @@
       },
       "required": [
         "name"
+      ],
+      "additionalProperties": false
+    },
+    "HttpOperation": {
+      "description": "Operation of an HTTP API (spec 5.5.5): one HTTP request with a fixed method and path. A tool step calls it by name.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "description": "Operation name, the tool name of a tool step.",
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,63}$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "method": {
+          "enum": [
+            "GET",
+            "POST",
+            "PUT",
+            "PATCH",
+            "DELETE"
+          ]
+        },
+        "path": {
+          "description": "Path below baseUrl: segments of literal characters and {name} parameters. No query, fragment, percent-encoding, backslash or empty segment.",
+          "type": "string",
+          "pattern": "^(/|(/([A-Za-z0-9._~!$&'()*+,;=:@-]|\\{[a-zA-Z_][a-zA-Z0-9_-]{0,62}\\})+)+/?)$",
+          "maxLength": 1024
+        },
+        "query": {
+          "description": "Arguments sent as query parameters.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,62}$"
+          },
+          "uniqueItems": true
+        },
+        "body": {
+          "description": "Argument whose value is the JSON request body.",
+          "type": "string",
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,62}$"
+        },
+        "extensions": {
+          "$ref": "#/$defs/Extensions"
+        }
+      },
+      "required": [
+        "name",
+        "method",
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "HttpApi": {
+      "description": "HTTP API (spec 5.5.5): a base URL and the operations that tool steps may call.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/Name"
+        },
+        "baseUrl": {
+          "description": "HTTPS URL: a lower-case host name (no IP address), an optional port and an optional path of literal segments. No user information, query, fragment, percent-encoding or parameter.",
+          "type": "string",
+          "pattern": "^https://([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\\.)*[a-z]([a-z0-9-]{0,61}[a-z0-9])?(:[0-9]{1,5})?(/[A-Za-z0-9._~!$&'()*+,;=:@-]+)*/?$",
+          "maxLength": 2048
+        },
+        "auth": {
+          "type": "object",
+          "properties": {
+            "secretRef": {
+              "$ref": "#/$defs/Name"
+            },
+            "scheme": {
+              "enum": [
+                "bearer",
+                "basic",
+                "header"
+              ]
+            },
+            "header": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9!#$%&'*+.^_`|~-]{1,64}$"
+            },
+            "extensions": {
+              "$ref": "#/$defs/Extensions"
+            }
+          },
+          "required": [
+            "secretRef"
+          ],
+          "additionalProperties": false,
+          "if": {
+            "properties": {
+              "scheme": {
+                "const": "header"
+              }
+            },
+            "required": [
+              "scheme"
+            ]
+          },
+          "then": {
+            "required": [
+              "header"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "header"
+              ]
+            }
+          }
+        },
+        "headers": {
+          "description": "Fixed request headers. No credentials.",
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9!#$%&'*+.^_`|~-]{1,64}$"
+              },
+              "value": {
+                "type": "string",
+                "pattern": "^[\\t\\x20-\\x7e]*$",
+                "maxLength": 1024
+              },
+              "extensions": {
+                "$ref": "#/$defs/Extensions"
+              }
+            },
+            "required": [
+              "name",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "operations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/HttpOperation"
+          }
+        },
+        "extensions": {
+          "$ref": "#/$defs/Extensions"
+        }
+      },
+      "required": [
+        "name",
+        "baseUrl",
+        "operations"
       ],
       "additionalProperties": false
     }

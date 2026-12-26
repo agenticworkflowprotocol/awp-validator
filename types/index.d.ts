@@ -2,8 +2,8 @@
 
 /** Supported AWP API versions. */
 export type ApiVersion = 'v1alpha1' | 'v1alpha2' | 'v1alpha3' | 'v1alpha4' | 'v1alpha5' | 'v1';
-/** Conformance profiles of AWP (spec 11.2); `interaction` exists from v1alpha3 on. */
-export type Profile = 'core' | 'governance' | 'audit' | 'security' | 'mcp' | 'a2a' | 'interaction';
+/** Conformance profiles of AWP (spec 11.2); `interaction` exists from v1alpha3 on, `http` in v1. */
+export type Profile = 'core' | 'governance' | 'audit' | 'security' | 'mcp' | 'a2a' | 'interaction' | 'http';
 
 /** A finding, as in the AWP CLI output formats, section 3. */
 export interface Diagnostic {
