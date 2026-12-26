@@ -3,19 +3,19 @@
 // v1alpha1, vendor/awp/conformance/<v>/ for later versions); the semantic rules are shared.
 
 /** Supported API versions, oldest first. */
-export const API_VERSIONS = ['v1alpha1', 'v1alpha2', 'v1alpha3', 'v1alpha4'];
+export const API_VERSIONS = ['v1alpha1', 'v1alpha2', 'v1alpha3', 'v1alpha4', 'v1alpha5', 'v1'];
 
 /**
- * The current draft (decision D24 of the specification): the default schema export, the version an
+ * The current version, the stable `v1` (decision D26 of the specification): the default schema export, the version an
  * unsupported apiVersion is checked against, and the examples of the website.
  */
-export const API_VERSION = 'v1alpha4';
+export const API_VERSION = 'v1';
 
 const API_GROUP = 'awp.agenticworkflowprotocol.org/';
 
 /**
  * The API version a document is validated as: its own `apiVersion` when supported, otherwise the
- * current draft, whose schema then rejects the document at `/apiVersion` (spec 3.2).
+ * current version, whose schema then rejects the document at `/apiVersion` (spec 3.2).
  * @param {unknown} value parsed manifest
  * @returns {string} for example `v1alpha2`
  */

@@ -5,12 +5,14 @@
     "v1alpha1",
     "v1alpha2",
     "v1alpha3",
-    "v1alpha4"
+    "v1alpha4",
+    "v1alpha5",
+    "v1"
   ],
   "source": {
     "repository": "https://github.com/agenticworkflowprotocol/agenticworkflowprotocol.org",
-    "commit": "058c2673f4899512c7d7e24fda0a21c6484cfc8b",
-    "commitDate": "2026-11-27T07:35:18+01:00"
+    "commit": "039adda550c88770357dd1bf5adf21dfb20189fe",
+    "commitDate": "2026-12-26T09:58:34+01:00"
   },
   "licenses": {
     "Apache-2.0": "code, JSON schema, conformance manifests and examples (LICENSE)",
@@ -42,8 +44,16 @@
       "sha256": "f75a7356b440c67f1e23770f4c26df1ffc11e8373a35f594de45ceaa0dec74f7"
     },
     {
+      "path": "schema/awp.v1alpha5.json",
+      "sha256": "37bf5c612bb1d8be43b81ede804810af60404fb87f86bf59952deb754b025c9d"
+    },
+    {
+      "path": "schema/awp.v1.json",
+      "sha256": "a6b25f44f99f242f4ba24d11d412b3a92cf3aa2677dc494fd212a34d38e8cd0e"
+    },
+    {
       "path": "conformance/semantic.mjs",
-      "sha256": "193d13e6088b773fb5234e3324226c3a86d1b04f28bcea68da6ac6227db40e94"
+      "sha256": "c91969b823b7f7a3dab24608c313a9b0fa3918e0e98d191740a11621eb293afd"
     },
     {
       "path": "conformance/human-input.mjs",
@@ -54,8 +64,28 @@
       "sha256": "662893c38691469904d88623c0f291e6aa8b4012b085494098b2ca3bd5bb7538"
     },
     {
+      "path": "conformance/handoff-schemas.mjs",
+      "sha256": "b4b07b4cd6e96d17f88cd0e11c42fef627c4e8e51bd51159ab0df4d5e3853fad"
+    },
+    {
+      "path": "conformance/models.mjs",
+      "sha256": "ca5aba4bd26d074abb7afc84e02466ee53c50d187470728025bb2f934ff35d31"
+    },
+    {
+      "path": "conformance/policy-syntax.mjs",
+      "sha256": "0af032128d9168750c12669bb919a7904c72de72ee58f5bd4160781713e9161e"
+    },
+    {
+      "path": "conformance/references.mjs",
+      "sha256": "4eb7600aae570258754dac848c18a9f7b9e88e5661334d1ea603c33667d983f9"
+    },
+    {
       "path": "conformance/migrate.mjs",
-      "sha256": "1aae3c2d57c5eb022a557ea71baaa90d2ccbc819f5bf7a26afe03fdb93888117"
+      "sha256": "1bc3f9309460e75d52723eb8dc0f17af7e1622f91a84c9d004102ebc8fd89abb"
+    },
+    {
+      "path": "conformance/migrate-v1alpha5.mjs",
+      "sha256": "57de07bbc823aa0f62cdfff49a2da8db70f6327a67313291d1b1dbc96b06ff58"
     },
     {
       "path": "conformance/index.json",
@@ -3258,6 +3288,2478 @@
       "sha256": "ff7f80669f85340d2e5620f686ce6e6da4addb05fa1cc1797a04d04cb087e46e"
     },
     {
+      "path": "conformance/v1alpha5/index.json",
+      "sha256": "0fac97e4b1d37b258554a507fe07da3fd22f9d75a6cf1314c384f409e68f6f7e"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/10.2-invalid-integrity-mode.yaml",
+      "sha256": "7f040ca2a57680f84bc17168dd08abb3dacc049f63e372f9565a79783b0472a0"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/10.2-invalid-payload.yaml",
+      "sha256": "89d8e1465869e4331e8fc14d8d424a0d8ec69edab64c949d9081c821d77c2816"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/10.2-retention-days-zero.yaml",
+      "sha256": "2f2cb3fc22116776d6c231551531ccc7c781602894d929d0254b4ad87021a169"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/10.2-retention-duration.yaml",
+      "sha256": "d038d7f381c45fd9a0b1a5f6a4a362dd85cc60295feb6d88100a44abfa051983"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/10.8-workflow-ref-version-not-semver.yaml",
+      "sha256": "61fbaf83678f08f6d0ac011692a712f433435b152d1f72cfb882194d5d1dc572"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/10.8-workflow-run-governance-field.yaml",
+      "sha256": "abe8e906ab80ab8d7c917218b52f6cdb97871ea5fa0e439f65590b28cac2b8b1"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/10.8-workflow-run-without-name.yaml",
+      "sha256": "11371acaa563f12f7375d26b7b319c037fcab1f31b2fdeb8049d134c51fb4453"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/10.8-workflow-run-without-workflow-ref.yaml",
+      "sha256": "38f012533de78cc129426f0cba5886f975010d34d183d74ad862dcee64dff21a"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.1-custom-tag.yaml",
+      "sha256": "3a1d293334e42e35eef8d9cccb252b6636e08230b674d54e6090d1e49880e90c"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.1-non-string-key.yaml",
+      "sha256": "c3f5b4e44d289b02eb3d83b94484625b956ff7173ec3190835fff9e4c7eea8a2"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.1-syntax-error.yaml",
+      "sha256": "debf3fefa96c759a375a274e59fdfa48caa4860566ca848351656a938a7acc65"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.12-when-forbidden-segment.yaml",
+      "sha256": "2217dbf8b8a509ea9ab9aed52021b87dbb15c1a8452e3501f6cad5a7d426325d"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.12-when-not-dependency.yaml",
+      "sha256": "df5e127932ca64544e13b7811ddeb23b313923c1e7806726b49b25ae18438401"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.12-when-syntax.yaml",
+      "sha256": "f0140e323a428a4edab278c755ed4207c9b312f35badb6656bba151cc9fbe4b1"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.12-when-too-long.yaml",
+      "sha256": "e69615d3591c14843839d0d68df72ac5a0d8b836ef04666b828214465415b26b"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.12-when-undeclared-output.yaml",
+      "sha256": "10715e4b66546b74186c27ae80a99eb90f02f0e18ea30651e0e9889a21d7398b"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.12-when-unknown-root.yaml",
+      "sha256": "effe8239841fded0e6f6dd75530b86311992c716d1aab6d817bc84669e48bcd2"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.13-reference-digest-pattern.yaml",
+      "sha256": "d22ffbd47f3b428c39ce2e2d452e8005437c47693fa884ad65e04bdb1f152a4a"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.13-reference-version-range.yaml",
+      "sha256": "9f5c3d5768decc64cea40458c32c28698eb0570a9f554579039d16643b255875"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.13-reference-without-name.yaml",
+      "sha256": "174175497915a757b9ab0f32d5554c486618fa84b2c6481e3c379f712ce7779f"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.13-security-agent-ref-unpinned.yaml",
+      "sha256": "facb24e8ccc57180cb008e128aa75afd020ee95185a4a3483b3e2c0296556981"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.13-security-prompt-ref-unpinned.yaml",
+      "sha256": "96598df50a137497b07fa7885b3ec035b62a1bdb6f50068d1013c31c88422640"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.2-missing-api-version.yaml",
+      "sha256": "83ec579c25753ad2e438a473d79bdcde1ad279dd08a9538e2bd0d8172d441355"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.2-missing-metadata.yaml",
+      "sha256": "99297b1b25a7bb7ef3a931976084c884d055fd5ae3f66bd91ccd434007e81a7b"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.2-missing-spec.yaml",
+      "sha256": "4461d42ac25dd6e477b90930237e7b849f6692fb8300538f4ac7d0a59480328a"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.2-unsupported-api-version.yaml",
+      "sha256": "7b7c84a650107929301748276626cfeab6a41e7018b4b5c27d2ba9a355140c48"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.2-unsupported-kind.yaml",
+      "sha256": "af1baa6247f4773359cac834b6babcfaa25b0db5f3e3db63b705b2c929086e34"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.3-extension-field-outside-extensions.yaml",
+      "sha256": "302bfa485c16d8da7703320b8abed6ec9cc9a16f221fec3b3274d61c8a6682d6"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.3-extension-key-without-prefix.yaml",
+      "sha256": "da000267eb45d500a3e84069d206461caebdc0d11372772ef1b09de7af74bc8e"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.3-profile-a2a-agent.yaml",
+      "sha256": "393b0e4cd32badfaa468d2a50500452cb11fb0c291f54d6e32350eea68d7694a"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.3-profile-approval-step.yaml",
+      "sha256": "c49ad16082f09001b780067334c618c0ec3a903e3aded714c7a2d0365cb8b037"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.3-profile-audit-field.yaml",
+      "sha256": "414f3aeac089f1569a26153128fcdf4ce53f8a242786932e741ee0a7bf70c9cc"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.3-profile-governance-field.yaml",
+      "sha256": "fc39f0be39f36031118acdf03c078f1c8185f895aabdbb9104b969c882955f52"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.3-profile-high-risk.yaml",
+      "sha256": "67b3023945434368e97f2f044c3e16245f84f0f05d78904d618fa3b5b28e8deb"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.3-profile-interaction-step.yaml",
+      "sha256": "37226cd75d7e520020678d128d8d971f559c28c8cd634db31d93448df8abb8ab"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.3-profile-mcp-field.yaml",
+      "sha256": "955ff53d8732a99fa978a531cbf5ce8a410c37659c91f0a9402ae98ff50d6fc2"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.3-profile-policy-kind.yaml",
+      "sha256": "c20194782537761afbfdf511a325de6c65e716c2a3ae689d5be1e3896ff93d47"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.3-profile-security-field.yaml",
+      "sha256": "bff8505b26ca54f8fe426957434b5d6379800841ff600be2aac7f78e6d26c375"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.3-profile-tool-step-mcp.yaml",
+      "sha256": "246781ee3e6b1188b01a8b80be1e886853cee2083a1bb9313a97a0975d241c4b"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.3-unknown-field-near-extension.yaml",
+      "sha256": "4514fd8de9dacf0e0f90621746cea545caec3ca83e3456fb3ef16996bd855d54"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.3-unknown-metadata-field.yaml",
+      "sha256": "009054043123e57aa330bd13e225fd476f7e7a62df028b8a42571b65bf4decfc"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.3-unknown-step-field.yaml",
+      "sha256": "b434519af6615b3e20d97b0339ef0ec644c17e862af3df76896b326e67f6d31b"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.3-unknown-top-level-field.yaml",
+      "sha256": "83df27bcf247ef61f92c471a1c54bbaa93ae6dff833398ce4f86786f426e6d49"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.4-duplicate-agent-id.yaml",
+      "sha256": "9a682144943a8aba4ada02cee991974c605be5762894956c12cb27a5ed0df776"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.4-duplicate-rule-id.yaml",
+      "sha256": "41455214eb6217da3d4dfdc770a4914ed9366c6c9d33de8e55d149f17ff2b3d7"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.4-invalid-metadata-name.yaml",
+      "sha256": "5b78056350c8715c2e552ddb202e2fc142b8be8d8670287e72576b2a0bd22860"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.4-uppercase-agent-id.yaml",
+      "sha256": "b4b958e4abdf0fac402bc29b65ba87af7f8d25810a81b39c6b3f0ae650db7905"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.4-uppercase-metadata-name.yaml",
+      "sha256": "4a922d0cda47128aafee4012337d3c13a43db6a78f7894681a1933d252397ead"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.5-version-leading-zero.yaml",
+      "sha256": "9dc85926095b3165d2b3d14344b74deb66802fcd5fb0591074052c97451a966c"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.5-version-not-semver.yaml",
+      "sha256": "b00d337a53b826adc1772123436b3cf8c43f6d31a1263482ae95cca326c4e1f6"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.6-duration-day-unit.yaml",
+      "sha256": "1638a9c94f7407b2bb7447f541e2762767990df168615e7a93583cbfbe168a8c"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.6-duration-decimal.yaml",
+      "sha256": "779302bf269c5f5c283e6fbc86d9bfdc056cfd422eaca77740d7a73a549653ab"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.6-duration-unknown-unit.yaml",
+      "sha256": "a88596c07d49fe59293ef3b358dd837e077e50bbe664ef1e1706649bc2590a1a"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.6-duration-zero.yaml",
+      "sha256": "55a0b4a17cd547621ad65c460ce483eb4ca38c5350d74d8ffaa50e4e2a1c81c8"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.7-date-not-calendar-valid.yaml",
+      "sha256": "8bae58862c7600af5dbe3bafb23f516ef335716f0659f7f4375ed3a95c939377"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.7-date-wrong-format.yaml",
+      "sha256": "50adb5ffc9e592e3171f4c5313f0e278b925d53f60c46166f817e5b3e8bb18d7"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.8-digest-uppercase-hex.yaml",
+      "sha256": "db0ec729ebc04cd0ce0f18724bc19558b475453ab45fa19d03fda33462badc39"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.8-digest-wrong-length.yaml",
+      "sha256": "e2010a917e2247f4de0fcda3c7f13ef6c3d46b93ebbae55425720406de0adc34"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.9-args-nested-malformed-expression.yaml",
+      "sha256": "4ee9244bf8746e48a8d685d5addbd23556933f56000856eff0105156f40f2c88"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.9-args-unknown-reference.yaml",
+      "sha256": "474599159eb1269f154ea7b890ec721e5fa05131d54d154975b63014f718c17b"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.9-expression-function.yaml",
+      "sha256": "3be16f20e8842527c3b3efdb9c7a6cf141661b1275864f256caa9df5875ee289"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.9-expression-in-env-key-ref-bad.yaml",
+      "sha256": "e8dbc4dc6759054179ed8c70d27994cdcf919c325c23282737e44d9e8512a063"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.9-expression-operator.yaml",
+      "sha256": "32a0642125fe9ba1c7b679237dc1f6071466b8cd88cc63da90629c264d3d6e6f"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.9-expression-unknown-root.yaml",
+      "sha256": "8674994491ea1bfdbb732de4e0e28b3e9244e9898bfdb1886c52227e178b673f"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.9-expression-unterminated.yaml",
+      "sha256": "bc3587bebf6ce885dab1b2efb870843d75d6c1ebe06768bfb967e5054d41981e"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.9-field-access-without-schema.yaml",
+      "sha256": "2f1b526d790da12512d2cf7d59af0b866a7f010ae8c45cb16f6f5c6e5cc4352f"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.9-field-not-in-schema-in-task.yaml",
+      "sha256": "587fbc0532a56a767f5164f9b195ed5e938677742a4391d3d3b1f1223190296e"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.9-field-not-in-schema.yaml",
+      "sha256": "238b679fcdc25c6615c4325cb752f92c283afbb6e188c2f1df43a0722eb5bf20"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.9-iteration-reference-outside-for-each.yaml",
+      "sha256": "707dfe418232d2eb31caf1c337c70c79412a4288c9ea324ebeab49a939ea93e6"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.9-step-reference-in-permissions.yaml",
+      "sha256": "dab3abe999518125bc05e3fb48ea98b8ed3eea5379b65d98f9adcc44716ba065"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.9-step-reference-unknown-step.yaml",
+      "sha256": "cfd18d2918b2716de03e2b911a94264a6cfd8191003d408b186b07ef2e090f34"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/3.9-step-reference-without-dependency.yaml",
+      "sha256": "deb771e42cb107d8145b72b42939b0626c988977a01ebf8ba565573bacb6c875"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/4-governance-field-in-metadata.yaml",
+      "sha256": "10d2e98632d57f6e6d024754b3ca41ca8a351cbac98ce00308d9777564498658"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/4-invalid-label-key.yaml",
+      "sha256": "fee93186ec2635d890a56e3c45ab29d1fe875344888a1fc4605b9af8a6582ed6"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/4-invalid-risk-level.yaml",
+      "sha256": "ed6cdcf1891c6fa80b7b8ac203cec4e47845f94d26aab6512c699372a960edf1"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/4-label-value-not-string.yaml",
+      "sha256": "abb3c04951d4b36407aa2e1aefeebc0d5bfc96338e165f6da971db2c620eec5a"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/4-label-value-too-long.yaml",
+      "sha256": "48b111461dfaf9f3acaf73f7a8e5b4af770b8d0c5be30de82a030b8333bd1483"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/4-missing-owner.yaml",
+      "sha256": "2c9bf60b0c9d45fbe873c9eaab177f758af937df7c2de254ad292c3392bd704b"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/4-missing-version.yaml",
+      "sha256": "3f7610873e81ae8ddf42d1a1c4a293fb7768631e172a19d965d215473b0a3b4c"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/4-owner-string.yaml",
+      "sha256": "eba83cc3990c3389ec27bf261724f61f556252bac80b33e57c84eeb287afa282"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/4-owner-without-team.yaml",
+      "sha256": "ab303dac113f93790c45092c80dc1f5718fe46fbf73891a394ba6cd3b5d0a730"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.2-concurrency-policy-on-event-trigger.yaml",
+      "sha256": "c2727a781a348c7e2db0f6d92cc514fa76f68c6a7c8f7762b798124fcd6978fd"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.2-cron-not-five-fields.yaml",
+      "sha256": "de8f49f6c47c90af1dd6445ed2495b356c71c3147277503ac67e6babef94abf8"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.2-event-without-event-type.yaml",
+      "sha256": "5f37e08c0760c68c8e0742312c7144ee8e6290e60ce19938b742cf4c3df5df85"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.2-invalid-concurrency-policy.yaml",
+      "sha256": "1b9c34d51b3c254e1ea2e15d354bd508d7845aeed30bf445317586998bbfe1d4"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.2-schedule-without-cron.yaml",
+      "sha256": "908d7b4e14d4e3c527603e2e61d0cba7559eedbbc974d99ebb80f5038e657d95"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.2-starting-deadline-not-duration.yaml",
+      "sha256": "b1553be4241f7a5e2ef2bb3a99d688e254894b9f7f69dff828466c983f6a9a6b"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.2-unknown-trigger-type.yaml",
+      "sha256": "f036fb543fe6d497ca9820d9bf81867f241eec0b9a3f22c6312177da5979e152"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.3-default-wrong-type.yaml",
+      "sha256": "99348b7ce515fe7574604056f2b0e47e5767076d0bc1cd399fa99853f57fa128"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.3-invalid-pattern.yaml",
+      "sha256": "76f1ce8292874bb6c93817e706ea435b9ae44e386069b6c30bb3ffb81c63e1ed"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.3-required-input-with-default.yaml",
+      "sha256": "e5b4acca7b67789c40ea03125c544d5072e3c00c40d19fb46eb6c50fde417f69"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.3-unknown-input-type.yaml",
+      "sha256": "9649e5586744db358f9851d393beb9000725beac48e013612dfa3583da787e41"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.4.1-inline-agent-without-model.yaml",
+      "sha256": "ab17ff7ff2d627a7d8b4ab2b6b41eba3f900a37ee47e352c5948a3f0dd76fd1d"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.4.1-instructions-and-prompt-ref.yaml",
+      "sha256": "15d95f97d10e4923e261369fdcd626c4d19c29aac653fe64af323e45de2b6740"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.4.2-reference-version-range.yaml",
+      "sha256": "dfe008a38ec34e23539d3898b297e14fa47cf2561b52f64aa58223cf5d962999"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.4.2-reference-with-instructions.yaml",
+      "sha256": "be51706365d5dc5f79ee35448c4a00d80de18b4ac9d879d239a4efd5a6cd53f1"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.4.2-reference-with-model.yaml",
+      "sha256": "2e17a4794806969c045b1c3e85554872f977241bab1019c0f4fe2aef5f463742"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.4.3-invalid-model-approval-status.yaml",
+      "sha256": "11ab4d8ccba97947ef3e26c2acf21405cce68bae8ebad6c2c8bc2e849a607feb"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.4.3-model-ref-with-provider.yaml",
+      "sha256": "1a5a7411830af1f437989f800d0ffc25cbf78371fda02a85a3e6c485d8cd7831"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.4.3-model-without-name.yaml",
+      "sha256": "6906bf4ff9af4a34e87b85001788fdae391ceaa9780f92b22cf2d23c6249c3b9"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.4.3-model-without-provider.yaml",
+      "sha256": "1a8d5a3923e5099e7379a1f75af2fcd828d1155f8ceb16ffff641c860e491916"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.4.3-profile-without-ref.yaml",
+      "sha256": "2be064acee6b2c416f25abc43a207dc68d9d682dc142c6fa5304f70d5cd4ff1f"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.4.3-temperature-out-of-range.yaml",
+      "sha256": "d7ab5edc18758a4e97373731e355c7a182834a2058e5e5ae55a9f74156981b9b"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.4.3-unknown-parameter.yaml",
+      "sha256": "9af06bb647ced79e7c1153ba4c65e34adb5b062120af7ad8b9f8bae5b90ab890"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.4.4-remote-agent-http-endpoint.yaml",
+      "sha256": "98198dfef90da63c0e4e5af7a498795b760c357340a2f8c272c9e599b6a49e92"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.4.4-remote-agent-with-model.yaml",
+      "sha256": "b1c3309edc9e924a81a1d942f0979dafe0c1a82ef9665e55d17c2c62daee691e"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.4.4-remote-agent-without-endpoint.yaml",
+      "sha256": "f661765ca5a21b624d8e50072bfc8a8af976ad0175866bb1db20fc23c407ac9e"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.4.4-remote-agent-wrong-protocol.yaml",
+      "sha256": "4b93420e2bfa3c0be41906178a1cf4c98313f3161f2d93aed8f4db53d671637c"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.5.1-duplicate-server-name.yaml",
+      "sha256": "1eccec4474686688ac6d390307ed6268571dcfdd49851ece5ef9307d81a0e354"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.5.1-mcp-url-not-https.yaml",
+      "sha256": "8433a39f34caf504cb5d8be96750fc914df46d07551795f3a174bf4d7e703cae"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.5.1-streamable-http-without-url.yaml",
+      "sha256": "4f450dbdca84023578dcb49a81a2e694bb887ec558fb67c97b80084b8e74b359"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.5.1-unknown-transport.yaml",
+      "sha256": "b83970bc475aaae02c6c91af6b48e1762c8d3fec4dc0341055815ad77acb8419"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.5.2-builtin-tool-source-without-name.yaml",
+      "sha256": "6ebfd50fdb7cdbc1bd06ecf7a620a8113d0da957212e5f44d4e1d69fa4d061ae"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.5.2-mcp-tool-source-without-server.yaml",
+      "sha256": "119757553639c8a07f67c14ac14d5df286357f982fa2c1d496c447898e7f375f"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.5.3-invalid-action-identifier-in-permissions.yaml",
+      "sha256": "84c0d32887c8cdea6b943a0566bf032c3ea685b4f84ab1e0edf149070bd4444a"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.5.3-wildcard-not-final-segment.yaml",
+      "sha256": "0d92aedc5a4c403f0b9f12cf030f25a90165e4ca93364f7923aaf19303e7dc2c"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.5.4-group-contains-group.yaml",
+      "sha256": "23772a181bc14d1f399d0d12196c2bd93fb54349eef278b5c5acd480f70a5b5b"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.5.4-invalid-group-identifier.yaml",
+      "sha256": "a61ec622c9d1cf30aad4a73ba20ca061409c2a88898ae194ce53ecec84459ddd"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.6.1-agent-step-with-command.yaml",
+      "sha256": "d9d829487b1c9c953483b8ce88678b7a8d55d493c99522a1deabd4f861725d7f"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.6.1-agent-step-without-agent.yaml",
+      "sha256": "e9b80a915f69ec63977a97335fdfee2e17e1bc063ce1e39117082ed29acfd80b"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.6.1-approval-step-required-for.yaml",
+      "sha256": "225b302b55c2e28e1d27fc5320f1398bcdeb2aa5a79dbb243d87f8aa254c983c"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.6.1-approval-step-separation-of-duties.yaml",
+      "sha256": "f05a4e26d0806be30d23e5f6fa3213744e8e3c0afcca6730b9a50f990f33f015"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.6.1-approval-step-without-approval.yaml",
+      "sha256": "4dc43519699ab342193b003136d7c33570a06ded140161342b7b78adc55865fb"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.6.1-command-step-with-agent.yaml",
+      "sha256": "f2b8d59c6b4b3040c942c0359cdbe32b93a940e677445da256ebcf199c6bdbce"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.6.1-command-step-without-command.yaml",
+      "sha256": "87974586cb2b9619d9213c15edb77b7f1f7e5838230a7cd1756211d2f97dd793"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.6.1-negative-retries.yaml",
+      "sha256": "5042c5c74ab598a65ce40429ac3cfca4b0533ea4703d239a52d029e9ed13f9ef"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.6.1-output-name-with-dot.yaml",
+      "sha256": "a98e34f0881c99f3b93b4f2be82b7a17fd1a979a236293f67f9979154e7b3c78"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.6.1-retries-exceed-max-retries.yaml",
+      "sha256": "20c2e9cac42dcc9026f950c4b416af8fc6928908ea00476eb575dfcc454ea366"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.6.1-unknown-step-type.yaml",
+      "sha256": "d2338fe76c77a9681d723375e4c6f5bd6beee7901b86f3ca54073b54a1649c22"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.6.2-env-key-invalid.yaml",
+      "sha256": "7b5c9f6c751a36cc2846d039a9db75a397910bd470f902ec255969249724ef76"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.6.3-dependency-cycle.yaml",
+      "sha256": "3239fb60882d5d5c539abd1f081809004c7a795dd4e524261aeed25ec32565f7"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.6.3-depends-on-unknown-step.yaml",
+      "sha256": "2fddb28fe643ab1d502848b4f97696446ec63e279eabcdcd650108157eab04e1"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.6.3-duplicate-step-id.yaml",
+      "sha256": "83c57af4fc7ba19ea933ddd7659acc9336adb932bd97f68f25e8a90bb5f36bc7"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.6.3-self-dependency.yaml",
+      "sha256": "08a9c98053b97cb66e0ce4c2b003437b09864337e32369f1355fc1b8c702acb2"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.6.3-undeclared-step-output.yaml",
+      "sha256": "7153d759b385a72defbd28e6af13eb7eeaebe4e19d2ee038724e469de2583e48"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.6.3-unknown-agent.yaml",
+      "sha256": "bfc42ab44ad708936fe62403f2d08e596685535b54167a4fce90d1086ff19200"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.6.4-reserved-env.yaml",
+      "sha256": "9a3b20c858a642f8c48dfde6fa9df1dad99dfe72dfd1552fbbf2a47275c3a552"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.6.5-for-each-concurrency-exceeds-budget.yaml",
+      "sha256": "a932ea3b60bc712fc626d7369754f5a2a5ca7abc79f73fd18909fe8fc9b32eb9"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.6.5-for-each-input-not-array.yaml",
+      "sha256": "58188ea2575fd314990b6563c93887cd1dd637c4398cbc18d3e170f37d3acbc3"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.6.5-for-each-items-not-a-dependency.yaml",
+      "sha256": "0dfc001b540b98c34a759b13c21fa22b8580405d2cf8610cfa3a9c4704f86f82"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.6.5-for-each-items-not-a-reference.yaml",
+      "sha256": "26b7a32b4a8b9d727ebf399409298379c5a5480e5680ab68f960fe2cf1724631"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.6.5-for-each-missing-max-items.yaml",
+      "sha256": "b2ed292f531d5519f4f47b5b7d6eaefc3c5e2f86d326d0f667b8cf1667aedba9"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.6.5-for-each-on-approval-step.yaml",
+      "sha256": "55535bb3bc5ecfd5e39aa5735863dbc5dd1177aa436ce8da6be6284d375457d6"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.6.6-security-workflow-range-only.yaml",
+      "sha256": "be756a25032fded4dad3693caceac9953a38c21e96809298bc8354d6c9beeba0"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.6.6-workflow-inputs-expression.yaml",
+      "sha256": "2975c49c889c5bc3dc62c1907a751d3369087eab92b592cc63b33da58aede5bd"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.6.6-workflow-ref-not-dns-label.yaml",
+      "sha256": "1c68ade76f0a0fd21434032818e1b7f203ed8ea3d85fe57845c71662127880fd"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.6.6-workflow-step-agent.yaml",
+      "sha256": "98adddef9b6917de2b37e5c965061e3b373f7909548317ee35623adcd8bd064b"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.6.6-workflow-step-for-each.yaml",
+      "sha256": "3c74f9cc9e3b66793abdb0f7a467f37d88f94c3eab9e8b973a09fc3128ccaae4"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.6.6-workflow-step-output.yaml",
+      "sha256": "47a09d8c482dcae286dc7bf43fe52a13c12952e9f74c4212487807e0866b213c"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.6.6-workflow-step-without-ref.yaml",
+      "sha256": "837dc3f83b4a480448201e3bc54ac67a1799fc32a2bd3c2d95de93d711b99105"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.6.7-args-expression-not-dependency.yaml",
+      "sha256": "d7f94da2834233ca4c92d1f951ab7d8ea6fe5f3ca633e0753384c5f55525b018"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.6.7-args-expression-undeclared-output.yaml",
+      "sha256": "c8a893e6c9e33171777339433c1a0e2e9f476088c32dc6ac42d0c964e3ff99d4"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.6.7-args-on-agent-step.yaml",
+      "sha256": "c923937ad4bd3d25537a3e07fea2086e3602c824def335cce1bbd33dd1c739e9"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.6.7-tool-step-for-each.yaml",
+      "sha256": "fcd5b8fe766ccd016ede512ba96214479cff78b61c433d9e5ffa1ac42184490e"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.6.7-tool-step-with-agent.yaml",
+      "sha256": "012a88408139aea873a8764a3b62d646c2e3bd6dcf1652fe33642b2042142649"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.6.7-tool-step-with-task.yaml",
+      "sha256": "5bcf3cff8e609daea381eafceb9805079409d8114ab775c0c5ca4d69caea77f6"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.6.7-tool-step-without-tool.yaml",
+      "sha256": "7436d262a385be3c1c4aa255ff02f38ec877833e4498c972f68e0f0c5e2fea85"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.6.7-tool-without-name.yaml",
+      "sha256": "2aae707ccdafae7ed1501c40194fda7ce3fb453e3eca0afc1055b78e7b7f586d"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.7-negative-cost.yaml",
+      "sha256": "68b0d5ea2dcd5436c29c21055896d0fb7d40054e64ed44cebca5899ad0a70e14"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.7-unknown-budget-field.yaml",
+      "sha256": "763f1ebe53a0a75e67c594125533cc07be0c50cd5783e74db4f13a3353fedf8b"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.7-zero-concurrency.yaml",
+      "sha256": "baac514ca3e5e928241042a3c7adc629f8f7c32ae75aebcf1b16613d4dc4319a"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.7-zero-max-steps.yaml",
+      "sha256": "0e6a816157ec73cea7ad8d00b7e92545198a0acaa6e0e1a1c443f27897899d55"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.8-agent-invalid-on-timeout.yaml",
+      "sha256": "1024c58bb4ce1115f08d7683ea9a840a6246a01cb90213ad5ceaaab8e7842008"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.8-answer-field-nested-object.yaml",
+      "sha256": "60652024964947846ef14a388018ea233325364399e83cea546c1997f68bd49a"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.8-default-mismatch.yaml",
+      "sha256": "8f946587c78b13af8b9a7547c2d07de705b616fa846e40840ecdd7e7d7a7d0f9"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.8-input-step-with-agent.yaml",
+      "sha256": "a47c47a06e14873d1619a9235c872701dd252586b096ea62d4bb2ebc5b6f346f"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.8-input-step-without-input.yaml",
+      "sha256": "b08869372b4c4a055b7cd5f105b746bd7f483648432fd9b5d9c85646200b88f3"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.8-input-without-answerers.yaml",
+      "sha256": "602c135133a9e53e1e3dbb112858657a1e911acaa48e0ed241215f79ed95800e"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.8-required-unknown-field.yaml",
+      "sha256": "8c67923f449ed68b37eef12cc9ee4bf963215f7e950f6ec21ad60474570060c3"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.8-use-default-without-default.yaml",
+      "sha256": "fa18b1e1f35a0c1681b8d5c028e56077a649078750905e5540b6bf1de9142772"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.9-anyof-not-a-list-of-schemas.yaml",
+      "sha256": "432ff92d614b466fcf188b36b13248f0688382def6b77cb77dd18fe5e35917d1"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.9-invalid-on-invalid.yaml",
+      "sha256": "e8b531e012efc6628542ce2e42b83f7df5ba8375e852aa017ffb1b59dee89edc"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.9-keyword-value-invalid.yaml",
+      "sha256": "bdd23f9ad83492ae7a57ea5bdf225f9a00cfb68ae8da8b95569af6789a7d297c"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.9-pattern-backreference.yaml",
+      "sha256": "c00e6c854f9e5a85ca422185f4b948a8a7ae09f231a719930cb544a2e0c5079e"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.9-pattern-nested-quantifier.yaml",
+      "sha256": "351e0e51e24a145e0c267ce9be4489b98e8bc633ab216be5fee9eefda85e900b"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.9-pattern-optional-in-repeated-group.yaml",
+      "sha256": "69267571f673843adfcae953dd15ceecadc11fea7d2447a99be0931170235b2e"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.9-pattern-with-lookahead.yaml",
+      "sha256": "e32119fae87437d5bf2bbe522fdacfa233fe9e76139ca71175048e1e3d08a1ae"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.9-pattern-without-maxlength.yaml",
+      "sha256": "7a1c4737bc366b7ed4d24af522428c6389132968b7dc0be7ebb399756b18c2eb"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.9-recursive-ref.yaml",
+      "sha256": "d1299b315394ae0e0abd1800c09b26e2d7dde52d9d5c8ff499ffc032f661fc3b"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.9-remote-ref.yaml",
+      "sha256": "6ab74746f4534665ca6604fb95075049013f776f3aaedac31ab979597bf1794e"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.9-schema-not-an-object.yaml",
+      "sha256": "16f4e0676b0038f68a71ffc583d4c85b3ff15aa8f5923ebf806eb3a4ccd3fddf"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.9-subschema-not-an-object.yaml",
+      "sha256": "02304f3422dfe9050430e90e53eead2e9c773312ef9bbb7591eba9eb228c9343"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.9-too-many-enum-values.yaml",
+      "sha256": "4817b36144267918cc2aacf5cdd04e6f2e05e428bd502cdbfbe747f901c5a644"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.9-unknown-ref.yaml",
+      "sha256": "d82be8aee9bf3685f299a881bf83176f753d64198ae75e23389c86d71c05f7ea"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.9-unknown-type.yaml",
+      "sha256": "3d942aae6fe7e438630ca9e9a7d84393106f6afc02fe0476e06ddd3a56ffe370"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/5.9-unsupported-keyword.yaml",
+      "sha256": "2d594706c1fbf697f80723b6630be189d3f09a17cf09642c1c1c399befe7da10"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/6-agent-instructions-and-prompt-ref.yaml",
+      "sha256": "5b6d63cca6b6e95eb25dc094d6e76bf8b7837757d4dc279bf29bf157cd458482"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/6-agent-kind-with-workflow-spec.yaml",
+      "sha256": "863cad5ab19c7d1f3f809233767840e765862f0536977aaa81a566231c5b8b87"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/6-agent-with-workflow-field.yaml",
+      "sha256": "525d183e5f70f54d99ca213b8f7085dffc78bf93e9e81468e023b46c77244231"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/6-agent-without-model.yaml",
+      "sha256": "53779dd10dc989b928dcce443bcdda27702c8f0d0c96144e9fdea9cf58908adb"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/6.1-model-defaults-above-limit.yaml",
+      "sha256": "7a0c0d17c7ea4221349630f0a735e58aeaa50f07928035e390b3d21095ad5339"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/6.1-model-invalid-expiry.yaml",
+      "sha256": "41802b0d7d2e431ffb423f3d19f9b0e9e73ed5b3b27bd284115cc2372d1be4dd"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/6.1-model-negative-price.yaml",
+      "sha256": "c6c5d3504544fd2833262ea91ea1f7659dd077519036f82851a8dbcd9dd61d0c"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/6.1-model-profile-above-limit.yaml",
+      "sha256": "d451bd980fb639cc70ac102f8afa6f6305b248dee51d68adc1183cd3855885aa"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/6.1-model-with-url.yaml",
+      "sha256": "38f1eb5a8a0d4c4bbb8f816e1ec6db244b329032158526450c6f84a39edd7504"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/6.1-model-without-provider.yaml",
+      "sha256": "7d4f91327bada27c3573236d5d1a6999530f31bc22d0708d1052dab00f10d082"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/7.1-governance-requires-classification.yaml",
+      "sha256": "944ddc95edad7e14b70ddaffb4aef73199ce2ecd2f3e94276c038f9994a3d436"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/7.10-environment-without-autonomy.yaml",
+      "sha256": "ad3b505b28f926bde059f833b51ef0b192cee982c746710983f0485f468d6f1e"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/7.10-invalid-autonomy.yaml",
+      "sha256": "6f05f33f468806d5cf2d87c62ec8407c80baea3936c71cd8de672e00920d0377"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/7.2-invalid-classification.yaml",
+      "sha256": "d687cda4576958a9d8648612a9d3cd5ac424c185c366706cee0b9afc23c86334"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/7.2-invalid-external-transfer.yaml",
+      "sha256": "dcca677d40dc8c757ae17c26c5f4cb89d2da1a407279b8c27c2cef4099291c5a"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/7.4-invalid-model-policy-status.yaml",
+      "sha256": "6cc974f95293662ff1bbf5255513a2fa1b14c986ec97b6d7656602b1241119d7"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/7.4-model-ref-required-inline.yaml",
+      "sha256": "c92e85fc1184a955dbf5eb9e9a8699ba8c88cd876866639d170d4971e06918e6"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/7.5-allow-not-boolean.yaml",
+      "sha256": "808084c689998421acb16b298ef0c7d73f2b7071152df55414c307e3222cb6b2"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/7.5-invalid-default.yaml",
+      "sha256": "5c1d5cbf86bb99e4260e76878e88d782b73830856fa137ff337022510c68c204"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/7.5-invalid-egress.yaml",
+      "sha256": "3ef8b3214e2544ad8fb68a4ca9cf1a656936fe8468b164244fb03c8aa9139196"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/7.5-tool-without-allow.yaml",
+      "sha256": "1cb66ab4a656db914d7cc69340c6c957b509a7438f27b473b6b258e495c29d11"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/7.6-approver-empty.yaml",
+      "sha256": "8a606b4c47b9cdd4e2456313439bbc81814394b5278e943ef79c07cfb8843f43"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/7.6-approver-role-and-user.yaml",
+      "sha256": "67df1e830608f2f4d9801c953a25380fd91376f9fd9c9d913fc00704ab59d8a2"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/7.6-invalid-on-timeout.yaml",
+      "sha256": "fae9d8dcb1294c7cca3786016a516e271fffe87e0c8b025648d12021ec142371"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/7.6-min-approvals-zero.yaml",
+      "sha256": "8280056bb17c3eb69ebccc7d00e498e2502ceea8b9684885cb8d7a711916a0b5"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/7.6-required-for-invalid-key.yaml",
+      "sha256": "abe5ebf9a9ad49cb02fbcf952c7e30e22a88a75fd169dfea19b1067c34a8bfdd"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/7.8-unknown-separation-rule.yaml",
+      "sha256": "6db2e4b6531d624074b36c6e66a81eae229ad67abd94218308b58dc0cbd781dc"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/7.9-literal-password-in-free-form-value.yaml",
+      "sha256": "e01078c9e49d59516b2e7e33e2568b57f3c2c456dece773b7580ff74b28b6edd"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/7.9-literal-token-field.yaml",
+      "sha256": "21de8f207a329646bebb6d1ab0160165f0457349115a891e5d25cf129f68165e"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/7.9-remote-agent-secret-ref-out-of-scope.yaml",
+      "sha256": "916b50a8b06fb630bd85299b3950387d66ed90df868edd745a5648c14408e933"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/7.9-secret-ref-empty-scope.yaml",
+      "sha256": "410fec911c41ba770e5982aae312eeee9c07adc827115be013f99b073c3a4ed4"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/7.9-secret-ref-out-of-scope.yaml",
+      "sha256": "3133d51a00e6e2ad0ce14c06846e703cfca466e3d38a6bc35a16551ef2b0cbbf"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/7.9-secret-ref-undeclared.yaml",
+      "sha256": "12b0820c375859d5c7ed3c446f06eb336ac644123f6aca7751f87bd981cc9462"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/7.9-secret-without-source.yaml",
+      "sha256": "f1efddc96415783c68a8ebb3b7950b2c81acd6ce52de250a197735cbe9bbdde1"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/8.1-merge-shorthand-moved.yaml",
+      "sha256": "8486e75946baa3427e92a5e87e573d2fe5a5dd8490a7b514b7d4f5cd5fcdc1be"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/8.1-require-approval-without-approvers.yaml",
+      "sha256": "5e62e727d886685381e2e5d0a5ab1c90326301005e2a35e73596c7c78f5638cc"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/8.1-shorthand-allow-value.yaml",
+      "sha256": "ae71ea1dcd138446e53527d93190c16aea3d31f78a12544425d98fdc3c465104"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/8.1-shorthand-boolean.yaml",
+      "sha256": "823b5410ebb23c87e029970004355b8b66cb62f2643eff07e0f44d568e5cd920"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/8.1-unknown-shorthand.yaml",
+      "sha256": "e80547254c1bfa4cb99c8d117b1916d72027b44e4231ac1b188aa1cf888e2278"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/8.2-no-allow-effect.yaml",
+      "sha256": "71e8b47e4b26aaf1dbd424deea99288cf2562f34f9c4489b7fad244dd7a28bca"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/8.2-policy-without-rules.yaml",
+      "sha256": "f4e0dce895714e26e1d259d719b681cfa49c79d3f200d7f536b683c64cae1b8d"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/8.2-require-approval-without-approval.yaml",
+      "sha256": "b17861d74869faeb86c068b406092d0a317a99bdb1d1bc12e51f19f6b3883cd4"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/8.2-rule-without-when.yaml",
+      "sha256": "242ad51e2e85edd94c3f9771e73ffa10e1d748a0433d4b05d65be56eeae566e8"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/8.3-condition-map.yaml",
+      "sha256": "03db60a7555d64550c3ec3fdd69ad4d8fda6858ba90440960e16f63d00a7fe9c"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/8.3-empty-when.yaml",
+      "sha256": "fbd8aefd5925ab500ddd04dd9d1584a3ebddf2296e419f4611a4705f5e932499"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/8.3-expression-without-values.yaml",
+      "sha256": "95db65919e9a8df4fc32ed448fb5f1338c69ceb78af7cec920585b282224067b"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/8.3-extension-key-ordering-values.yaml",
+      "sha256": "bf387b642e8cbebb043a2b7eb5e04c5d5763373f05262adee3c63f2c5e661bdd"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/8.3-invalid-actor-type.yaml",
+      "sha256": "599a7f06a4f6fbd168cebc0ed6b999f82ccc2cab4b1b733ee12aeb6d2d4b0d1c"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/8.3-invalid-classification-value.yaml",
+      "sha256": "1217321646d1230c4ffac60de463d9e5e922ab38cfa83466a053bb18de3b4170"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/8.3-ordering-on-unordered.yaml",
+      "sha256": "ac4771a858437de099d21eabfed700473880a361856edc26fb267811d1b7dd40"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/8.3-ordering-several-values.yaml",
+      "sha256": "50b78742a16bcb946d360e69a4952f4576774f219e81e9f63dcdf1e9dae8c013"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/8.3-unknown-key.yaml",
+      "sha256": "2d5dfa64160f32fe568c95f12a75ebdf7c3b01317fe5db4a4577f1d16a2f8236"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/8.3-unknown-operator.yaml",
+      "sha256": "2af97f68aedcc6e88d8f8c55866233d4f773df0bc1cf2a4de945cddcf0486708"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/8.3-values-empty.yaml",
+      "sha256": "0e83449fa07bb919a756c6ce8c4a31fbcb48565a222dca385e814e12ad7739f0"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/8.3-values-not-a-list.yaml",
+      "sha256": "1eb60f351c36216a0d6a7d3f4099b6f8126112a652e82c2e14336f64033ca4b3"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/9.1-digest-mismatch.yaml",
+      "sha256": "99fcfb17e031179d93eb0f56a2b34cee5d8834a4a1e1bcaf7e6fc7d56823ab05"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/9.4-unpinned-command-image-security-profile.yaml",
+      "sha256": "6bd09eaf5c6da9987893ea712ff3d2f53f60611ca646a0bef9836827334117d8"
+    },
+    {
+      "path": "conformance/v1alpha5/invalid/9.4-unpinned-mcp-image-security-profile.yaml",
+      "sha256": "da8eccc9b9512a62d4681f9d75b06f65628c902862c8b23aa838c93b26d3bdb3"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/10.2-audit-configuration.yaml",
+      "sha256": "35a91976b470d7b70461c1509bf0edf1a4f0168b310f9e843fd67d0cd6d54fc7"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/10.8-workflow-run-with-status.yaml",
+      "sha256": "f2c5923a802e78eebea0950dd7ea03c036af1b3cd3e441c5e12e642f90347cce"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/10.8-workflow-run.yaml",
+      "sha256": "7b6ba99228393be65fcfd4a893ba9e60c9d6b8af51d71f8db0f2c80f83659eb0"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/3.1-json-serialization.json",
+      "sha256": "667b1510fca974db302ee6fbbd659de8de051bb20cadb5e2ec17734d18d19f53"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/3.1-multi-document.yaml",
+      "sha256": "9ee2ebcbadea41db7c5f5945fdb89ed44303c789bc4e212081747ee308501d6f"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/3.13-agent-ref-by-name.yaml",
+      "sha256": "c668c1d954fedda456ce601e8229aad2d27ef3c630b440a321c7a820a8030763"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/3.13-agent-ref-digest-only.yaml",
+      "sha256": "43f0fdef9e4171f178750e09573d35204d92a1aa6d4313789a50eaf5199ab5fd"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/3.13-prompt-ref-digest-only.yaml",
+      "sha256": "3e9d0f0d916b5c55acdb1b9223d642c2dcc65409dd587a7aecbd888d560bd3c9"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/3.2-minimal-workflow.yaml",
+      "sha256": "b95e72b0aed46a5d081eb1ead1086b78070cc11d176af5d3e9a189d92dee7ce7"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/3.2-status-and-store-metadata.yaml",
+      "sha256": "8ee9a4ede5353533e38c3e9eb5517ac3945ba46c237ec9511acbb3ef06f3dc2c"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/3.3-core-profile-only.yaml",
+      "sha256": "f719fb45fa09d529442fb4d36b3cb9ac3f00a7382e4b144cc3aaa4a0606647aa"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/3.3-extension-fields.yaml",
+      "sha256": "3e243227d3c79bd54fab2d11c2f97704706929da5b023afb3f571382b6272f21"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/3.6-durations.yaml",
+      "sha256": "b2fa606c43dd9d76a0b3c222a888b8eb526dd05e36ec85ef6715ade12f175a05"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/3.9-expression-references.yaml",
+      "sha256": "0369b7d4090d556e6c98d7656813825f6ca339c50ce37ebd40dd91cbfa6eaafa"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/3.9-field-access-in-env.yaml",
+      "sha256": "2ee1679e482c5ae01599f3a8dec3005b224a3068f3d5c4aa888b3064e332cea9"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/3.9-field-access-in-task.yaml",
+      "sha256": "721ec9768410aefcc3052c60670599476646aa55c8263084134da3a68088f2e0"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/4-labels-and-annotations.yaml",
+      "sha256": "1710d3cf147aae5952e71ddab2ccfd8081058744a6ebb8b597e3cdc0c0df760a"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/5.2-schedule-concurrency-and-deadline.yaml",
+      "sha256": "65a0d9f7cf3005cd0cc6ec96e8dab02472ce279f207a1de47fa3615871a8ba58"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/5.2-triggers.yaml",
+      "sha256": "06c9d1b5485af936943d7a79f72e80fa547d0eeb9e8d178fd1e1caf6724e43e8"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/5.3-inputs.yaml",
+      "sha256": "418eef3180c22f03475225c0eba754521037ac8c0b5e47a5a30c8276e6c5ac21"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/5.4.2-agent-reference.yaml",
+      "sha256": "e099b226f6a3e54cc6632d49c51dd6ce3cca199adceadadba9e168a25785167b"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/5.4.3-model-parameters-inline.yaml",
+      "sha256": "85995bda9d07980a460755a15ff8c92079e78c07143e23cb7bfc0cb995993c44"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/5.4.3-model-ref-profile.yaml",
+      "sha256": "3fe40d9ff8459a203d38daae63429aca0b8eb70109dc887086cb865c84f726e0"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/5.4.4-remote-agent.yaml",
+      "sha256": "405e8b7f0dad8a0439e2b8a50cc2446ae6bdf06f1c6f2ed868c5856703d706ea"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/5.5.4-action-groups.yaml",
+      "sha256": "36bfd6e1f8e4f2e5ec3d9a32105dc888f098bda8aa7346d331498e6c1c9053e8"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/5.6.1-when-exists-and-in.yaml",
+      "sha256": "7252b8e7f5d238dcab65a90a38a29e3d480a827a2aee4176da2ea162d0553b84"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/5.6.1-when-json-path-into-output.yaml",
+      "sha256": "20698e1fc392286b1fb385779381b36c5231c7597ae09843dffc51a48cdb1ea3"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/5.6.1-when-on-every-step-type.yaml",
+      "sha256": "af008b3c8af607b0cde0335533c3dc5bfe2bacb4f4ca3c5b555c8bcb57dc9010"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/5.6.2-command-step-env.yaml",
+      "sha256": "a11df2af9bd6603e8f09377bdd49a658db874e2dda61a6b22358870843f45c42"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/5.6.3-transitive-step-reference.yaml",
+      "sha256": "47a09ed7c90b38c133f55f586a0f698849fe248dec2d6ee61e625a6de8ea7e4d"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/5.6.4-command-step-outputs.yaml",
+      "sha256": "a89fb616235cb3c14067459d5f2e034e9b41af86c9e62936cfb136d2b69b14c4"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/5.6.5-for-each.yaml",
+      "sha256": "1f9b2221bca557b0ef2d24008a561879744c65e736445fa55eeb4f07defb8f7b"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/5.6.6-workflow-step-digest.yaml",
+      "sha256": "3730285d9779497744ccb78c72389114bd5c5632cd3d70f5612f011304b3638e"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/5.6.6-workflow-step-no-wait.yaml",
+      "sha256": "6bf976cfc4eb14808db3426252c54649943276cd2015539f39d29293c7d96c69"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/5.6.6-workflow-step-unpinned.yaml",
+      "sha256": "2cea65f6f4c554d9685593bd359a40767d176b0d7423781a131fbb5da3c03ec3"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/5.6.6-workflow-step-wait.yaml",
+      "sha256": "460e3bc4f7a321f232330d7ece7e761b0ab8e83885d943a90cc1c0b52081ca6b"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/5.6.7-tool-step-builtin.yaml",
+      "sha256": "c6d074dc02d4d28d12fd3f657761f6d639a0dfa443edc5b33322757ceff87820"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/5.6.7-tool-step-when-and-nested-args.yaml",
+      "sha256": "9f55ddb6af3023fb28daa0516d085e107df90ebfb76330035866e7e26d560d7c"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/5.6.7-tool-steps-around-a-model.yaml",
+      "sha256": "445f6b23064b67cdb9511076ceebadb4c253fe1fa5e0c9d5480cab1ad2d0f9ce"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/5.7-nested-budgets.yaml",
+      "sha256": "02b6230596800b78d2690307f7ea49d8262a41c480e25e0a841f09b4cea81e67"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/5.8-agent-human-input.yaml",
+      "sha256": "e0c6c904575be7aab268a0f3121f1b3fe54b337ebb953e07358344b0157e2508"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/5.8-agent-manifest-human-input.yaml",
+      "sha256": "f05b5969e2e1032da234839c3a743a514f07c0c4f9622da70f5934bd02f12af1"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/5.8-input-step-free-text.yaml",
+      "sha256": "ebf00efe4811cef1b71f99f1bf7301d2b5795259043b12e589841b0204ff56c9"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/5.8-input-step.yaml",
+      "sha256": "e05d9cd1cb13bc9789be8f33192b0436c33c12b107590582cba3b008f57b8f31"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/5.9-inline-schema-and-anyof.yaml",
+      "sha256": "1302d799a3151cda0cb10b308472ef755ca495753f44c4b258e7fe5948c82517"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/5.9-pattern-escapes-and-classes.yaml",
+      "sha256": "d7796d8e1631486142179691e6ea08e771cf42325ceffd4d3033bc16d4d9ce90"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/6-agent-manifest.yaml",
+      "sha256": "65b9143976bdec3edf2f18d35be38d03e847b6fd989b8698955aada41b706269"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/6-agent-prompt-ref.yaml",
+      "sha256": "f3625ff689eb57bd31a8cbcdc5b632287b275ba509175de9b32efedb0b80d326"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/6.1-model.yaml",
+      "sha256": "bb23c83bdb1c67acf7382c8c3a284814c0f7b02da29a5dc530c813b9379be044"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/7.10-environments.yaml",
+      "sha256": "5ec04a840a22a20cf399dce74b5c8b55cea6b03d04a8d83c07e4b865e61fbb4a"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/7.2-data-and-model-policy.yaml",
+      "sha256": "1682509b1c63397e5a4dbf48cf36b51c59080d6fa589a4187be762b1e143ffd7"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/7.4-model-ref-required.yaml",
+      "sha256": "03b1cd9e44da4aafaaa16d6d774445cf3a1c39a783b76eb6897b19ef2ac5f5d1"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/7.5-permissions.yaml",
+      "sha256": "0b4d213aeba817ade74a666af5f871fd40bcbac56771acba3aaaf27c53846511"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/7.6-approval-and-separation-of-duties.yaml",
+      "sha256": "f4abd97c71356eb00f6cc185d1b6d29ad18112739091c067049022de84744055"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/8.1-include-by-name.yaml",
+      "sha256": "f01e91dca9947ffb5d602581306c4afd7003909c60e604d49de4d77fc01d2659"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/8.1-policy-shorthands.yaml",
+      "sha256": "6924cc3b3577dfb86c9b8700792c86dd8de6176dd6bd4633a0ccae577343dd11"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/8.1-shorthand-require-approval.yaml",
+      "sha256": "37e043254abc1e5cf92dcca57930a680a5294569a5e2eb3c4d7037076fc2c189"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/8.2-policy-manifest.yaml",
+      "sha256": "0e23c2555856b2641bd6b2f29a821ae0ec77afc6b133ba837268870d0d0d9d31"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/8.3-conditions.yaml",
+      "sha256": "bc84a340200b1b9f79ad34d06c5006e21ccc9d9cdb1660788aa1a34a1e2a2878"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/8.3-extension-key.yaml",
+      "sha256": "9ca5847863791ed650b0fd6560bfbe74cf2de7e9afebda273e54c53379f86946"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/8.3-key-in-several-expressions.yaml",
+      "sha256": "d70a9621b0b0bf7bea4ad367d8ad276db2c1d7be4b5eb8b395a52a56634ec12e"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/9.1-digest-ignores-deployment-fields.yaml",
+      "sha256": "126d076ad86c490be4e5c92ca83e70e06c6e8441a0ddc2ed7b164091a2eac0a6"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/9.1-digest-verified.yaml",
+      "sha256": "076fcf11da3fdf4963f78809ab78faf04da00a1f4af4e955a669126dd16e625b"
+    },
+    {
+      "path": "conformance/v1alpha5/valid/9.4-pinned-images-security-profile.yaml",
+      "sha256": "75baa66bdcf1a02200d29d0a8c250eec0297bb4396422c8702df287574c0a6e7"
+    },
+    {
+      "path": "conformance/v1/index.json",
+      "sha256": "d5732163a2423193b9172580c1a06ce5554d829f000c1b3f0d4984965512c0ff"
+    },
+    {
+      "path": "conformance/v1/invalid/10.2-invalid-integrity-mode.yaml",
+      "sha256": "589ca519ef3b9c6b581c25010c0e038c399d3b706f30c00e16fe3b68a1cbeeb2"
+    },
+    {
+      "path": "conformance/v1/invalid/10.2-invalid-payload.yaml",
+      "sha256": "8f08007eed09ca997745aa62583a348bf7ed5ddb3defce5a782e2e9ac99b9a63"
+    },
+    {
+      "path": "conformance/v1/invalid/10.2-retention-days-zero.yaml",
+      "sha256": "56ea50424c8674e89acfd98486fd00ba5ae4ad7fa831fd61bbb572d3349dfc7c"
+    },
+    {
+      "path": "conformance/v1/invalid/10.2-retention-duration.yaml",
+      "sha256": "d5cbf5e0936c986a5bea0c0bb28e94a99646150b14ed3926d3c6a35671c6543a"
+    },
+    {
+      "path": "conformance/v1/invalid/10.8-workflow-ref-version-not-semver.yaml",
+      "sha256": "3cfb28be444b2ce15ba5bf007f9cf4a947d9c082adda006176931dc61de2801c"
+    },
+    {
+      "path": "conformance/v1/invalid/10.8-workflow-run-governance-field.yaml",
+      "sha256": "77bf962199aa1f80588fef08ae31c3befa62740eeb0e1e5cda00904024ff2af5"
+    },
+    {
+      "path": "conformance/v1/invalid/10.8-workflow-run-without-name.yaml",
+      "sha256": "cf1cddcbd50e1680c867027ecc11bc37158248ebf1002c9b85c3c462bd6dc734"
+    },
+    {
+      "path": "conformance/v1/invalid/10.8-workflow-run-without-workflow-ref.yaml",
+      "sha256": "afd7c6b96646f9f1004add2281824cbe5626b9671b36ff70999c8769dc64b9c6"
+    },
+    {
+      "path": "conformance/v1/invalid/3.1-custom-tag.yaml",
+      "sha256": "a79bf555a2b3729f2fa16b9695da3e3b4e8f76ae700f704f072d3f862f11d9d1"
+    },
+    {
+      "path": "conformance/v1/invalid/3.1-non-string-key.yaml",
+      "sha256": "b3df592c14bea67cb9e8d348b557219620b6a4d60fa78688f1e544e8568e0438"
+    },
+    {
+      "path": "conformance/v1/invalid/3.1-syntax-error.yaml",
+      "sha256": "debf3fefa96c759a375a274e59fdfa48caa4860566ca848351656a938a7acc65"
+    },
+    {
+      "path": "conformance/v1/invalid/3.12-when-forbidden-segment.yaml",
+      "sha256": "004373145724ed76f32291f291d90d9296bd6f840f29aba3b3e439d1eeeb0407"
+    },
+    {
+      "path": "conformance/v1/invalid/3.12-when-not-dependency.yaml",
+      "sha256": "7e75774329de403bc8f1550177d3ef76efabc53cbe12af4b6323ffab095c780c"
+    },
+    {
+      "path": "conformance/v1/invalid/3.12-when-syntax.yaml",
+      "sha256": "9d64277076ed5957034e947b3c39fa484650520d8b3018d4d97059001a47f75b"
+    },
+    {
+      "path": "conformance/v1/invalid/3.12-when-too-long.yaml",
+      "sha256": "e19126de482842056033382b181821271407c1b05538ecee9d56a0dc83812b57"
+    },
+    {
+      "path": "conformance/v1/invalid/3.12-when-undeclared-output.yaml",
+      "sha256": "c1824374df6c19095bad27aac98346dfe6d4686d32affd457a8e8d9e280605bc"
+    },
+    {
+      "path": "conformance/v1/invalid/3.12-when-unknown-root.yaml",
+      "sha256": "dd53d5423fa071c38f35bb4077554994246830143875bc8e485860f9e9cef3fe"
+    },
+    {
+      "path": "conformance/v1/invalid/3.13-reference-digest-pattern.yaml",
+      "sha256": "088b055fb83987abe8486e37d59254d24bea75e3e65642e02f239e230a69963d"
+    },
+    {
+      "path": "conformance/v1/invalid/3.13-reference-version-range.yaml",
+      "sha256": "6c59f1839806d1f6c45ab217a97723ef61676ca6c49607e08923c98d92aef5c3"
+    },
+    {
+      "path": "conformance/v1/invalid/3.13-reference-without-name.yaml",
+      "sha256": "4ccdc382b0499fa78867c8c247b7a5c162e9a4c93da3639a73bb0fefeaf4343f"
+    },
+    {
+      "path": "conformance/v1/invalid/3.13-security-agent-ref-unpinned.yaml",
+      "sha256": "699e2fcd94c45717f09533ebe4f231f628bc022550223b22e9407890424fcb0d"
+    },
+    {
+      "path": "conformance/v1/invalid/3.13-security-prompt-ref-unpinned.yaml",
+      "sha256": "a8ffd2fd99d08ebbc0d0e7f53ce6fc3c9fb1521bfb704083ff61a244f27d1132"
+    },
+    {
+      "path": "conformance/v1/invalid/3.2-missing-api-version.yaml",
+      "sha256": "83ec579c25753ad2e438a473d79bdcde1ad279dd08a9538e2bd0d8172d441355"
+    },
+    {
+      "path": "conformance/v1/invalid/3.2-missing-metadata.yaml",
+      "sha256": "9ea04bfabe51fb5782d6c6bc43e1260a9ae163eb90095ec4273e3c1a56e5c37e"
+    },
+    {
+      "path": "conformance/v1/invalid/3.2-missing-spec.yaml",
+      "sha256": "c9dc5a3c64eaaa87514284f06a4170137d953149ad6cc9bf324f4bba66eb15f7"
+    },
+    {
+      "path": "conformance/v1/invalid/3.2-unsupported-api-version.yaml",
+      "sha256": "7b7c84a650107929301748276626cfeab6a41e7018b4b5c27d2ba9a355140c48"
+    },
+    {
+      "path": "conformance/v1/invalid/3.2-unsupported-kind.yaml",
+      "sha256": "773ec4bb2edccc722c38a8141129093acf24b653057dada3ea0b95cf026f3bbb"
+    },
+    {
+      "path": "conformance/v1/invalid/3.3-extension-field-outside-extensions.yaml",
+      "sha256": "50410bc77e5d315966daa239d3eec0fdb8628965e73f4201eacb529c8ce43478"
+    },
+    {
+      "path": "conformance/v1/invalid/3.3-extension-key-without-prefix.yaml",
+      "sha256": "a1b8bd713416898b76d238dc877157c517004a04823a2cb94534e3e3ae75842d"
+    },
+    {
+      "path": "conformance/v1/invalid/3.3-profile-a2a-agent.yaml",
+      "sha256": "2c6ee30293651f879499a9da3d0e357e942a77a5529cb2a038c6d5b0120193c3"
+    },
+    {
+      "path": "conformance/v1/invalid/3.3-profile-approval-step.yaml",
+      "sha256": "d0149cfb3d4ae1cf49b5fd30f73d7179d1ab9d8969328474b47669eb4a5dbaf6"
+    },
+    {
+      "path": "conformance/v1/invalid/3.3-profile-audit-field.yaml",
+      "sha256": "bdb667efc23d102292730098a8dbda45ad94fda4596ca7d0bfe3eb19f147a889"
+    },
+    {
+      "path": "conformance/v1/invalid/3.3-profile-governance-field.yaml",
+      "sha256": "45b3cd8ab581353732afb327f095de79a663a568543fe8ebae0e0018b008d130"
+    },
+    {
+      "path": "conformance/v1/invalid/3.3-profile-high-risk.yaml",
+      "sha256": "c35d43e8c74e06ccc2172f2da3a1e307c8d0b7284e316819bd9217f1b07ee011"
+    },
+    {
+      "path": "conformance/v1/invalid/3.3-profile-interaction-step.yaml",
+      "sha256": "5ae6e2327baf473cb57ef4087e0b577b1b7096951cc6d38821ae30bf54af035b"
+    },
+    {
+      "path": "conformance/v1/invalid/3.3-profile-mcp-field.yaml",
+      "sha256": "9700efbba132c2446be35c253499cfab4d70f37c0ca7e83ee549c8c4a64ccccf"
+    },
+    {
+      "path": "conformance/v1/invalid/3.3-profile-policy-kind.yaml",
+      "sha256": "c2f1ce93fbfe33f6b76d32cfc374e05c1562db0b6eed71ab6fd35d5e39b8150f"
+    },
+    {
+      "path": "conformance/v1/invalid/3.3-profile-security-field.yaml",
+      "sha256": "7a74a3bf019c7489a1846fdef7bc6ac0bca17885775dc452d0ee0ae374b5a003"
+    },
+    {
+      "path": "conformance/v1/invalid/3.3-profile-tool-step-mcp.yaml",
+      "sha256": "696f18e881bb3828a07cd0b706b1dc499899a41a9200ce08273c9af3ce087793"
+    },
+    {
+      "path": "conformance/v1/invalid/3.3-unknown-field-near-extension.yaml",
+      "sha256": "6d3adb4cd4e3f5f4e97af1b227386c33b06c95aebc617e30d3ec361ff945fbbf"
+    },
+    {
+      "path": "conformance/v1/invalid/3.3-unknown-metadata-field.yaml",
+      "sha256": "607befa6ac150a92f85a98ea70b80c09d3c77729b825bd75c9fac5b07105634e"
+    },
+    {
+      "path": "conformance/v1/invalid/3.3-unknown-step-field.yaml",
+      "sha256": "818a3e5b6aee72a6192b760dad8feae8f12a5eabb9cabdc8ae2078b3a11a3883"
+    },
+    {
+      "path": "conformance/v1/invalid/3.3-unknown-top-level-field.yaml",
+      "sha256": "57fb1452f0478f8ddbd9271a5d27ff774384d78ed5fc6339ceddb49425774dc3"
+    },
+    {
+      "path": "conformance/v1/invalid/3.4-duplicate-agent-id.yaml",
+      "sha256": "44cfe9c13e0d81f3250bf84d8785c28ded6b6e2ec288450dd654580f30ba2d26"
+    },
+    {
+      "path": "conformance/v1/invalid/3.4-duplicate-rule-id.yaml",
+      "sha256": "be94c8a92d4bdd34b268874cf488e544954924f02841bf0d29aeeccd5db334c0"
+    },
+    {
+      "path": "conformance/v1/invalid/3.4-invalid-metadata-name.yaml",
+      "sha256": "2340d2afd24f88786a23738cc03fae1dc12ddbd2e3ac1e750ad9727e239decc2"
+    },
+    {
+      "path": "conformance/v1/invalid/3.4-uppercase-agent-id.yaml",
+      "sha256": "57907d78fdae38a019f4797da8c965300d2ed68f5675eaae594d5e80324e7a13"
+    },
+    {
+      "path": "conformance/v1/invalid/3.4-uppercase-metadata-name.yaml",
+      "sha256": "678eb241c21233c4fb10677f46cf28943e708d6ef1b3c500c8986ee310e1cb48"
+    },
+    {
+      "path": "conformance/v1/invalid/3.5-version-leading-zero.yaml",
+      "sha256": "6665a5d5fc7424e213df2f7ca6be34de55b52083b4f9e752867fe131a9872561"
+    },
+    {
+      "path": "conformance/v1/invalid/3.5-version-not-semver.yaml",
+      "sha256": "07ee59df80a8cd738ce9223c1227aec7a5e05a1f9f32ff9d023c8e6bdc481a4e"
+    },
+    {
+      "path": "conformance/v1/invalid/3.6-duration-day-unit.yaml",
+      "sha256": "a1819a2cee75bfd8545ee789143914c3c48e1572d653e527ecca1e015d470e8f"
+    },
+    {
+      "path": "conformance/v1/invalid/3.6-duration-decimal.yaml",
+      "sha256": "88aafdf64908d8fd641332ce905fe6ca120f37e795ceebc514964055bd02c305"
+    },
+    {
+      "path": "conformance/v1/invalid/3.6-duration-unknown-unit.yaml",
+      "sha256": "c2995d746a0025b7175afd0b5e7325e4385e9e337b8666ef1e34c369f768980d"
+    },
+    {
+      "path": "conformance/v1/invalid/3.6-duration-zero.yaml",
+      "sha256": "8af09823a522d98362c6af275ffeb66b4406727864c1489ce8e057a67f1347ff"
+    },
+    {
+      "path": "conformance/v1/invalid/3.7-date-not-calendar-valid.yaml",
+      "sha256": "e72c155f611ba58238c9cb956516ed3a73fe28fa053e20960a03552b697ce88d"
+    },
+    {
+      "path": "conformance/v1/invalid/3.7-date-wrong-format.yaml",
+      "sha256": "f4917e0cdeaabb398fa9747399065f24ab2c348ccee7624778dfb0573c322fd9"
+    },
+    {
+      "path": "conformance/v1/invalid/3.8-digest-uppercase-hex.yaml",
+      "sha256": "87c8ee93a1f1ca8ac3a6ada3be22f1837cff2b6a167452899367cb943d723a07"
+    },
+    {
+      "path": "conformance/v1/invalid/3.8-digest-wrong-length.yaml",
+      "sha256": "1e441f33e47beada7da8de2853bf1b49871c34f7d3ad1a37f51453b6e0602e69"
+    },
+    {
+      "path": "conformance/v1/invalid/3.9-args-nested-malformed-expression.yaml",
+      "sha256": "e56e5721334f943448ad9a8ed13a384c1f484d014c9fe63e87aaac0fa1244f78"
+    },
+    {
+      "path": "conformance/v1/invalid/3.9-args-unknown-reference.yaml",
+      "sha256": "5cf3a5d9fb95c94b1f8d7867f0e5bf724aa81eff04b6000c43d3066ee770be84"
+    },
+    {
+      "path": "conformance/v1/invalid/3.9-expression-function.yaml",
+      "sha256": "404eeb46a6e50038045face5d65ece116550717ca4845ebfcb0393399e5f92d5"
+    },
+    {
+      "path": "conformance/v1/invalid/3.9-expression-in-env-key-ref-bad.yaml",
+      "sha256": "001f2439ae7a4511f2e79940c30af329cf8b47576edcdddfff8388ad172fc676"
+    },
+    {
+      "path": "conformance/v1/invalid/3.9-expression-operator.yaml",
+      "sha256": "66d2f9cfac5a1da4aff37265012bea290752677dbb7acc93cdc30d7107e30ebd"
+    },
+    {
+      "path": "conformance/v1/invalid/3.9-expression-unknown-root.yaml",
+      "sha256": "db5b740ee78a672c7d547af73305c35334c8bbf2a6df683246473e3a32ef6cc1"
+    },
+    {
+      "path": "conformance/v1/invalid/3.9-expression-unterminated.yaml",
+      "sha256": "b26237260c31d3ddad5434d2fbdb4fe7568229fe7cdc426345a07d79ea9169d1"
+    },
+    {
+      "path": "conformance/v1/invalid/3.9-field-access-without-schema.yaml",
+      "sha256": "63924cee50990da873e5a545afa5721fdb465bb8e493c35ced0fc152a5dba021"
+    },
+    {
+      "path": "conformance/v1/invalid/3.9-field-not-in-schema-in-task.yaml",
+      "sha256": "888dd4f06dddff333fd4c7ca2409cd2553241e8ec417851b2b00901a3acb3d5d"
+    },
+    {
+      "path": "conformance/v1/invalid/3.9-field-not-in-schema.yaml",
+      "sha256": "ef695abac0d9c7f711027516ee12905d0a35b05f3e53ca68088f07b384f5da7c"
+    },
+    {
+      "path": "conformance/v1/invalid/3.9-iteration-reference-outside-for-each.yaml",
+      "sha256": "fb1ad65ff201cac91d4c6aef4b64351d153b5099b32e03c2a3996b750d57e2e7"
+    },
+    {
+      "path": "conformance/v1/invalid/3.9-step-reference-in-permissions.yaml",
+      "sha256": "110d91dee0060e2eb5ef4b2470242abbb72c51c09a4c48b2ad60571bd5eea6b7"
+    },
+    {
+      "path": "conformance/v1/invalid/3.9-step-reference-unknown-step.yaml",
+      "sha256": "1fe460c0f2bea23b4c4c0b5339a9d47c4fa5b9d4996757bfa0570bb098addfdf"
+    },
+    {
+      "path": "conformance/v1/invalid/3.9-step-reference-without-dependency.yaml",
+      "sha256": "f0047b01abfd462d4c148a567aee18ed000f11346fbe44b70091ee5e04305355"
+    },
+    {
+      "path": "conformance/v1/invalid/4-governance-field-in-metadata.yaml",
+      "sha256": "468357caf832b58fbbf26b399596502f9bebea5ad3c30fef34a97d787d6557c1"
+    },
+    {
+      "path": "conformance/v1/invalid/4-invalid-label-key.yaml",
+      "sha256": "973e22bd04de348b43e1eb5e89cd7b85ed027338ef224dea7efef5a658c34f64"
+    },
+    {
+      "path": "conformance/v1/invalid/4-invalid-risk-level.yaml",
+      "sha256": "6d5682e98b1d5983f26a496fdc653ca986896ec5bc297859612010d23de92443"
+    },
+    {
+      "path": "conformance/v1/invalid/4-label-value-not-string.yaml",
+      "sha256": "7bd0f0a943890eb1019da86821c131553c88a0c34633f816dc147e440f74692f"
+    },
+    {
+      "path": "conformance/v1/invalid/4-label-value-too-long.yaml",
+      "sha256": "10dd0a836ef1261d7f153dfd20c3a7548ec0a295709d8abbe86e8b91077018bf"
+    },
+    {
+      "path": "conformance/v1/invalid/4-missing-owner.yaml",
+      "sha256": "015cfcbb4a04141823b204c0db3bf7ee43fdb3515a43ef92f7fbd2426ab3e09d"
+    },
+    {
+      "path": "conformance/v1/invalid/4-missing-version.yaml",
+      "sha256": "0dd5f9db45aec6f6fab6ae442a99af81afa52b008e0627cfd72e73a81f2db795"
+    },
+    {
+      "path": "conformance/v1/invalid/4-owner-string.yaml",
+      "sha256": "e238c676adefd31cdd40d2a8ea398fa6b7821af754ea465172883abde438c859"
+    },
+    {
+      "path": "conformance/v1/invalid/4-owner-without-team.yaml",
+      "sha256": "f9e8302ac453714d8f7fc8bcfcace4753a4cc766b9c04c920a2aaf3d9e713b1a"
+    },
+    {
+      "path": "conformance/v1/invalid/5.2-concurrency-policy-on-event-trigger.yaml",
+      "sha256": "3da7d87451db191d81e53eab7807c5481414d064d70705b4c31e971ebb14dcde"
+    },
+    {
+      "path": "conformance/v1/invalid/5.2-cron-not-five-fields.yaml",
+      "sha256": "624e2cf62cf9873aae393a47e48b5ab76ad6e79a9ac3c30b6b0a074ecafa5b8c"
+    },
+    {
+      "path": "conformance/v1/invalid/5.2-event-without-event-type.yaml",
+      "sha256": "b9d319185532d06d0dad5729305192a8c1410d51b789011ea95c39704628e199"
+    },
+    {
+      "path": "conformance/v1/invalid/5.2-invalid-concurrency-policy.yaml",
+      "sha256": "2804b0097ee99c853a1357dc0b2b11f0ed39a4d7238aa6dabe4bec8883243840"
+    },
+    {
+      "path": "conformance/v1/invalid/5.2-schedule-without-cron.yaml",
+      "sha256": "4574e59058c3fe1795cbd287f64891a39b4d4d3f257b25c9d21513f818e3ad81"
+    },
+    {
+      "path": "conformance/v1/invalid/5.2-starting-deadline-not-duration.yaml",
+      "sha256": "8dbec8872ed9435fbd38bb44c1ca46ba4eac030dfaf2161c2cc2c1d971b8718c"
+    },
+    {
+      "path": "conformance/v1/invalid/5.2-unknown-trigger-type.yaml",
+      "sha256": "c4ab2c4396739dc09a50fdb1a5a95ac9c659fda91c2017bd3a2b8f1ec4611d22"
+    },
+    {
+      "path": "conformance/v1/invalid/5.3-default-wrong-type.yaml",
+      "sha256": "65e7989b3a16ef12bd373effa88e339db6bf630f8e6021447ff201b361d90513"
+    },
+    {
+      "path": "conformance/v1/invalid/5.3-invalid-pattern.yaml",
+      "sha256": "8f594a6918b8c807053a025a993d141c9d7fcd366ff05f62c39248356d301680"
+    },
+    {
+      "path": "conformance/v1/invalid/5.3-required-input-with-default.yaml",
+      "sha256": "a0b1116211b0dd98c75fe5e0c0ae6203275950da07d46f499b8a9b4e98f06b5c"
+    },
+    {
+      "path": "conformance/v1/invalid/5.3-unknown-input-type.yaml",
+      "sha256": "5d8fcc6d7f5d75fdcdf8614acb4e6c0d6405646f64a607d4c5c18da2b8ddce96"
+    },
+    {
+      "path": "conformance/v1/invalid/5.4.1-inline-agent-without-model.yaml",
+      "sha256": "b86d062cbcfb36b1a22cf97e060ef8bbe48ffeb0e929fead4370dc8f78515582"
+    },
+    {
+      "path": "conformance/v1/invalid/5.4.1-instructions-and-prompt-ref.yaml",
+      "sha256": "5ebe5c6e88179a427662d79e5955c167340621bc4fe815809fe0d9d6c27d40e3"
+    },
+    {
+      "path": "conformance/v1/invalid/5.4.2-reference-version-range.yaml",
+      "sha256": "3ed0afc0d9b7a09af5eed05152ddfc9a0562fe6c0524ab712bd8559ed2916f90"
+    },
+    {
+      "path": "conformance/v1/invalid/5.4.2-reference-with-instructions.yaml",
+      "sha256": "7b59508c23bb673c2156cfdd7e1d42989599ec99c1df81706b5cb9a060436a86"
+    },
+    {
+      "path": "conformance/v1/invalid/5.4.2-reference-with-model.yaml",
+      "sha256": "6a1c86c00200b1f0172db781aefab13d89ca0107d5aafd6d080db117a62864fc"
+    },
+    {
+      "path": "conformance/v1/invalid/5.4.3-invalid-model-approval-status.yaml",
+      "sha256": "ec651fb005fac592d1153d7120c85bd1ee84d9c3f672956fa1b9e0d5a4502b9b"
+    },
+    {
+      "path": "conformance/v1/invalid/5.4.3-model-ref-with-provider.yaml",
+      "sha256": "678678645392f648d995522ad60279e10d0a988393eb6bcb1fe09404162c3f6b"
+    },
+    {
+      "path": "conformance/v1/invalid/5.4.3-model-without-name.yaml",
+      "sha256": "2b5c9d4a6ea022c4f8cc1ecf4c39275e72e0c5f9d27bc13202f2290f6ac49efa"
+    },
+    {
+      "path": "conformance/v1/invalid/5.4.3-model-without-provider.yaml",
+      "sha256": "186dda08f37cbf3b6c13847223ebce788a87098615deba39383b071974bae2be"
+    },
+    {
+      "path": "conformance/v1/invalid/5.4.3-profile-without-ref.yaml",
+      "sha256": "97f3ea508fea75f28a33ffcb9e72c1e27977fdf7475d724b593af4eabce7f449"
+    },
+    {
+      "path": "conformance/v1/invalid/5.4.3-temperature-out-of-range.yaml",
+      "sha256": "568fd32a60a31c5585ac5ea3aa12d3ee12c6a65cfea97c7ba921bb8da1b0b564"
+    },
+    {
+      "path": "conformance/v1/invalid/5.4.3-unknown-parameter.yaml",
+      "sha256": "ec2639b0b466fd2a27805c6e864156f39f067254caeae8394bc67a6876cb7a23"
+    },
+    {
+      "path": "conformance/v1/invalid/5.4.4-remote-agent-http-endpoint.yaml",
+      "sha256": "feac43db5fda38630f637d626ab326bb40356db57c788778dcc209d9f9f8e7d4"
+    },
+    {
+      "path": "conformance/v1/invalid/5.4.4-remote-agent-with-model.yaml",
+      "sha256": "ee570fd4aed307af6c4fd70af6ed420d5ff74e1088d3e509e94a5d563993f25d"
+    },
+    {
+      "path": "conformance/v1/invalid/5.4.4-remote-agent-without-endpoint.yaml",
+      "sha256": "5197e45ddd08c2b8de2d6fecc553ca2902c82fd4526a3275f8d0b4c341555b4b"
+    },
+    {
+      "path": "conformance/v1/invalid/5.4.4-remote-agent-wrong-protocol.yaml",
+      "sha256": "8e7ee39753d9aa058543223a534c1de506b0a1055c3fbbee1320acb7e5c48278"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.1-duplicate-server-name.yaml",
+      "sha256": "ee95e339f26ec5868a350ee0f4701e4970f0199f01fb06a3c74761ae54a7ee85"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.1-mcp-url-not-https.yaml",
+      "sha256": "825c999482dbd247f891e6256fe5d10f48ed07d30234b5d0cc36bdae44eb19b9"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.1-streamable-http-without-url.yaml",
+      "sha256": "4a36c51d15918906febbf27dbf8155076425f12d3e708ac7295085ecac6e5822"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.1-unknown-transport.yaml",
+      "sha256": "a0730ebcd1709e554a3078b6fc4faf81345fab2a4cc2a35baa16a31c542c00b1"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.2-builtin-tool-source-without-name.yaml",
+      "sha256": "34872b752c40be90555927373be9115b101eca9141f9ec1af20d6c4c3bc0e2cb"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.2-mcp-tool-source-without-server.yaml",
+      "sha256": "8c6f1b95dfc7257472eab7b28f45bd5f9dae33c214d4406f8fbefd83534c0349"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.3-invalid-action-identifier-in-permissions.yaml",
+      "sha256": "fefd46893d3612c5f16ed588ad005484091cd981195428945b6333644a2b45e6"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.3-wildcard-not-final-segment.yaml",
+      "sha256": "7d07bde1b928389da1abd0698dc07106438efc41fc45e30e387ac23d738148d7"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.4-group-contains-group.yaml",
+      "sha256": "dc91420e3b94af22199608197a711df42db1d274c5f9f8bc8f0d05ec07b0ec32"
+    },
+    {
+      "path": "conformance/v1/invalid/5.5.4-invalid-group-identifier.yaml",
+      "sha256": "c8de0368985b2251a5b84d12f4cd409f21de9727c148c3cf604aa94397d78ba1"
+    },
+    {
+      "path": "conformance/v1/invalid/5.6.1-agent-step-with-command.yaml",
+      "sha256": "5f6550c558019316a6cc66762db7a574422d33daaa5c1c78088e2f45e2138b79"
+    },
+    {
+      "path": "conformance/v1/invalid/5.6.1-agent-step-without-agent.yaml",
+      "sha256": "b5539a43940e944c9bf25393894abe4a78a98167c9f9ec02f70d65d9112c1c97"
+    },
+    {
+      "path": "conformance/v1/invalid/5.6.1-approval-step-required-for.yaml",
+      "sha256": "a5c7ac851677b93f71d0a0b5a18c7b22c48ba4629176e7f03ac934dd07a1de73"
+    },
+    {
+      "path": "conformance/v1/invalid/5.6.1-approval-step-separation-of-duties.yaml",
+      "sha256": "5e2ebf1e143822d2c5e24d11579677d846335f487a56b811d21fc59ce94afa93"
+    },
+    {
+      "path": "conformance/v1/invalid/5.6.1-approval-step-without-approval.yaml",
+      "sha256": "51947cc0008af32f6a96f0561c5d47ffe38a4106f12e41615e6a0e796f05f073"
+    },
+    {
+      "path": "conformance/v1/invalid/5.6.1-command-step-with-agent.yaml",
+      "sha256": "58c6a2c7e18722bade5e8c6db12f0575ffa1105319606da45c21f0d8992585c2"
+    },
+    {
+      "path": "conformance/v1/invalid/5.6.1-command-step-without-command.yaml",
+      "sha256": "9e3703a9d354c926be450ffb952f891df9e6e45f676cad555e84b522f3046908"
+    },
+    {
+      "path": "conformance/v1/invalid/5.6.1-negative-retries.yaml",
+      "sha256": "9a165874d6dde86f8bb998900dffa9d0a130e3719d142b837eefea94f84c7196"
+    },
+    {
+      "path": "conformance/v1/invalid/5.6.1-output-name-with-dot.yaml",
+      "sha256": "b03634add661c5b5daac0840837feb4d381e6180ab82c650b50a6e5ed55708e1"
+    },
+    {
+      "path": "conformance/v1/invalid/5.6.1-retries-exceed-max-retries.yaml",
+      "sha256": "09ad3e980603f5dc4649cb369f3deecac794ec58f570e32f1e255e4f3960a51c"
+    },
+    {
+      "path": "conformance/v1/invalid/5.6.1-unknown-step-type.yaml",
+      "sha256": "8c325b21a0212c4db9eb9f3f4f2479d556f969ce4f42216a4e3ccf521ccd98af"
+    },
+    {
+      "path": "conformance/v1/invalid/5.6.2-env-key-invalid.yaml",
+      "sha256": "e5224fe4ba6ddba6bf99fddfbd370f954dee4d7871c6a2547e2fd5af2f278ff0"
+    },
+    {
+      "path": "conformance/v1/invalid/5.6.3-dependency-cycle.yaml",
+      "sha256": "9e2eaaa73f7644bce6af0cc27ff0324e957e390d69a5b3205b9fb042b149f82a"
+    },
+    {
+      "path": "conformance/v1/invalid/5.6.3-depends-on-unknown-step.yaml",
+      "sha256": "8dd3c229086139b207b811ff7968292fa938c2de0c59f7c3cecfc80f76946060"
+    },
+    {
+      "path": "conformance/v1/invalid/5.6.3-duplicate-step-id.yaml",
+      "sha256": "dc0a7bd5d9ae65472f333cf0dd27140b1afcb70a2007954f591523426c3d78ca"
+    },
+    {
+      "path": "conformance/v1/invalid/5.6.3-self-dependency.yaml",
+      "sha256": "643b5f9f8aac9b1825d93fb7bede7d0a3a0c9dc682bc52e28bed8a6d611fc328"
+    },
+    {
+      "path": "conformance/v1/invalid/5.6.3-undeclared-step-output.yaml",
+      "sha256": "9afc533936152d50b9546244f77b291d684c561fb28f36e0602c1f815e39ad0f"
+    },
+    {
+      "path": "conformance/v1/invalid/5.6.3-unknown-agent.yaml",
+      "sha256": "95b1afa13dc8c6f515886e00cc6b97c14c786f28960e3bf8575dcb072c06bdb0"
+    },
+    {
+      "path": "conformance/v1/invalid/5.6.4-reserved-env.yaml",
+      "sha256": "b05896f9173d6cd4bf956daddf8627ade0d5d6b80a96c70065413bd41d4bc9e5"
+    },
+    {
+      "path": "conformance/v1/invalid/5.6.5-for-each-concurrency-exceeds-budget.yaml",
+      "sha256": "36fcb29dee2492368b0906b1816c306e9105dc3ef80468d51c783f9897ccf31f"
+    },
+    {
+      "path": "conformance/v1/invalid/5.6.5-for-each-input-not-array.yaml",
+      "sha256": "34a46b78be1fd839e08954269dbd9a8b36df77a1736e7b8006c0c17c1aeb1627"
+    },
+    {
+      "path": "conformance/v1/invalid/5.6.5-for-each-items-not-a-dependency.yaml",
+      "sha256": "42a8b20ac232eb86847decc68f165e33d14577130f3a9a26fda5ea19718ee74a"
+    },
+    {
+      "path": "conformance/v1/invalid/5.6.5-for-each-items-not-a-reference.yaml",
+      "sha256": "8dea54609be6020d583c0c7c6b0b2a1bc5602e61e57f809da54a2a26655f4521"
+    },
+    {
+      "path": "conformance/v1/invalid/5.6.5-for-each-missing-max-items.yaml",
+      "sha256": "5b0200099cfea77e62dc608f7ba0574f45712484477f85083b18666d76d7ea4c"
+    },
+    {
+      "path": "conformance/v1/invalid/5.6.5-for-each-on-approval-step.yaml",
+      "sha256": "529a9bcc5b1ff5d2e10c296fcfbeaf62b44e5f81bd63b650b2ce9f680d4d8357"
+    },
+    {
+      "path": "conformance/v1/invalid/5.6.6-security-workflow-range-only.yaml",
+      "sha256": "4b7e80fbfdd3a499f7c8585f76b63fe058cc4dcd063ecde142032eb0da854405"
+    },
+    {
+      "path": "conformance/v1/invalid/5.6.6-workflow-inputs-expression.yaml",
+      "sha256": "03dd5e6c488758ac535dec3f39693873b62164d3b11e5904809efd0ec17eb89f"
+    },
+    {
+      "path": "conformance/v1/invalid/5.6.6-workflow-ref-not-dns-label.yaml",
+      "sha256": "94708aae95d68e36ad30688d5bd7b2c1bb8b76532fee41d3c6f5945ff4b12a92"
+    },
+    {
+      "path": "conformance/v1/invalid/5.6.6-workflow-step-agent.yaml",
+      "sha256": "8ad4e62e6535c9c210aa18122773a3c7246a26e3992422e28b881b596a64ce75"
+    },
+    {
+      "path": "conformance/v1/invalid/5.6.6-workflow-step-for-each.yaml",
+      "sha256": "7b88b4e56c9c5fb9fdeed93ff6bfe9b6bb5cae49f560674a3d1dff12001e86ae"
+    },
+    {
+      "path": "conformance/v1/invalid/5.6.6-workflow-step-output.yaml",
+      "sha256": "24ea4b85c3d1e242b946334d496c12dd7997b44f1f0cf0021f2ebc326fc7b951"
+    },
+    {
+      "path": "conformance/v1/invalid/5.6.6-workflow-step-without-ref.yaml",
+      "sha256": "964836485f8d6085f77ea1f9deb202804f39d0d2a97c2aa1d08c23f50126534b"
+    },
+    {
+      "path": "conformance/v1/invalid/5.6.7-args-expression-not-dependency.yaml",
+      "sha256": "42fad7be9d381703a2169f15722b8bc07b69b8b4bf46269290568ecc44845acd"
+    },
+    {
+      "path": "conformance/v1/invalid/5.6.7-args-expression-undeclared-output.yaml",
+      "sha256": "f05fff1e800d91eeaaf6f420eeb7fb4d4a1d14d7971960b00bd9986b0a533822"
+    },
+    {
+      "path": "conformance/v1/invalid/5.6.7-args-on-agent-step.yaml",
+      "sha256": "4ca4a18d6dfd878cd328a1f92e7e9c96138bf92d770e9207879111178d113873"
+    },
+    {
+      "path": "conformance/v1/invalid/5.6.7-tool-step-for-each.yaml",
+      "sha256": "4682b07860f5c8db22c84e18c0113b43aef4133fd2e3da5d66968c528a31a273"
+    },
+    {
+      "path": "conformance/v1/invalid/5.6.7-tool-step-with-agent.yaml",
+      "sha256": "a208b911b6a324436dc2cce83f369b2f2d2c90ab49c01963e283c0d73070906c"
+    },
+    {
+      "path": "conformance/v1/invalid/5.6.7-tool-step-with-task.yaml",
+      "sha256": "900825d499b185010b2ad56631add8363b85fa1d9a84845e4f4df9b9051d6491"
+    },
+    {
+      "path": "conformance/v1/invalid/5.6.7-tool-step-without-tool.yaml",
+      "sha256": "2705a02d42628b5ea130eec1390b27d53ef9eff6c8c99dc1e12d44cae45bbe8e"
+    },
+    {
+      "path": "conformance/v1/invalid/5.6.7-tool-without-name.yaml",
+      "sha256": "d4eb814a80ea2cc7623b04ed5123b8e288a721bc26c508b842be384ec87fe084"
+    },
+    {
+      "path": "conformance/v1/invalid/5.7-negative-cost.yaml",
+      "sha256": "082973398cd7985c6bc840ade6b5db4765eda6998707c57e7274c3357040733a"
+    },
+    {
+      "path": "conformance/v1/invalid/5.7-unknown-budget-field.yaml",
+      "sha256": "571c3991b8a1460511abe66b17ad042a23df41e3a5ea343787213ced966918b2"
+    },
+    {
+      "path": "conformance/v1/invalid/5.7-zero-concurrency.yaml",
+      "sha256": "19c038a1cc31dfbabc8deb5c723fe4a983ebe203437fc24b33555befbfa96c69"
+    },
+    {
+      "path": "conformance/v1/invalid/5.7-zero-max-steps.yaml",
+      "sha256": "827d5fa9c9937d1869cc016e0c6ee46b6cf2f11013d71a01d4e2255c6dea21c6"
+    },
+    {
+      "path": "conformance/v1/invalid/5.8-agent-invalid-on-timeout.yaml",
+      "sha256": "45531e16fad14c824b71dbd41c86c4031414b42d575af652ed03bacdc08c1a2b"
+    },
+    {
+      "path": "conformance/v1/invalid/5.8-answer-field-nested-object.yaml",
+      "sha256": "c4c98a83230d8a3f9b6b41cce15502eff0207d383fc8b7c679247e22d85d4d27"
+    },
+    {
+      "path": "conformance/v1/invalid/5.8-default-mismatch.yaml",
+      "sha256": "0fd1ead42499b18b7c3f555ad937b8a2e09571adf3ff5501b48c4dc2383d595f"
+    },
+    {
+      "path": "conformance/v1/invalid/5.8-input-step-with-agent.yaml",
+      "sha256": "059ca2b5b40c934038475bca69b3299ee6c01fd50984d65fb03834ce1cbb36a9"
+    },
+    {
+      "path": "conformance/v1/invalid/5.8-input-step-without-input.yaml",
+      "sha256": "8560305a5da580f4cf0036049916f423c14535b4316ab55637593651cdddaa81"
+    },
+    {
+      "path": "conformance/v1/invalid/5.8-input-without-answerers.yaml",
+      "sha256": "7f95afe810fa1d39b926b3529a1c6444a2cf96c202a001d1552ad225df0dce3e"
+    },
+    {
+      "path": "conformance/v1/invalid/5.8-required-unknown-field.yaml",
+      "sha256": "a94188f3909611525df2ae704f71496b8ac2c9d8c694c2582b9e33b360da4b32"
+    },
+    {
+      "path": "conformance/v1/invalid/5.8-use-default-without-default.yaml",
+      "sha256": "da90bc4be3283a2e22872de95988c9a2b500a9e82e5dea35531fd04d03b890c5"
+    },
+    {
+      "path": "conformance/v1/invalid/5.9-anyof-not-a-list-of-schemas.yaml",
+      "sha256": "4dd60b910c1c5090184d6bade64e73a16833463076deb2250dd75be81b757945"
+    },
+    {
+      "path": "conformance/v1/invalid/5.9-invalid-on-invalid.yaml",
+      "sha256": "805f37db1f177cb859f9c13c16f8f2797929ae28f849645a76ee1746a684406d"
+    },
+    {
+      "path": "conformance/v1/invalid/5.9-keyword-value-invalid.yaml",
+      "sha256": "96cad09ef531ff1da8530aedf31ae25266544aa7c86d459e04eead8d97513a51"
+    },
+    {
+      "path": "conformance/v1/invalid/5.9-pattern-backreference.yaml",
+      "sha256": "209597bcfaf6e44215bad5191e3dae1656dbbbc078108ea8f46bcd43ebdb4e75"
+    },
+    {
+      "path": "conformance/v1/invalid/5.9-pattern-nested-quantifier.yaml",
+      "sha256": "330bcb986962983d69548c0afea398702f71bcd3a165b0a861d6caad32528907"
+    },
+    {
+      "path": "conformance/v1/invalid/5.9-pattern-optional-in-repeated-group.yaml",
+      "sha256": "6e07b6e81da10e47a2de92b9708b0643640dbe62cd537e195a7b01cbb245f639"
+    },
+    {
+      "path": "conformance/v1/invalid/5.9-pattern-with-lookahead.yaml",
+      "sha256": "cba8b7dc088a9580cd8feed3355635bfb171646e3361192cd9967f6294bfcc86"
+    },
+    {
+      "path": "conformance/v1/invalid/5.9-pattern-without-maxlength.yaml",
+      "sha256": "559568f81eb25fa01960846018b54b57726712a098b2d432fb96aabe23c7d2bd"
+    },
+    {
+      "path": "conformance/v1/invalid/5.9-recursive-ref.yaml",
+      "sha256": "8de890b586ff8041b6a3c582234a241dcd6190b3b84351204108bbecfe1a5ac6"
+    },
+    {
+      "path": "conformance/v1/invalid/5.9-remote-ref.yaml",
+      "sha256": "01723384983f48712aac8a828cac5ce72f6f94fa04016ec1c946d48361212842"
+    },
+    {
+      "path": "conformance/v1/invalid/5.9-schema-not-an-object.yaml",
+      "sha256": "e7a9511e40f8f8d1a5c00145e7b6700e495c2b3c644d0837c91d584b75e05b29"
+    },
+    {
+      "path": "conformance/v1/invalid/5.9-subschema-not-an-object.yaml",
+      "sha256": "71e0b3c62dd109e938658098bf6661c9f9ec8deb47f28bfb09e571e3f56f4fc9"
+    },
+    {
+      "path": "conformance/v1/invalid/5.9-too-many-enum-values.yaml",
+      "sha256": "59bb179c447006c1fea398e9fb09c91a9f1308e6ef06e28757a0855a6b25b705"
+    },
+    {
+      "path": "conformance/v1/invalid/5.9-unknown-ref.yaml",
+      "sha256": "79f7278e7b768636e4329b8f5e4c49bc10014bd79c3fd33af381f559514c3952"
+    },
+    {
+      "path": "conformance/v1/invalid/5.9-unknown-type.yaml",
+      "sha256": "146003ac482a7552279211323be2535cc69d968c33482d8c1cdbea70279455fb"
+    },
+    {
+      "path": "conformance/v1/invalid/5.9-unsupported-keyword.yaml",
+      "sha256": "426b5f4ff725dc9c980c77a6ebd4ad6e8d43d27bd15c6a2c72a849c8de717bc6"
+    },
+    {
+      "path": "conformance/v1/invalid/6-agent-instructions-and-prompt-ref.yaml",
+      "sha256": "2a45412fce29e6c4904d072df1bae7106a7f36cf86779a56d215749e5b641a19"
+    },
+    {
+      "path": "conformance/v1/invalid/6-agent-kind-with-workflow-spec.yaml",
+      "sha256": "3e79e58327a84f19ee91bd9ebde6b6bdb89a65f293748bd7949fd56800d5397b"
+    },
+    {
+      "path": "conformance/v1/invalid/6-agent-with-workflow-field.yaml",
+      "sha256": "d2624ec8273d1433885ebad07737b674bfb52c24b0ff3acf5fc0c510eb6902be"
+    },
+    {
+      "path": "conformance/v1/invalid/6-agent-without-model.yaml",
+      "sha256": "cb812298932a28a4c21d0c0eb20c350d60739ac650b4abea85b852742309d0a8"
+    },
+    {
+      "path": "conformance/v1/invalid/6.1-model-defaults-above-limit.yaml",
+      "sha256": "a9a84369059e713548777d9d2816e500f55a72c17bdf5fa72992f5894c01209f"
+    },
+    {
+      "path": "conformance/v1/invalid/6.1-model-invalid-expiry.yaml",
+      "sha256": "3322779f68a3d536e6fb35af2f3e6c460f9eaae6cd5a76bfdec1775d6f9dd66d"
+    },
+    {
+      "path": "conformance/v1/invalid/6.1-model-negative-price.yaml",
+      "sha256": "d3dbc71a93e1d41d68f26a3823e9ec2dde7375827b75952ba2c621cfbc503c1d"
+    },
+    {
+      "path": "conformance/v1/invalid/6.1-model-profile-above-limit.yaml",
+      "sha256": "25e899328fe904d8a8e7b5ee88151a4b13fea0df31e8c8472150d03cec610dd0"
+    },
+    {
+      "path": "conformance/v1/invalid/6.1-model-with-url.yaml",
+      "sha256": "7d58525a90cc8f091fe53ecdec3e5e6f3679016ef9eed50217255c1efd1cbafe"
+    },
+    {
+      "path": "conformance/v1/invalid/6.1-model-without-provider.yaml",
+      "sha256": "a97c7a889fc0a899fecba57d922d165fc5c607119a9670f944f3b20ebcd75365"
+    },
+    {
+      "path": "conformance/v1/invalid/7.1-governance-requires-classification.yaml",
+      "sha256": "9c35b486ee3c1b541f846d824abc91a65ec40a2563d716f5df26d9e20cfc9b77"
+    },
+    {
+      "path": "conformance/v1/invalid/7.10-environment-without-autonomy.yaml",
+      "sha256": "80a1b87ffbbcc32428649e8278e48e4a9439598d95a08c5c7e27bd74615a7d2e"
+    },
+    {
+      "path": "conformance/v1/invalid/7.10-invalid-autonomy.yaml",
+      "sha256": "8ee54cc4bd1ec704bacdc80879f2b4ce0a97bcb5118e9665d2a40ba0ccd2bd12"
+    },
+    {
+      "path": "conformance/v1/invalid/7.2-invalid-classification.yaml",
+      "sha256": "725368278be0b2bb4098a100276076a0a25d37eb7726a548aa15d1dfe0ce64f8"
+    },
+    {
+      "path": "conformance/v1/invalid/7.2-invalid-external-transfer.yaml",
+      "sha256": "1279e528d9cdf73526a3e8b58c1e08e5c5613a36ea80dbc7df52b00c1619d4a7"
+    },
+    {
+      "path": "conformance/v1/invalid/7.4-invalid-model-policy-status.yaml",
+      "sha256": "6ff83030a9147c839485e69a34c128a857e8b5785bd9554cb9c0f9498497da8e"
+    },
+    {
+      "path": "conformance/v1/invalid/7.4-model-ref-required-inline.yaml",
+      "sha256": "16bd6a79c9c4ead109076c16c975976a02c25493b8581fd5a46ee160968a8ade"
+    },
+    {
+      "path": "conformance/v1/invalid/7.5-allow-not-boolean.yaml",
+      "sha256": "22c9d1a3f5acd174d497e37d3ed7f392016d0e224f5496ca9b81657507095600"
+    },
+    {
+      "path": "conformance/v1/invalid/7.5-invalid-default.yaml",
+      "sha256": "a0c10bb1e0113700045eb82cfbc0de282f2d6370e27ace586b0127882ae81e0a"
+    },
+    {
+      "path": "conformance/v1/invalid/7.5-invalid-egress.yaml",
+      "sha256": "19f4a78c224465078a07064b943e322223134b248d0c3d11a29bed9dc4a975a0"
+    },
+    {
+      "path": "conformance/v1/invalid/7.5-tool-without-allow.yaml",
+      "sha256": "67571b7530d6769665b4f09b3b67cd6023f93843361222f9e70149dbdf876e96"
+    },
+    {
+      "path": "conformance/v1/invalid/7.6-approver-empty.yaml",
+      "sha256": "dfb0c77ef5514933984aed5ce1dd971c4710ee03d649743a12ace3e94a61039d"
+    },
+    {
+      "path": "conformance/v1/invalid/7.6-approver-role-and-user.yaml",
+      "sha256": "da8a5b074a055e7f1b250d499c04d93bc48b8ea5b0519eba2f9b2ba0a43a38ce"
+    },
+    {
+      "path": "conformance/v1/invalid/7.6-invalid-on-timeout.yaml",
+      "sha256": "2793efd3450bc32d8c6ca03304bf06ebb55b17d54ed3b856a28a228f6ba85dc0"
+    },
+    {
+      "path": "conformance/v1/invalid/7.6-min-approvals-zero.yaml",
+      "sha256": "157d460850988a8bcabf99ab61dc9e7d4332215db0f72aa33ad9a141738e94e2"
+    },
+    {
+      "path": "conformance/v1/invalid/7.6-required-for-invalid-key.yaml",
+      "sha256": "65faa93d538a0bcf9be487df56c3f9e7b6f99b5edad6794bb5b2999cc98b4aa6"
+    },
+    {
+      "path": "conformance/v1/invalid/7.8-unknown-separation-rule.yaml",
+      "sha256": "742b02d043b02afd23654c7bb2becc74ab397dcc6ad816cb351397256ba625a2"
+    },
+    {
+      "path": "conformance/v1/invalid/7.9-literal-password-in-free-form-value.yaml",
+      "sha256": "c1efd04ffb945c11eeb368cb7bc590f5e4667f7025555d9c15fb164d0335216d"
+    },
+    {
+      "path": "conformance/v1/invalid/7.9-literal-token-field.yaml",
+      "sha256": "2fe8ae3c39d1e13d45be2628e5d5a76b4cd1545056106a3d47f8f499fb2c750c"
+    },
+    {
+      "path": "conformance/v1/invalid/7.9-remote-agent-secret-ref-out-of-scope.yaml",
+      "sha256": "0cee919341293079a52de3cd7d32ae148716b383a7bc71a3a4422a62014e7bc4"
+    },
+    {
+      "path": "conformance/v1/invalid/7.9-secret-ref-empty-scope.yaml",
+      "sha256": "d3cc4506d7e4a5251804e0ca14f88305f26479943a5e999c8e5e778e894ea84b"
+    },
+    {
+      "path": "conformance/v1/invalid/7.9-secret-ref-out-of-scope.yaml",
+      "sha256": "c1cef93c7bbb3add4f1334dbfe20595d4b84756471a6d1b591eac7827e51dff0"
+    },
+    {
+      "path": "conformance/v1/invalid/7.9-secret-ref-undeclared.yaml",
+      "sha256": "2b016e38c438aa459c5bee3b5b0bae4f916076034681913a76801c0b65640146"
+    },
+    {
+      "path": "conformance/v1/invalid/7.9-secret-without-source.yaml",
+      "sha256": "cc67900eb1546fef4f7fedd8c34a2f57c2e1432a4cf2f47cae53bc0f9dfd150c"
+    },
+    {
+      "path": "conformance/v1/invalid/8.1-merge-shorthand-moved.yaml",
+      "sha256": "3e8f70d6c956b82de44f9b5db11e2fcec078c4b1f97ccf4a38c1b457b838fd8b"
+    },
+    {
+      "path": "conformance/v1/invalid/8.1-require-approval-without-approvers.yaml",
+      "sha256": "de9f3dc90b0107592330e1767c9496e78fe22659269d3df43d063e3ea3ce94d8"
+    },
+    {
+      "path": "conformance/v1/invalid/8.1-shorthand-allow-value.yaml",
+      "sha256": "9026044da83f17deec6d9e3c811823b91c53e5355d6011391e966d1aa41b14dc"
+    },
+    {
+      "path": "conformance/v1/invalid/8.1-shorthand-boolean.yaml",
+      "sha256": "63d874ec7977c418a5e3d2e0d5d3e848170df0cbe4fa016f28aebad502eac819"
+    },
+    {
+      "path": "conformance/v1/invalid/8.1-unknown-shorthand.yaml",
+      "sha256": "afbebb79cc01579fc03b5c646a901cc59a0986acf88b1383b2da59ed0fbb887c"
+    },
+    {
+      "path": "conformance/v1/invalid/8.2-no-allow-effect.yaml",
+      "sha256": "8379a362223e3724fa1fb8b30e40b6ff1f622282e9d33b83e62733807d649a5e"
+    },
+    {
+      "path": "conformance/v1/invalid/8.2-policy-without-rules.yaml",
+      "sha256": "018832ea8bbc4086bbe143b9eef3e1ba56560e31519bd9fd442b0409888b14c4"
+    },
+    {
+      "path": "conformance/v1/invalid/8.2-require-approval-without-approval.yaml",
+      "sha256": "9f0d922d23c44125621020b0927f53776455210b5fe8ba9931b9a0b7a1f1975c"
+    },
+    {
+      "path": "conformance/v1/invalid/8.2-rule-without-when.yaml",
+      "sha256": "f248a2a060aad6ba8d5142c7100539d38c6783ffe747c1118b3075b341781e6d"
+    },
+    {
+      "path": "conformance/v1/invalid/8.3-condition-map.yaml",
+      "sha256": "e3f4735e741d3cb7fea4f3760ea5b82198c6f08a0e742672a7b2bbf16cbf5c03"
+    },
+    {
+      "path": "conformance/v1/invalid/8.3-empty-when.yaml",
+      "sha256": "87cd853b48b8795aaacbe535ac6c9f21b155ee20179be524702ca6d1a9d8a1b7"
+    },
+    {
+      "path": "conformance/v1/invalid/8.3-expression-without-values.yaml",
+      "sha256": "24ebfa5980f675e864434232ba7a0348e6760c0df785fd007d865d999e5cb682"
+    },
+    {
+      "path": "conformance/v1/invalid/8.3-extension-key-ordering-values.yaml",
+      "sha256": "c4f12f8fe0af046ee333ef6add0e0bf2247f80d984db3130f7fda7779fb133eb"
+    },
+    {
+      "path": "conformance/v1/invalid/8.3-invalid-actor-type.yaml",
+      "sha256": "c0eddf9299f2014ae34712c5336d88b2c8b25c448f2a2b8afa87b60994bf6a56"
+    },
+    {
+      "path": "conformance/v1/invalid/8.3-invalid-classification-value.yaml",
+      "sha256": "1bb46a2b6cd25e4c83db95c6721e77a7e1947c2a6018bdd252819da165228dec"
+    },
+    {
+      "path": "conformance/v1/invalid/8.3-ordering-on-unordered.yaml",
+      "sha256": "3ca6abab6da0e932c0f62e5eca017e5947d51aeb2f6974f9d8f5252a3aa4fe8d"
+    },
+    {
+      "path": "conformance/v1/invalid/8.3-ordering-several-values.yaml",
+      "sha256": "1cda40c7352c85d3ffa35480deb0d9609c18ac0f54b8059f45c1a13c8e71d9b2"
+    },
+    {
+      "path": "conformance/v1/invalid/8.3-unknown-key.yaml",
+      "sha256": "27d95f1007ef8d862731fe7e1ac8281775bcaadf3bd529f262f9acc497269776"
+    },
+    {
+      "path": "conformance/v1/invalid/8.3-unknown-operator.yaml",
+      "sha256": "189023d97ea71d7c36e938d187bd72abbc49952dfc3e70f68b32b0b52a590dea"
+    },
+    {
+      "path": "conformance/v1/invalid/8.3-values-empty.yaml",
+      "sha256": "43889ee91c15c848f4fd21b26c822453eb4cb9e7752ba6c766913d1d98b79667"
+    },
+    {
+      "path": "conformance/v1/invalid/8.3-values-not-a-list.yaml",
+      "sha256": "5069f09d08228134616fcb20ac49c0f7d8ce3755edec023efc2d91b3dd73e9fc"
+    },
+    {
+      "path": "conformance/v1/invalid/9.1-digest-mismatch.yaml",
+      "sha256": "34b59e65d7b7c42fbf1c73bd8daebc2df6dbf697f8539353b8de59887cb18881"
+    },
+    {
+      "path": "conformance/v1/invalid/9.4-unpinned-command-image-security-profile.yaml",
+      "sha256": "b25f3224905b35e233a27633afd277dfaf9024dabf27e5d785fc5f2d2f9d9f7d"
+    },
+    {
+      "path": "conformance/v1/invalid/9.4-unpinned-mcp-image-security-profile.yaml",
+      "sha256": "a82c7747caec4e8a75baf71c4df8d6ac069b74dec429b325202c8a7ab4008fa2"
+    },
+    {
+      "path": "conformance/v1/valid/10.2-audit-configuration.yaml",
+      "sha256": "191be0ba84a903c0bc1748bf996e68416e7ce7356683164500fc5308ea70bc3f"
+    },
+    {
+      "path": "conformance/v1/valid/10.8-workflow-run-with-status.yaml",
+      "sha256": "aaff9dd61e006b0e3a74a5f9e616bbf24034ddcb25a73c685d11d03957eda26e"
+    },
+    {
+      "path": "conformance/v1/valid/10.8-workflow-run.yaml",
+      "sha256": "9cc67fa5d5e92b082a0869f6ffa6cdc5a8191d55ae9f37e33bf20580db21f4ee"
+    },
+    {
+      "path": "conformance/v1/valid/3.1-json-serialization.json",
+      "sha256": "68a73a1a715ebe5b60e90aa7429838410741b87aebef6ef6149da4bcfc4825c2"
+    },
+    {
+      "path": "conformance/v1/valid/3.1-multi-document.yaml",
+      "sha256": "57a23215bdc79d10842da91a58d706478ea9c31cdc9ce80e49cde8a04430786d"
+    },
+    {
+      "path": "conformance/v1/valid/3.13-agent-ref-by-name.yaml",
+      "sha256": "3c0676dd86eada0ae6c668be9701f43d59628c932f408553ab611a22ce6331f5"
+    },
+    {
+      "path": "conformance/v1/valid/3.13-agent-ref-digest-only.yaml",
+      "sha256": "fde2c23c0192b1ea6f422305805ae769da746b96e3e2f95a897ea8da184719b3"
+    },
+    {
+      "path": "conformance/v1/valid/3.13-prompt-ref-digest-only.yaml",
+      "sha256": "0e8597fec15120eb1b96ec2a480cfc95fe188beedfa31247eb7c0a59b466698e"
+    },
+    {
+      "path": "conformance/v1/valid/3.2-minimal-workflow.yaml",
+      "sha256": "7aa40698daa8d7bc2e767813088c7747f69e5e904dcda726e38aa8f5edd71ce8"
+    },
+    {
+      "path": "conformance/v1/valid/3.2-status-and-store-metadata.yaml",
+      "sha256": "7577a1105693828d47e54d75c2aca5629f53227037bf5a8325da6afe3455fdaa"
+    },
+    {
+      "path": "conformance/v1/valid/3.3-core-profile-only.yaml",
+      "sha256": "8db4fb372f7dc218c0965e05d0544359c93870bb9ca2ad430d834a7beb4b858e"
+    },
+    {
+      "path": "conformance/v1/valid/3.3-extension-fields.yaml",
+      "sha256": "c3eba3589dbad6fbd5b9725650e3588d1f303b17a0a9964bc98593f5942c5be6"
+    },
+    {
+      "path": "conformance/v1/valid/3.6-durations.yaml",
+      "sha256": "02a1bdc0192de6b1d8eb2722d48644667599e4c625fb003910a43104f9e86e68"
+    },
+    {
+      "path": "conformance/v1/valid/3.9-expression-references.yaml",
+      "sha256": "feff498e7b312ad7171f1a9cb58464672c09aa39f9205306f4e7d39d4d8d8a6b"
+    },
+    {
+      "path": "conformance/v1/valid/3.9-field-access-in-env.yaml",
+      "sha256": "8b33f149a5505cfb689f9b697856b4fb5156748cec747984b424bd6b01425141"
+    },
+    {
+      "path": "conformance/v1/valid/3.9-field-access-in-task.yaml",
+      "sha256": "889674c03626a2696a391262fd9cb7ac4ae8186853ffe0413f0b469ab9519686"
+    },
+    {
+      "path": "conformance/v1/valid/4-labels-and-annotations.yaml",
+      "sha256": "7820d4d77cf9bfe1c45c8f711e5ea1dcbe45ace0e776e03319f4c1d0d22cc0e2"
+    },
+    {
+      "path": "conformance/v1/valid/5.2-schedule-concurrency-and-deadline.yaml",
+      "sha256": "f4449f640095350a8d4479c5e07c247ce8aef8df32dd73e7226f8d9b1e21d4f3"
+    },
+    {
+      "path": "conformance/v1/valid/5.2-triggers.yaml",
+      "sha256": "72bdfa0fc8bbf9d1369914d78ca6bfeed26b664f780a9e1ae94ae7d18c7fd523"
+    },
+    {
+      "path": "conformance/v1/valid/5.3-inputs.yaml",
+      "sha256": "fc121686de17e07cbe0b7df0454bb089a379c1d7d3927d2323db84e054388b82"
+    },
+    {
+      "path": "conformance/v1/valid/5.4.2-agent-reference.yaml",
+      "sha256": "28a9d4be4dd0f8d9693ec36e3032defe398447cbeb9c41bb71888663b0850cad"
+    },
+    {
+      "path": "conformance/v1/valid/5.4.3-model-parameters-inline.yaml",
+      "sha256": "a0f5222e5a691bc9e1a1f074caf9c7e1cea44b582f3597f86ce119e9184262ed"
+    },
+    {
+      "path": "conformance/v1/valid/5.4.3-model-ref-profile.yaml",
+      "sha256": "0060b87bd2b60cb0372267d26a2fcd9f4afb015e59a6b6aea71eae0e5114e801"
+    },
+    {
+      "path": "conformance/v1/valid/5.4.4-remote-agent.yaml",
+      "sha256": "1776c398a21b1d61cd012f1a8732138d95b0c6266edaf2d12f1623aa98577c04"
+    },
+    {
+      "path": "conformance/v1/valid/5.5.4-action-groups.yaml",
+      "sha256": "93a99245b905f47b100df8f66233eaecc827dfaa441e59e59d23424ede4e5a50"
+    },
+    {
+      "path": "conformance/v1/valid/5.6.1-when-exists-and-in.yaml",
+      "sha256": "c296e60b64d034d98cfe2ff42428d3173dcae24569b2e41a024fbb530bccf87b"
+    },
+    {
+      "path": "conformance/v1/valid/5.6.1-when-json-path-into-output.yaml",
+      "sha256": "58ee2d68b8b954f68909c5e75f12c8f592921d783c71fd4c2de3d352cb333830"
+    },
+    {
+      "path": "conformance/v1/valid/5.6.1-when-on-every-step-type.yaml",
+      "sha256": "9eeaded1142f53d2f42a89699ba3bd1fcad1897f3b55fa37db0a2840b894ec65"
+    },
+    {
+      "path": "conformance/v1/valid/5.6.2-command-step-env.yaml",
+      "sha256": "ed810141fc15e6fefb951356173d1985402341adb6f1968629bcf3cc3062b0ab"
+    },
+    {
+      "path": "conformance/v1/valid/5.6.3-transitive-step-reference.yaml",
+      "sha256": "35d93a88dc6f033d45f3d85452ae25adedc689a3c7e6ebd80d2ffd825c40a14c"
+    },
+    {
+      "path": "conformance/v1/valid/5.6.4-command-step-outputs.yaml",
+      "sha256": "25400dfa1ccb9f98ab42b2d97077a2cc6b9bedb196b002a4620d2bfe5f6f254e"
+    },
+    {
+      "path": "conformance/v1/valid/5.6.5-for-each.yaml",
+      "sha256": "9412dda78cf5897f01eba7d7f80be1f9323a886a5bd694d4e5a930d486379b6e"
+    },
+    {
+      "path": "conformance/v1/valid/5.6.6-workflow-step-digest.yaml",
+      "sha256": "b1c4d06248b39ee15de1b00cf5985827fc6724da91d56a0ddb08535f919ac39b"
+    },
+    {
+      "path": "conformance/v1/valid/5.6.6-workflow-step-no-wait.yaml",
+      "sha256": "74c92ba87066fa3fcd2aa4479fc5023dfcc8689eaebeac9d40e11a0aa325e4a5"
+    },
+    {
+      "path": "conformance/v1/valid/5.6.6-workflow-step-unpinned.yaml",
+      "sha256": "74e4956e42b999948a39e7032ee669c08c02620cc8301992514b656deef2d012"
+    },
+    {
+      "path": "conformance/v1/valid/5.6.6-workflow-step-wait.yaml",
+      "sha256": "1f64ab56f18128370e11e8834c7e93271540cba52456cc8fbcc0eeb11de67251"
+    },
+    {
+      "path": "conformance/v1/valid/5.6.7-tool-step-builtin.yaml",
+      "sha256": "c1f588e87f584c63c4999f396312c887b9ababa8ec450bad251621be65f8b292"
+    },
+    {
+      "path": "conformance/v1/valid/5.6.7-tool-step-when-and-nested-args.yaml",
+      "sha256": "2937fcd7c68c9c77eee75135caba49ce853abee513d22d0b292aaaa193c6d0bc"
+    },
+    {
+      "path": "conformance/v1/valid/5.6.7-tool-steps-around-a-model.yaml",
+      "sha256": "919c225d17659b239c68b867091ece63ca3b3207f6a4520231428c8302d567ac"
+    },
+    {
+      "path": "conformance/v1/valid/5.7-nested-budgets.yaml",
+      "sha256": "6b0ca28e16a389be04c1b958bd67721d011921cd9ad6ca18aa0f5dc354bc552c"
+    },
+    {
+      "path": "conformance/v1/valid/5.8-agent-human-input.yaml",
+      "sha256": "5b409c982070084d6dbe53a416367f7bf977603c018f14e6dde43edf903bee2f"
+    },
+    {
+      "path": "conformance/v1/valid/5.8-agent-manifest-human-input.yaml",
+      "sha256": "ba1b9183d84dddbc8bbee045e3698dc54bc9757c39effb8aaebd9288d5e2fac0"
+    },
+    {
+      "path": "conformance/v1/valid/5.8-input-step-free-text.yaml",
+      "sha256": "3968b250a0a4f5704ecfb032a0022366ab0da58d8057f3742ac089671520b8e6"
+    },
+    {
+      "path": "conformance/v1/valid/5.8-input-step.yaml",
+      "sha256": "9760552de6ea2e74c5146112faa4adb229db9cfdb3e76eb49cddc7b76394d396"
+    },
+    {
+      "path": "conformance/v1/valid/5.9-inline-schema-and-anyof.yaml",
+      "sha256": "b6e40f5641470355c46d6506c0d108f8e26009b2468cb1809dba5b34d667137c"
+    },
+    {
+      "path": "conformance/v1/valid/5.9-pattern-escapes-and-classes.yaml",
+      "sha256": "e0503fde9e6500c0c775d03b2f0e0afbc26b71c7abff8ece4a66d673a7f10fc8"
+    },
+    {
+      "path": "conformance/v1/valid/6-agent-manifest.yaml",
+      "sha256": "382a97d84b0ffa3b6e9d4ce1fcf0e2c9dc15ba8b0fc4eb9a000f25c42b04fb0f"
+    },
+    {
+      "path": "conformance/v1/valid/6-agent-prompt-ref.yaml",
+      "sha256": "6b0da464ce61b6ddee5b162df6fbaa7dab91ed9f789f3414aa668370488b2603"
+    },
+    {
+      "path": "conformance/v1/valid/6.1-model.yaml",
+      "sha256": "97b618d4401602bebcbffc78f9f93fc818cb3e2f680872055bb94a7a3c1db2e8"
+    },
+    {
+      "path": "conformance/v1/valid/7.10-environments.yaml",
+      "sha256": "a8d745c221a1b6943ec3e7ad25ef6b68b190c84085b18160a09816546dcd1e65"
+    },
+    {
+      "path": "conformance/v1/valid/7.2-data-and-model-policy.yaml",
+      "sha256": "1cc6f7c6dfab73f44e8b93f7163d932d11d0b20c59bbcc5b4c2fd8f119fa6af2"
+    },
+    {
+      "path": "conformance/v1/valid/7.4-model-ref-required.yaml",
+      "sha256": "0125359129a27ba876cab2f6ccad1b384d4ad5b3d16d928f1949d9d4c9c91a43"
+    },
+    {
+      "path": "conformance/v1/valid/7.5-permissions.yaml",
+      "sha256": "6be0f362957eaed1a23d60ad83a641917077ebeab8f581a618b69a5d01443884"
+    },
+    {
+      "path": "conformance/v1/valid/7.6-approval-and-separation-of-duties.yaml",
+      "sha256": "ffe8d9e661a5ff86e51d8aca6b00a3fe011199162cfabb734276bb2b7dee251c"
+    },
+    {
+      "path": "conformance/v1/valid/8.1-include-by-name.yaml",
+      "sha256": "b87390716dd95c8883c1eecc3fb1e04ff602100439d10e4fa49e381302ebc5f1"
+    },
+    {
+      "path": "conformance/v1/valid/8.1-policy-shorthands.yaml",
+      "sha256": "5ae26f522e43e22d9e101255cef1b01e913f954f8004a53c12b7c2f2dde1162e"
+    },
+    {
+      "path": "conformance/v1/valid/8.1-shorthand-require-approval.yaml",
+      "sha256": "c458979c7a11221c0243b2ff5702659d269f1510b58213b54f3a848205d02718"
+    },
+    {
+      "path": "conformance/v1/valid/8.2-policy-manifest.yaml",
+      "sha256": "5149ba7d7ca0d683f7f2702de972c725f0f06b3ffa42449201216218c00aa472"
+    },
+    {
+      "path": "conformance/v1/valid/8.3-conditions.yaml",
+      "sha256": "1858cbc89f6404078da41d518c5a38b65e0814412b66b401b3e16e9f600fb727"
+    },
+    {
+      "path": "conformance/v1/valid/8.3-extension-key.yaml",
+      "sha256": "6fdce9099a85856eff18fad29cc97d29f9b34fdb35c9487e4fa9a044af6b357a"
+    },
+    {
+      "path": "conformance/v1/valid/8.3-key-in-several-expressions.yaml",
+      "sha256": "a58b9cb857d80dc500bf316e38ccb8af0c1966a5da643909bbc8a64505f88dfa"
+    },
+    {
+      "path": "conformance/v1/valid/9.1-digest-ignores-deployment-fields.yaml",
+      "sha256": "720a7a34317fb0b35f4de66a2acc31de8bd879c213f2a2b9642efec7a6416b2b"
+    },
+    {
+      "path": "conformance/v1/valid/9.1-digest-verified.yaml",
+      "sha256": "a81543779d193ecc51e3606e5fa3ce2b21bcd2e48da35bbcf86d66e4877c18ac"
+    },
+    {
+      "path": "conformance/v1/valid/9.4-pinned-images-security-profile.yaml",
+      "sha256": "c2e3a0d20fdf99fd8e633fafff1a059e67fdad6987ed454f34bf52a7c565d2c2"
+    },
+    {
       "path": "spec/v1alpha1/examples/audit-events.yaml",
       "sha256": "293c50db5e705023295b92252fa91c5870b444e93e64929a346b209625eaa050"
     },
@@ -3424,6 +5926,126 @@
     {
       "path": "spec/v1alpha4/examples/vulnerability-fixer.workflow.yaml",
       "sha256": "8054808db3364d17e337195e883f0ed99fe04dd9c718898858409d04d25c1e26"
+    },
+    {
+      "path": "spec/v1alpha5/examples/audit-events.yaml",
+      "sha256": "293c50db5e705023295b92252fa91c5870b444e93e64929a346b209625eaa050"
+    },
+    {
+      "path": "spec/v1alpha5/examples/conformance-statement.yaml",
+      "sha256": "fcb96c392fea55533c5d81177dcbe7162623bb50813c250252a87f9d08f89205"
+    },
+    {
+      "path": "spec/v1alpha5/examples/cve-risk-then-fix.yaml",
+      "sha256": "f07aa23685412da8a32a536ad8ca204c6465cec4fc91bec406e6ac22f2c625a7"
+    },
+    {
+      "path": "spec/v1alpha5/examples/eu-data-residency.policy.yaml",
+      "sha256": "5931f07343eee8b0bc96790532720cf1d5b5e8e7455ce4e646f262a57fd71910"
+    },
+    {
+      "path": "spec/v1alpha5/examples/event-digest.workflow.yaml",
+      "sha256": "111b59c92ecb5f96f967c6c9278277587ebdf9444449de41d9498d8f275db9a2"
+    },
+    {
+      "path": "spec/v1alpha5/examples/example-small.model.yaml",
+      "sha256": "5d02150c8409c92990d72b1364d77a89d0f7a046d8e370800c9d783ea5d220a6"
+    },
+    {
+      "path": "spec/v1alpha5/examples/execution-record.yaml",
+      "sha256": "3c8a267dd0a5049adf7a1bfa52c858b55c647724b28a5cbba86aa2c57b5cbab6"
+    },
+    {
+      "path": "spec/v1alpha5/examples/image-review.workflow.yaml",
+      "sha256": "bad5bb6e59c0e745f0768fe0ebb70d09957ae72bd9469ec110f61f4edcd67dfc"
+    },
+    {
+      "path": "spec/v1alpha5/examples/invoice-extractor.agent.yaml",
+      "sha256": "c2d7cdfcf8292aec7313dba0d4a2e97738032446b4644bbe697faa63448511e7"
+    },
+    {
+      "path": "spec/v1alpha5/examples/invoice-processing.workflow.yaml",
+      "sha256": "efaad74d587f95ac6cde004c88b1d96e3babd272c14dd08c188ca371424b39b2"
+    },
+    {
+      "path": "spec/v1alpha5/examples/no-production-autonomy.policy.yaml",
+      "sha256": "15154b4f24aba0e63f1f6aef9291f2940d0a3cd74ff33de8f37156d767314f6e"
+    },
+    {
+      "path": "spec/v1alpha5/examples/security-review.a2a.workflow.yaml",
+      "sha256": "94b3cab14d4c6ee474b98e095bd3d407c32620cdf7b51dfbd2c172e95e7a2a37"
+    },
+    {
+      "path": "spec/v1alpha5/examples/ticket-optimizer.workflow.yaml",
+      "sha256": "cd10997b14b7c6f5cec17a37750bb2dcfc45a6a4eff5376993026d84ad5205b2"
+    },
+    {
+      "path": "spec/v1alpha5/examples/vulnerability-fixer.run.yaml",
+      "sha256": "bde2ed7de38393f71ea4b5dc55ea4010adaeffc170b00e7424b7d1f31a669621"
+    },
+    {
+      "path": "spec/v1alpha5/examples/vulnerability-fixer.workflow.yaml",
+      "sha256": "b000edf84b826cc7ca1c48df54c65486f6a980375b6b1ebdb15b5417eea543b1"
+    },
+    {
+      "path": "spec/v1/examples/audit-events.yaml",
+      "sha256": "293c50db5e705023295b92252fa91c5870b444e93e64929a346b209625eaa050"
+    },
+    {
+      "path": "spec/v1/examples/conformance-statement.yaml",
+      "sha256": "ebb32095ca549f4a2bce80aaa37eeb88c724d745e79fd9e4b693d4bde24054e6"
+    },
+    {
+      "path": "spec/v1/examples/cve-risk-then-fix.yaml",
+      "sha256": "1db1a8734788158c996083665aea8dc63e7958504b208cdf428d5cb433df0687"
+    },
+    {
+      "path": "spec/v1/examples/eu-data-residency.policy.yaml",
+      "sha256": "2bc361fa4cb8cd0a4fa12e278b6c67d328836dfffaffda61fa870ff4de235ed7"
+    },
+    {
+      "path": "spec/v1/examples/event-digest.workflow.yaml",
+      "sha256": "5ec5c5f823f68230a00502c4dff54ca5320e98182e11fae707ac269ae4c35375"
+    },
+    {
+      "path": "spec/v1/examples/example-small.model.yaml",
+      "sha256": "3a7bfa4bcf32b9088a81912cb62259020c0c7fdb147e8f9857b3a0a0ab9d9fa0"
+    },
+    {
+      "path": "spec/v1/examples/execution-record.yaml",
+      "sha256": "ed4e6b46c6f63a80888715a3389a16ee5bca788b666e82d72cc83d6fc610be83"
+    },
+    {
+      "path": "spec/v1/examples/image-review.workflow.yaml",
+      "sha256": "d6b68ee5e80739c891064c79ae394f26dcc70870af70a4d4e9f396ab887b31b4"
+    },
+    {
+      "path": "spec/v1/examples/invoice-extractor.agent.yaml",
+      "sha256": "545de6177c169d62b2ec895ce9482f14a86fd6335fdd60b528024bf1f4dee0de"
+    },
+    {
+      "path": "spec/v1/examples/invoice-processing.workflow.yaml",
+      "sha256": "b2a15b4c31a5776fdc04446bf9022e762edcf02c0dda6f603f44843a9a9d5c53"
+    },
+    {
+      "path": "spec/v1/examples/no-production-autonomy.policy.yaml",
+      "sha256": "6f87eec39707ca0ea0109cb76c9c2a8372f44cc0337a6174ec9d123a0318fa63"
+    },
+    {
+      "path": "spec/v1/examples/security-review.a2a.workflow.yaml",
+      "sha256": "a42a017ee372172d74c336caf7ea19636fcd04f5f8fdb160a0d7f6737c3aa3b8"
+    },
+    {
+      "path": "spec/v1/examples/ticket-optimizer.workflow.yaml",
+      "sha256": "7c2c2007f32f0b7e9401c183044ebecc6db0f9366cfe261dbf3976a279f34484"
+    },
+    {
+      "path": "spec/v1/examples/vulnerability-fixer.run.yaml",
+      "sha256": "5226d8f0597a1e8f4a8f486a8312143a6f665caf746a0a0c1d0cfb906c9a0b3f"
+    },
+    {
+      "path": "spec/v1/examples/vulnerability-fixer.workflow.yaml",
+      "sha256": "3abc235b977c054c0250b8020ce4690cb5b33683c9c0ca42d3100c16e661ac5c"
     }
   ]
 }

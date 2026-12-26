@@ -1,0 +1,22 @@
+# Conformance case 8.3-unknown-key
+# Spec section 8.3: A key is an attribute of section 8.3 or an extension attribute.
+# Expected: invalid (policy.unknown-key at /spec/rules/0/when/0/key)
+apiVersion: awp.agenticworkflowprotocol.org/v1
+kind: Policy
+metadata:
+  name: conformance-policy
+spec:
+  version: 1.0.0
+  owner:
+    team: governance-team
+  rules:
+    - id: deploy-needs-approval
+      when:
+        - key: user.name
+          operator: in
+          values:
+            - x
+      effect: requireApproval
+      approval:
+        approvers:
+          - role: release-manager

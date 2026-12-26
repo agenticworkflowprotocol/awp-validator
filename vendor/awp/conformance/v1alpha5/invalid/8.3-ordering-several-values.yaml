@@ -1,0 +1,23 @@
+# Conformance case 8.3-ordering-several-values
+# Spec section 8.3: An ordering operator takes exactly one value.
+# Expected: invalid (policy.operator-values at /spec/rules/0/when/0/values)
+apiVersion: awp.agenticworkflowprotocol.org/v1alpha5
+kind: Policy
+metadata:
+  name: conformance-policy
+spec:
+  version: 1.0.0
+  owner:
+    team: governance-team
+  rules:
+    - id: deploy-needs-approval
+      when:
+        - key: risk.level
+          operator: gte
+          values:
+            - high
+            - critical
+      effect: requireApproval
+      approval:
+        approvers:
+          - role: release-manager

@@ -1,0 +1,22 @@
+# Conformance case 3.3-profile-policy-kind
+# Spec section 3.3: Policy manifests belong to the governance profile.
+# Expected: invalid (profile.unsupported at /kind)
+apiVersion: awp.agenticworkflowprotocol.org/v1alpha5
+kind: Policy
+metadata:
+  name: conformance-policy
+spec:
+  version: 1.0.0
+  owner:
+    team: governance-team
+  rules:
+    - id: deploy-needs-approval
+      when:
+        - key: action
+          operator: in
+          values:
+            - production.deploy
+      effect: requireApproval
+      approval:
+        approvers:
+          - role: release-manager

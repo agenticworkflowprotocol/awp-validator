@@ -1,0 +1,29 @@
+# Conformance case 9.1-digest-ignores-deployment-fields
+# Spec section 9.1: The digest covers apiVersion, kind, metadata.name and spec without integrity, signature and provenance; namespace, labels, annotations and status do not change it.
+# Expected: valid
+apiVersion: awp.agenticworkflowprotocol.org/v1
+kind: Workflow
+metadata:
+  name: hello
+  namespace: team-b
+  labels:
+    tier: gold
+  annotations:
+    note: deployed by a tool
+spec:
+  version: 0.1.0
+  owner:
+    team: platform-team
+  agents:
+    - id: assistant
+      model:
+        provider: ollama
+        name: qwen3
+  workflow:
+    - id: greet
+      agent: assistant
+      task: Say hello.
+  integrity:
+    digest: sha256:acb9b9686c7b33a5d8d029d99f03cc4195212da7ae9399cca775ffb1b05c3c54
+status:
+  observedGeneration: 1

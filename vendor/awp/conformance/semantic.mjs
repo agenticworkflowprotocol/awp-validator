@@ -1,8 +1,10 @@
-// Semantic validation rules of AWP v1alpha1 to v1alpha4 that JSON Schema cannot express.
+// Semantic validation rules of AWP v1alpha1 to v1alpha5 that JSON Schema cannot express.
 // v1alpha2 adds step iteration (forEach). v1alpha3 also has forEach and differs otherwise only in
 // layout: governance fields live in spec instead of metadata, extension fields in `extensions`
 // objects instead of x- keys, and `status` is ignored. v1alpha4 has the layout of v1alpha3 plus
-// step conditions (`when`, conformance/conditions.mjs) and workflow steps.
+// step conditions (`when`, conformance/conditions.mjs) and workflow steps. v1alpha5 adds tool steps
+// and handoff schemas (handoff-schemas.mjs), references by name (references.mjs), the kind Model
+// (models.mjs) and the policy syntax with match expressions (policy-syntax.mjs).
 // Rule catalogue: schema/README.md. Every diagnostic has a stable `code`.
 // Runs on documents that already passed the structural schema of their apiVersion; fields that
 // only exist in v1alpha2 (forEach) cannot reach these rules in a v1alpha1 document.
@@ -10,10 +12,17 @@
 import { createHash } from 'node:crypto';
 import { checkInputStep } from './human-input.mjs';
 import { checkStepCondition } from './conditions.mjs';
+import { checkSchema, checkSchemaRecursion, schemaExcludesPath } from './handoff-schemas.mjs';
+import { checkModelManifest, checkModelObject, checkModelRefRequirement } from './models.mjs';
+import { checkPolicyRules, checkPolicyShorthands } from './policy-syntax.mjs';
+import { checkAgentReferencePins, checkWorkflowStepPin } from './references.mjs';
 
 export const KNOWN_PROFILES = ['core', 'governance', 'audit', 'security', 'mcp', 'a2a', 'interaction'];
 
 const EXPR_RE = /\$\{\{([\s\S]*?)\}\}/g;
+// The Expression pattern of the v1alpha5 schema. The strings inside the `args` of a tool step are
+// expression-enabled but not typed by the structural schema, so the same grammar is applied here.
+const EXPRESSION_V1ALPHA5_RE = /^(?:(?!\$\{\{)[\s\S]|\$\{\{ *(?:inputs\.[a-zA-Z][a-zA-Z0-9_-]{0,62}|steps\.[a-z][a-z0-9-]{0,62}\.outputs\.[^\s.{}$]+(?:\.[a-zA-Z0-9_-]{1,63})*|execution\.id|execution\.environment|forEach\.index|forEach\.item(?:\.[a-zA-Z0-9_-]{1,63})*) *\}\})*$/;
 const SECRET_FIELD_NAMES = new Set(['token', 'password', 'apiKey', 'secret', 'privateKey']);
 
 const esc = s => String(s).replace(/~/g, '~0').replace(/\//g, '~1');
@@ -23,7 +32,13 @@ const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
 const V1ALPHA3 = 'awp.agenticworkflowprotocol.org/v1alpha3';
 const V1ALPHA4 = 'awp.agenticworkflowprotocol.org/v1alpha4';
 // Versions with the Kubernetes resource model layout (governance fields in spec).
-const KRM_VERSIONS = new Set([V1ALPHA3, V1ALPHA4]);
+const V1ALPHA5 = 'awp.agenticworkflowprotocol.org/v1alpha5';
+const V1 = 'awp.agenticworkflowprotocol.org/v1';
+const KRM_VERSIONS = new Set([V1ALPHA3, V1ALPHA4, V1ALPHA5, V1]);
+// Versions with tool steps, handoff schemas, references by name, kind Model and match expressions.
+// v1 has the content of v1alpha5 (decision D26).
+const V1ALPHA5_RULES = new Set([V1ALPHA5, V1]);
+const FIELD_KEY_RE = /^[a-zA-Z0-9_-]{1,63}$/;
 // The runtime provides exactly these outputs of a workflow step (v1alpha4 spec 5.6.6).
 const WORKFLOW_STEP_OUTPUTS = new Set(['executionId', 'status']);
 const INTEGRITY_FIELDS = ['integrity', 'signature', 'provenance'];
@@ -91,6 +106,25 @@ function checkWorkflowStepOutputs(step, base, err) {
   });
 }
 
+/** Calls fn(text, pointerParts) for every string inside a JSON value. */
+function forEachString(value, parts, fn) {
+  if (typeof value === 'string') fn(value, parts);
+  else if (Array.isArray(value)) value.forEach((v, i) => forEachString(v, [...parts, i], fn));
+  else if (isObj(value)) for (const [k, v] of Object.entries(value)) forEachString(v, [...parts, k], fn);
+}
+
+/** 5.6.7 (v1alpha5): a tool step calls one tool of a declared MCP server or a built-in tool. */
+function checkToolStep(step, base, c) {
+  const { server } = step.tool;
+  if (server !== undefined) {
+    c.needProfile('mcp', 'tool step with tool.server', c.ptr(...base), '3.3');
+    if (!c.serverNames.has(server)) {
+      c.warn('mcp.server-unresolved', '5.5.1', c.ptr(...base, 'tool', 'server'), `MCP server "${server}" is not declared in spec.mcpServers; it must be resolvable by runtime binding`);
+    }
+  }
+  if (isObj(step.argsSchema)) checkSchema(step.argsSchema, [...base, 'argsSchema'], c);
+}
+
 /**
  * @param {object} doc parsed manifest
  * @param {{profiles?: string[], verifyDigest?: boolean}} opts
@@ -110,6 +144,8 @@ export function semanticCheck(doc, opts = {}) {
 
   const kind = doc.kind;
   const spec = doc.spec ?? {};
+  const v5 = V1ALPHA5_RULES.has(doc.apiVersion);
+  const rules = { err, warn, ptr, schemas: isObj(spec.schemas) ? spec.schemas : {} };
   const { fields: gov, base } = governanceOf(doc);
 
   // 3.8 / 9.1: digest verification and algorithm support
@@ -220,6 +256,14 @@ export function semanticCheck(doc, opts = {}) {
     checkPermissions(spec.permissions, ['spec', 'permissions']);
     checkDate(spec.model?.approval?.expires, '/spec/model/approval/expires');
     if (spec.humanInput) needProfile('interaction', 'spec.humanInput', '/spec/humanInput', '3.3');
+    if (v5) checkModelObject(spec.model, ['spec', 'model'], rules);
+    if (v5 && profiles.has('security')) checkAgentReferencePins(spec, ['spec'], rules);
+  }
+
+  if (kind === 'Model') {
+    checkDate(spec.approval?.expires, '/spec/approval/expires');
+    checkDate(spec.price?.effective, '/spec/price/effective');
+    checkModelManifest(spec, rules);
   }
 
   if (kind === 'Policy') {
@@ -228,6 +272,7 @@ export function semanticCheck(doc, opts = {}) {
       if (seen.has(r.id)) err('id.duplicate', '8.2', ptr('spec', 'rules', i, 'id'), `duplicate rule id "${r.id}"`);
       seen.add(r.id);
     });
+    if (v5) checkPolicyRules(spec.rules ?? [], rules);
   }
 
   if (kind === 'Workflow') {
@@ -249,7 +294,15 @@ export function semanticCheck(doc, opts = {}) {
       if (!a.ref && !a.protocol) checkDate(a.model?.approval?.expires, ptr('spec', 'agents', i, 'model', 'approval', 'expires'));
       if (a.humanInput) needProfile('interaction', 'agents with humanInput', ptr('spec', 'agents', i, 'humanInput'), '3.3');
       checkPermissions(a.permissions, ['spec', 'agents', i, 'permissions']);
+      if (v5 && a.model) checkModelObject(a.model, ['spec', 'agents', i, 'model'], rules);
+      if (v5 && profiles.has('security')) checkAgentReferencePins(a, ['spec', 'agents', i], rules);
     });
+    if (v5) {
+      checkModelRefRequirement(spec, rules);
+      checkPolicyShorthands(spec, rules);
+      for (const [name, schema] of Object.entries(rules.schemas)) checkSchema(schema, ['spec', 'schemas', name], rules);
+      checkSchemaRecursion(rules.schemas, rules);
+    }
     checkPermissions(spec.permissions, ['spec', 'permissions']);
 
     const steps = spec.workflow ?? [];
@@ -280,6 +333,11 @@ export function semanticCheck(doc, opts = {}) {
       for (const k of KRM_VERSIONS.has(doc.apiVersion) ? Object.keys(s.env ?? {}) : []) {
         if (k.startsWith('AWP_')) err('step.reserved-env', '5.6.4', ptr('spec', 'workflow', i, 'env', k), `environment variable "${k}" is reserved for the runtime (AWP_ prefix)`);
       }
+      if (s.type === 'tool') checkToolStep(s, ['spec', 'workflow', i], { ...rules, needProfile, serverNames });
+      if (v5 && profiles.has('security') && s.type === 'workflow') checkWorkflowStepPin(s, ['spec', 'workflow', i], rules);
+      (v5 ? s.outputs ?? [] : []).forEach((o, j) => {
+        if (isObj(o.schema)) checkSchema(o.schema, ['spec', 'workflow', i, 'outputs', j, 'schema'], rules);
+      });
       if (profiles.has('security') && s.type === 'command' && typeof s.image === 'string' && !/@(sha256:[0-9a-f]{64}|sha384:[0-9a-f]{96}|sha512:[0-9a-f]{128})$/.test(s.image)) {
         err('security.image-not-pinned', '9.4', ptr('spec', 'workflow', i, 'image'), 'command step image MUST be pinned by digest under the security profile');
       }
@@ -315,6 +373,14 @@ export function semanticCheck(doc, opts = {}) {
     const inputNames = new Set((spec.inputs ?? []).map(i => i.name));
     // an input step always provides the output `answer` (5.8)
     const outputsOf = new Map(steps.map(s => [s.id, new Set([...(s.outputs ?? []).map(o => o.name), ...(s.type === 'input' ? ['answer'] : [])])]));
+    const outputSchema = (sid, name) => (steps[stepIds.get(sid)].outputs ?? []).find(o => o.name === name)?.schema;
+    // 3.9 (v1alpha5): field access below an output needs a schema that does not exclude the path.
+    const checkFieldAccess = (sid, name, keys, path) => {
+      const schema = outputSchema(sid, name);
+      if (keys.some(k => !FIELD_KEY_RE.test(k))) err('expr.field-access-invalid', '3.9', path, `steps.${sid}.outputs.${name}.${keys.join('.')} is not a valid field path`);
+      else if (!isObj(schema)) err('expr.field-access-without-schema', '3.9', path, `output "${name}" of step "${sid}" declares no schema; field access needs one`);
+      else if (schemaExcludesPath(schema, keys, rules.schemas)) err('expr.field-not-in-schema', '3.9', path, `the schema of output "${name}" of step "${sid}" does not allow ${keys.join('.')}`);
+    };
     // `iterating`: the field belongs to a step with forEach, so forEach.* references are allowed (3.9).
     const checkExpr = (str, path, stepId, iterating = false) => {
       if (typeof str !== 'string') return;
@@ -326,11 +392,14 @@ export function semanticCheck(doc, opts = {}) {
         } else if ((mm = /^inputs\.(.+)$/.exec(ref))) {
           if (!inputNames.has(mm[1])) warn('expr.undeclared-input', '3.9', path, `expression references undeclared input "${mm[1]}"`);
         } else if ((mm = /^steps\.([^.]+)\.outputs\.(.+)$/.exec(ref))) {
-          const [, sid, out] = mm;
+          const [, sid, whole] = mm;
+          // v1alpha5 output names contain no dots: what follows the first one is a field path.
+          const [out, ...keys] = v5 ? whole.split('.') : [whole];
           if (stepId === undefined) err('expr.step-reference-outside-step', '3.9', path, `reference to steps.${sid} outside a step`);
           else if (!stepIds.has(sid)) err('expr.unknown-step', '3.9', path, `expression references non-existent step "${sid}"`);
           else if (!closure(stepId).has(sid)) err('expr.not-a-dependency', '3.9', path, `step "${stepId}" references steps.${sid} but does not depend on it (directly or transitively)`);
           else if (!outputsOf.get(sid).has(out)) err('expr.undeclared-output', '5.6.3', path, `step "${sid}" does not declare output "${out}"`);
+          else if (keys.length) checkFieldAccess(sid, out, keys, path);
         }
       }
     };
@@ -365,6 +434,12 @@ export function semanticCheck(doc, opts = {}) {
         checkStepCondition({ text: s.when, path: ptr(...base, 'when'), stepId: s.id, stepIds, dependencies: closure(s.id), outputsOf, inputNames, err, warn });
       }
       if (s.type === 'workflow') checkWorkflowStepOutputs(s, base, err);
+      if (s.type === 'tool') {
+        forEachString(s.args ?? {}, [...base, 'args'], (text, parts) => {
+          if (!EXPRESSION_V1ALPHA5_RE.test(text)) err('expr.invalid-reference', '3.9', ptr(...parts), 'a ${{ }} expression in args is not one of the references of section 3.9');
+          else checkExpr(text, ptr(...parts), s.id);
+        });
+      }
       if (typeof s.command === 'string' && s.command.includes('${{')) {
         warn('lint.command-expression', '5.6.2', ptr(...base, 'command'), 'command is not expression-enabled; ${{ }} is passed literally. Use env.');
       }

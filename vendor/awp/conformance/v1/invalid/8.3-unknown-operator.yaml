@@ -1,0 +1,22 @@
+# Conformance case 8.3-unknown-operator
+# Spec section 8.3: equals and notEquals are removed; operators are in, notIn, gt, gte, lt, lte.
+# Expected: invalid (schema.enum at /spec/rules/0/when/0/operator)
+apiVersion: awp.agenticworkflowprotocol.org/v1
+kind: Policy
+metadata:
+  name: conformance-policy
+spec:
+  version: 1.0.0
+  owner:
+    team: governance-team
+  rules:
+    - id: deploy-needs-approval
+      when:
+        - key: action
+          operator: equals
+          values:
+            - production.deploy
+      effect: requireApproval
+      approval:
+        approvers:
+          - role: release-manager

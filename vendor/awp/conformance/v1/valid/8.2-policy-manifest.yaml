@@ -1,0 +1,35 @@
+# Conformance case 8.2-policy-manifest
+# Spec section 8.2: Policy manifest with requireApproval and deny rules.
+# Expected: valid
+apiVersion: awp.agenticworkflowprotocol.org/v1
+kind: Policy
+metadata:
+  name: conformance-policy
+spec:
+  version: 1.0.0
+  owner:
+    team: governance-team
+  rules:
+    - id: deploy-needs-approval
+      when:
+        - key: action
+          operator: in
+          values:
+            - production.deploy
+      effect: requireApproval
+      approval:
+        approvers:
+          - role: release-manager
+    - id: pd-stays-in-eu
+      when:
+        - key: data.classification
+          operator: in
+          values:
+            - personal
+            - sensitive
+        - key: destination.region
+          operator: notIn
+          values:
+            - EU
+      effect: deny
+      message: Personal data must stay in the EU.

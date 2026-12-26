@@ -1,0 +1,51 @@
+# Conformance case 3.3-profile-tool-step-mcp
+# Spec section 3.3: A tool step with tool.server belongs to the mcp profile.
+# Expected: invalid (profile.unsupported at /spec/workflow/0)
+apiVersion: awp.agenticworkflowprotocol.org/v1alpha5
+kind: Workflow
+metadata:
+  name: conformance-base
+spec:
+  version: 1.0.0
+  owner:
+    team: conformance-team
+  classification: internal
+  risk:
+    level: low
+  inputs:
+    - name: repo
+      type: string
+      required: true
+  budget:
+    maxCostUsd: 1
+    maxSteps: 10
+    maxDuration: 10m
+    resources:
+      maxRetries: 2
+      maxConcurrency: 1
+  agents:
+    - id: worker
+      model:
+        provider: ollama
+        name: qwen3
+  workflow:
+    - id: read
+      type: tool
+      tool:
+        server: jira
+        name: getTicket
+    - id: analyze
+      agent: worker
+      task: Analyze ${{ inputs.repo }}.
+      outputs:
+        - name: report
+    - id: apply
+      agent: worker
+      task: Apply ${{ steps.analyze.outputs.report }}.
+      dependsOn:
+        - analyze
+  permissions:
+    default: deny
+    tools:
+      tools.read:
+        allow: true

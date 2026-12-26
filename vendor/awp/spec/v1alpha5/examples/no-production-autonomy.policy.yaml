@@ -1,0 +1,34 @@
+# Example: a reusable policy that requires a release manager for production deployments.
+apiVersion: awp.agenticworkflowprotocol.org/v1alpha5
+kind: Policy
+metadata:
+  name: no-production-autonomy
+spec:
+  version: 1.0.0
+  owner:
+    team: platform-governance
+    contact: governance@example.com
+  rules:
+    - id: deploy-needs-release-manager
+      when:
+        - key: action
+          operator: in
+          values: [production.deploy]
+      effect: requireApproval
+      approval:
+        approvers:
+          - role: release-manager
+    - id: no-merge-in-production
+      when:
+        - key: action
+          operator: in
+          values: [git.merge]
+        - key: environment.name
+          operator: in
+          values: [production]
+      effect: requireApproval
+      approval:
+        approvers:
+          - role: release-manager
+          - role: security-reviewer
+        minApprovals: 2

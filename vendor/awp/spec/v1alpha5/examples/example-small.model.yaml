@@ -1,0 +1,27 @@
+# Example: a Model manifest. One object per model, owned by the team that governs model use.
+# It carries limits, price, approval and parameter profiles, but no endpoint and no credential.
+apiVersion: awp.agenticworkflowprotocol.org/v1alpha5
+kind: Model
+metadata:
+  name: example-small
+spec:
+  version: 2.0.0
+  owner:
+    team: platform-governance
+  provider: example-cloud-eu
+  name: example-small
+  region: EU
+  limits:
+    contextTokens: 128000
+    maxOutputTokens: 16000
+  price:
+    inputPerMTok: 0.25
+    outputPerMTok: 1.25
+  approval:
+    status: approved
+    expires: "2027-06-30"
+  defaults:
+    maxOutputTokens: 2048
+  profiles:
+    extract:
+      temperature: 0

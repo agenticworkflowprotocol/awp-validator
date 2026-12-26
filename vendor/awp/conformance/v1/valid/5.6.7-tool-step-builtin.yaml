@@ -1,0 +1,52 @@
+# Conformance case 5.6.7-tool-step-builtin
+# Spec section 5.6.7: A tool step on a built-in tool needs no MCP server and no mcp profile.
+# Expected: valid
+apiVersion: awp.agenticworkflowprotocol.org/v1
+kind: Workflow
+metadata:
+  name: conformance-base
+spec:
+  version: 1.0.0
+  owner:
+    team: conformance-team
+  classification: internal
+  risk:
+    level: low
+  inputs:
+    - name: repo
+      type: string
+      required: true
+  budget:
+    maxCostUsd: 1
+    maxSteps: 10
+    maxDuration: 10m
+    resources:
+      maxRetries: 2
+      maxConcurrency: 1
+  agents:
+    - id: worker
+      model:
+        provider: ollama
+        name: qwen3
+  workflow:
+    - id: now
+      type: tool
+      tool:
+        name: clock
+      outputs:
+        - name: time
+    - id: analyze
+      agent: worker
+      task: Analyze ${{ inputs.repo }}.
+      outputs:
+        - name: report
+    - id: apply
+      agent: worker
+      task: Apply ${{ steps.analyze.outputs.report }}.
+      dependsOn:
+        - analyze
+  permissions:
+    default: deny
+    tools:
+      clock.now:
+        allow: true

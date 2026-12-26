@@ -1,0 +1,26 @@
+# Conformance case 8.3-extension-key
+# Spec section 8.3: A match expression may use an extension attribute (x- key).
+# Expected: valid
+apiVersion: awp.agenticworkflowprotocol.org/v1
+kind: Policy
+metadata:
+  name: conformance-policy
+spec:
+  version: 1.0.0
+  owner:
+    team: governance-team
+  rules:
+    - id: deploy-needs-approval
+      when:
+        - key: action
+          operator: in
+          values:
+            - production.deploy
+        - key: x-example-cost-center
+          operator: notIn
+          values:
+            - research
+      effect: requireApproval
+      approval:
+        approvers:
+          - role: release-manager
